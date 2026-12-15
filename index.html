@@ -668,18 +668,35 @@
                             </div>
                         </div>
 
-                        <!-- Botão de Avaliação do Programa -->
-                        <button 
-                            type="button"
-                            onclick="abrirModalFeedback()"
-                            class="group px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.98] backdrop-blur-md border border-white/20 hover:border-cyan-300/60 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2.5 shadow-sm transition-all cursor-pointer"
-                        >
-                            <span class="w-6 h-6 rounded-lg bg-cyan-400/20 text-cyan-300 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                <i class="ph-fill ph-chat-teardrop-text text-sm"></i>
-                            </span>
-                            <span>Avaliar o Programa Ampliar</span>
-                            <i class="ph-bold ph-caret-right text-xs text-cyan-300 group-hover:translate-x-0.5 transition-transform"></i>
-                        </button>
+                        <!-- Linha de Botões abaixo da logo: Avaliação + Grupos de WhatsApp -->
+                        <div class="flex items-center justify-center gap-2">
+                            <!-- Botão de Avaliação do Programa -->
+                            <button 
+                                type="button"
+                                onclick="abrirModalFeedback()"
+                                class="group px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.98] backdrop-blur-md border border-white/20 hover:border-cyan-300/60 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2.5 shadow-sm transition-all cursor-pointer"
+                            >
+                                <span class="w-6 h-6 rounded-lg bg-cyan-400/20 text-cyan-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i class="ph-fill ph-chat-teardrop-text text-sm"></i>
+                                </span>
+                                <span>Avaliar o Programa Ampliar</span>
+                                <i class="ph-bold ph-caret-right text-xs text-cyan-300 group-hover:translate-x-0.5 transition-transform"></i>
+                            </button>
+
+                            <!-- Botão Grupos de WhatsApp (Controlado pela chave Liga/Desliga na Coordenação) -->
+                            <button 
+                                type="button"
+                                id="btnAbrirModalWhatsapp"
+                                onclick="abrirModalWhatsapp()"
+                                title="Grupos de WhatsApp dos Cursos"
+                                aria-label="Grupos de WhatsApp dos Cursos"
+                                class="group w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.98] backdrop-blur-md border border-white/20 hover:border-[#25D366]/70 text-cyan-300 hover:text-[#25D366] inline-flex items-center justify-center shadow-sm transition-all duration-200 cursor-pointer shrink-0"
+                            >
+                                <svg class="w-5 h-5 group-hover:scale-110 transition-transform duration-200" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <path d="M12.031 2C6.508 2 2.023 6.485 2.023 12.008c0 1.766.461 3.489 1.337 5.008L2 22l5.128-1.345a9.96 9.96 0 0 0 4.903 1.284h.004c5.522 0 10.008-4.485 10.008-10.008A9.946 9.946 0 0 0 19.11 4.93 9.936 9.936 0 0 0 12.031 2Zm0 18.252h-.003a8.268 8.268 0 0 1-4.215-1.153l-.302-.18-3.133.822.836-3.054-.197-.313a8.257 8.257 0 0 1-1.268-4.366c0-4.573 3.721-8.294 8.297-8.294 2.215 0 4.298.864 5.864 2.431a8.241 8.241 0 0 1 2.426 5.866c-.002 4.574-3.723 8.241-8.297 8.241Zm4.55-6.212c-.249-.125-1.475-.728-1.704-.811-.228-.083-.395-.125-.561.125-.166.25-.644.811-.79.978-.145.166-.291.187-.54.062-.25-.125-1.053-.388-2.006-1.238-.742-.662-1.243-1.479-1.388-1.729-.146-.249-.016-.384.11-.509.112-.111.249-.291.374-.437.124-.145.166-.249.249-.416.083-.166.042-.312-.021-.437-.062-.125-.561-1.352-.769-1.851-.202-.486-.408-.42-.561-.428-.145-.007-.312-.009-.478-.009a.916.916 0 0 0-.665.312c-.229.25-.873.853-.873 2.08s.894 2.413 1.019 2.58c.124.166 1.759 2.686 4.262 3.767.595.257 1.06.41 1.422.525.598.19 1.142.163 1.572.099.48-.072 1.475-.603 1.683-1.186.208-.582.208-1.081.145-1.185-.062-.104-.228-.166-.478-.291Z"/>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
 
                 </div>
@@ -1494,6 +1511,25 @@
                         <button type="button" id="btnChaveMidiaTodos" onclick="alterarChavePermissaoMidia('todos')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600">Liberado para Todos</button>
                     </div>
                 </div>
+
+                <!-- CONTROLE DA CHAVE DOS GRUPOS DE WHATSAPP NO BANNER -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-amp-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h4 class="font-display font-bold text-sm text-amp-dark flex items-center gap-1.5">
+                            <i class="ph-fill ph-whatsapp-logo text-amp-vibrant text-base"></i>
+                            <span>Botão dos Grupos de WhatsApp no Banner</span>
+                        </h4>
+                        <p class="text-xs text-slate-500">Liga ou desliga a exibição do botão de acesso aos grupos de WhatsApp dos 6 cursos na tela inicial.</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-amp-border shrink-0">
+                        <button type="button" id="btnChaveWhatsappLigado" onclick="alterarChaveWhatsappBanner(true)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition-all">
+                            <i class="ph-bold ph-toggle-right mr-1"></i> Ligado
+                        </button>
+                        <button type="button" id="btnChaveWhatsappDesligado" onclick="alterarChaveWhatsappBanner(false)" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+                            <i class="ph-bold ph-toggle-left mr-1"></i> Desligado
+                        </button>
+                    </div>
+                </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
                     <div class="bg-slate-50 p-3.5 rounded-xl border border-amp-border">
                         <span class="text-[10px] font-bold uppercase text-slate-500">Total Geral</span>
@@ -1605,6 +1641,134 @@
                     <button type="submit" id="btnEnviarFeedback" class="px-5 py-2 rounded-xl bg-amp-medium hover:bg-amp-dark text-white text-xs font-bold">Enviar Avaliação</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- MODAL 7: GRUPOS DE WHATSAPP DOS CURSOS -->
+    <div id="modalWhatsapp" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-white/20 my-auto">
+            <div class="bg-gradient-to-r from-amp-dark to-amp-medium text-white px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center border border-white/20">
+                        <i class="ph-fill ph-whatsapp-logo text-xl text-cyan-300"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base sm:text-lg leading-tight">Grupos de WhatsApp</h3>
+                        <p class="text-xs text-cyan-200 mt-0.5">Entre no grupo oficial da sua área no Programa Ampliar!</p>
+                    </div>
+                </div>
+                <button type="button" onclick="fecharModalWhatsapp()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                    <i class="ph-bold ph-x text-base"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-2.5 max-h-[75vh] overflow-y-auto scrollbar-amp">
+                <p class="text-xs text-slate-500 leading-relaxed pb-1">
+                    Escolha abaixo o grupo correspondente ao seu curso. Você será redirecionado para o WhatsApp.
+                </p>
+
+                <!-- 1. Matemática -->
+                <a href="https://chat.whatsapp.com/LINK_MATEMATICA" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-amp-border hover:border-sky-400 transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                            <i class="ph-bold ph-function text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-sm text-amp-dark group-hover:text-sky-700">Matemática</div>
+                            <div class="text-[11px] text-slate-500">Grupo de Licenciatura em Matemática</div>
+                        </div>
+                    </div>
+                    <span class="w-8 h-8 rounded-lg bg-white border border-amp-border group-hover:border-sky-400 text-sky-700 flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-arrow-up-right text-sm"></i>
+                    </span>
+                </a>
+
+                <!-- 2. Física -->
+                <a href="https://chat.whatsapp.com/LINK_FISICA" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-amp-border hover:border-indigo-400 transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                            <i class="ph-bold ph-atom text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-sm text-amp-dark group-hover:text-indigo-700">Física</div>
+                            <div class="text-[11px] text-slate-500">Grupo de Licenciatura em Física</div>
+                        </div>
+                    </div>
+                    <span class="w-8 h-8 rounded-lg bg-white border border-amp-border group-hover:border-indigo-400 text-indigo-700 flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-arrow-up-right text-sm"></i>
+                    </span>
+                </a>
+
+                <!-- 3. Química -->
+                <a href="https://chat.whatsapp.com/LINK_QUIMICA" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 hover:bg-teal-50 border border-amp-border hover:border-teal-400 transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 group-hover:bg-teal-600 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                            <i class="ph-bold ph-flask text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-sm text-amp-dark group-hover:text-teal-700">Química</div>
+                            <div class="text-[11px] text-slate-500">Grupo de Licenciatura em Química</div>
+                        </div>
+                    </div>
+                    <span class="w-8 h-8 rounded-lg bg-white border border-amp-border group-hover:border-teal-400 text-teal-700 flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-arrow-up-right text-sm"></i>
+                    </span>
+                </a>
+
+                <!-- 4. Tecnologia -->
+                <a href="https://chat.whatsapp.com/LINK_TECNOLOGIA" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 hover:bg-purple-50 border border-amp-border hover:border-purple-400 transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 group-hover:bg-purple-600 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                            <i class="ph-bold ph-code text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-sm text-amp-dark group-hover:text-purple-700">Tecnologia</div>
+                            <div class="text-[11px] text-slate-500">Grupo dos Cursos de Tecnologia</div>
+                        </div>
+                    </div>
+                    <span class="w-8 h-8 rounded-lg bg-white border border-amp-border group-hover:border-purple-400 text-purple-700 flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-arrow-up-right text-sm"></i>
+                    </span>
+                </a>
+
+                <!-- 5. Saúde -->
+                <a href="https://chat.whatsapp.com/LINK_SAUDE" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 hover:bg-rose-50 border border-amp-border hover:border-rose-400 transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 group-hover:bg-rose-600 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                            <i class="ph-bold ph-heartbeat text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-sm text-amp-dark group-hover:text-rose-700">Saúde</div>
+                            <div class="text-[11px] text-slate-500">Grupo dos Cursos da Área da Saúde</div>
+                        </div>
+                    </div>
+                    <span class="w-8 h-8 rounded-lg bg-white border border-amp-border group-hover:border-rose-400 text-rose-700 flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-arrow-up-right text-sm"></i>
+                    </span>
+                </a>
+
+                <!-- 6. Fotografia -->
+                <a href="https://chat.whatsapp.com/LINK_FOTOGRAFIA" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-amp-border hover:border-amber-400 transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 group-hover:bg-amber-600 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                            <i class="ph-bold ph-camera text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-sm text-amp-dark group-hover:text-amber-700">Fotografia</div>
+                            <div class="text-[11px] text-slate-500">Grupo do Curso de Fotografia</div>
+                        </div>
+                    </div>
+                    <span class="w-8 h-8 rounded-lg bg-white border border-amp-border group-hover:border-amber-400 text-amber-700 flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-arrow-up-right text-sm"></i>
+                    </span>
+                </a>
+
+                <div class="pt-3 flex items-center justify-end border-t border-amp-border">
+                    <button type="button" onclick="fecharModalWhatsapp()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
+                        Fechar
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1736,6 +1900,14 @@
             alunoAtual: null,
             equipeAtual: null,
             permissaoMidia: 'equipe',
+            whatsappAtivo: (() => {
+                try {
+                    const salvo = localStorage.getItem('ampliar_whatsapp_ativo');
+                    return salvo === null ? true : salvo === 'true';
+                } catch (e) {
+                    return true;
+                }
+            })(),
             senhaAdminSessao: ''
         };
 
@@ -2205,9 +2377,18 @@
                 const res = await fetch(`${GOOGLE_SHEETS_WEBHOOK_URL.trim()}?t=${Date.now()}`);
                 const dados = await res.json();
                 if (dados && typeof dados === 'object') {
-                    if (dados.config && dados.config.permissaoMidia) {
-                        estado.permissaoMidia = dados.config.permissaoMidia;
-                        atualizarVisibilidadeControlesMidia();
+                    if (dados.config) {
+                        if (dados.config.permissaoMidia) {
+                            estado.permissaoMidia = dados.config.permissaoMidia;
+                            atualizarVisibilidadeControlesMidia();
+                        }
+                        if (typeof dados.config.whatsappAtivo !== 'undefined') {
+                            estado.whatsappAtivo = (dados.config.whatsappAtivo === true || String(dados.config.whatsappAtivo).toLowerCase() === 'true' || dados.config.whatsappAtivo === 'ligado');
+                            try {
+                                localStorage.setItem('ampliar_whatsapp_ativo', String(estado.whatsappAtivo));
+                            } catch (e) {}
+                            atualizarVisibilidadeBotaoWhatsapp();
+                        }
                     }
                     if (Array.isArray(dados.chat)) mensagensNuvemCache = dados.chat;
                     if (Array.isArray(dados.aulas) && dados.aulas.length > 0) {
@@ -2595,10 +2776,82 @@
             toastTimer = setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 3200);
         }
 
+        // CONTROLE DO MODAL E CHAVE DOS GRUPOS DE WHATSAPP
+        function abrirModalWhatsapp() {
+            const modal = document.getElementById('modalWhatsapp');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function fecharModalWhatsapp() {
+            const modal = document.getElementById('modalWhatsapp');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('modalWhatsapp')?.addEventListener('click', function(e) {
+            if (e.target === this) fecharModalWhatsapp();
+        });
+
+        function atualizarVisibilidadeBotaoWhatsapp() {
+            const btnBanner = document.getElementById('btnAbrirModalWhatsapp');
+            const btnLigado = document.getElementById('btnChaveWhatsappLigado');
+            const btnDesligado = document.getElementById('btnChaveWhatsappDesligado');
+            const ativo = Boolean(estado.whatsappAtivo);
+
+            if (btnBanner) {
+                btnBanner.classList.toggle('hidden', !ativo);
+                btnBanner.classList.toggle('inline-flex', ativo);
+            }
+
+            if (btnLigado && btnDesligado) {
+                if (ativo) {
+                    btnLigado.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition-all';
+                    btnDesligado.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all';
+                } else {
+                    btnDesligado.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-700 text-white transition-all';
+                    btnLigado.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all';
+                }
+            }
+        }
+
+        async function alterarChaveWhatsappBanner(ligado) {
+            estado.whatsappAtivo = Boolean(ligado);
+            try {
+                localStorage.setItem('ampliar_whatsapp_ativo', String(estado.whatsappAtivo));
+            } catch (e) {}
+
+            atualizarVisibilidadeBotaoWhatsapp();
+            mostrarToast(estado.whatsappAtivo ? 'Botão dos grupos de WhatsApp ativado no banner!' : 'Botão dos grupos de WhatsApp ocultado do banner.');
+
+            if (GOOGLE_SHEETS_WEBHOOK_URL.startsWith('http')) {
+                try {
+                    await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            tipo: 'config_whatsapp',
+                            ativo: estado.whatsappAtivo,
+                            senha: estado.senhaAdminSessao || ''
+                        })
+                    });
+                } catch (e) {
+                    console.warn('Erro ao sincronizar chave do WhatsApp com a planilha:', e);
+                }
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') fecharModalWhatsapp();
+        });
+
         window.addEventListener('DOMContentLoaded', async () => {
             obterClientId();
             atualizarBadgeAlunoHeader();
             preencherAutorChatSeIdentificado();
+            atualizarVisibilidadeBotaoWhatsapp();
             renderizarGridAtalhosLatex();
             await carregarDadosDaPlanilha();
             setInterval(carregarDadosDaPlanilha, 5000);
