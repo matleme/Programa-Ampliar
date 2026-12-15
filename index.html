@@ -8,7 +8,7 @@
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -26,12 +26,11 @@
                     },
                     colors: {
                         uni: {
-                            deep: '#00223D',
+                            deep: '#001B33',
                             dark: '#003B66',
                             medium: '#005A9C',
                             vibrant: '#0077CC',
                             cyan: '#38BDF8',
-                            amber: '#FACC15',
                             bg: '#F4F7FA',
                         }
                     }
@@ -42,24 +41,32 @@
 
     <style>
         /* =====================================================================
-           ESTILOS DA TELA DE ABERTURA (LUPA + LOGO VETORIAL AMPLIAR)
+           FUNDO INSTITUCIONAL AZUL PROFUNDO + MALHA QUADRICULADA
         ====================================================================== */
-        .splash-bg {
-            background: radial-gradient(circle at 50% 42%, #004E89 0%, #003156 52%, #001B33 100%);
-        }
-
-        /* Grade matemática/científica sutil ao fundo */
-        .grid-cientifica {
+        .tela-abertura-fundo {
+            background-color: #002342;
             background-image: 
-                linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-            background-size: 36px 36px;
+                radial-gradient(circle at 50% 44%, rgba(0, 119, 204, 0.52) 0%, rgba(0, 49, 86, 0.85) 55%, #00162B 100%),
+                linear-gradient(to right, rgba(125, 211, 252, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(125, 211, 252, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 38px 38px, 38px 38px;
         }
 
-        /* Animação contínua das 6 setas radiais da logo (respiração de expansão) */
+        /* Flutuação sutil dos ícones das áreas (Exatas, Saúde, Tech, Química, Física, Foto) */
+        @keyframes flutuarSuave {
+            0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+            50% { transform: translateY(-8px) rotate(calc(var(--rot, 0deg) + 3deg)); }
+        }
+        .elemento-area-bg {
+            color: rgba(125, 211, 252, 0.14);
+            animation: flutuarSuave var(--dur, 7s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        /* Animação de expansão das 6 setas radiais da logo */
         @keyframes pulsarSetas {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.06); }
+            50% { transform: scale(1.055); }
         }
         .setas-expansao {
             transform-origin: 110px 110px;
@@ -68,48 +75,60 @@
 
         /* Brilho sutil da lâmpada central */
         @keyframes brilhoIdeia {
-            0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.35)); }
-            50% { opacity: 1; filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.75)); }
+            0%, 100% { opacity: 0.9; filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45)); }
+            50% { opacity: 1; filter: drop-shadow(0 0 14px rgba(186, 230, 253, 0.9)); }
         }
         .lampada-ideia {
             animation: brilhoIdeia 2.8s ease-in-out infinite;
         }
 
-        /* Lente da Lupa sobreposta */
-        .lente-lupa {
-            background: radial-gradient(
-                circle at 35% 30%,
-                rgba(255, 255, 255, 0.22) 0%,
-                rgba(186, 230, 253, 0.08) 45%,
-                rgba(0, 59, 102, 0.18) 88%,
-                rgba(56, 189, 248, 0.32) 100%
-            );
-            box-shadow:
-                0 25px 50px -12px rgba(0, 12, 26, 0.75),
-                inset 0 0 24px rgba(125, 211, 252, 0.35),
-                inset 2px 3px 8px rgba(255, 255, 255, 0.45);
-            backdrop-filter: brightness(1.14) contrast(1.05);
-            -webkit-backdrop-filter: brightness(1.14) contrast(1.05);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        /* Texto AMPLIAR branco sólido com contorno azul escuro institucional */
+        .texto-ampliar-contorno {
+            color: #FFFFFF;
+            -webkit-text-stroke: 2.5px #002342;
+            paint-order: stroke fill;
+            text-shadow: 0 6px 20px rgba(0, 15, 32, 0.65);
         }
 
-        /* Reflexo especular curvo no vidro da lupa */
+        /* Lente da Lupa Interativa */
+        .lente-lupa {
+            background: radial-gradient(
+                circle at 32% 28%,
+                rgba(255, 255, 255, 0.24) 0%,
+                rgba(186, 230, 253, 0.08) 48%,
+                rgba(0, 59, 102, 0.16) 85%,
+                rgba(125, 211, 252, 0.36) 100%
+            );
+            box-shadow:
+                0 24px 55px -10px rgba(0, 10, 24, 0.8),
+                0 0 32px rgba(56, 189, 248, 0.22),
+                inset 0 0 26px rgba(186, 230, 253, 0.38),
+                inset 2px 3px 9px rgba(255, 255, 255, 0.55);
+            backdrop-filter: brightness(1.16) contrast(1.06);
+            -webkit-backdrop-filter: brightness(1.16) contrast(1.06);
+            transition: box-shadow 0.35s ease;
+        }
+
+        #lupaInterativa {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
         .reflexo-vidro {
             background: linear-gradient(
                 135deg,
-                rgba(255, 255, 255, 0.45) 0%,
-                rgba(255, 255, 255, 0.08) 42%,
-                transparent 60%
+                rgba(255, 255, 255, 0.42) 0%,
+                rgba(255, 255, 255, 0.07) 40%,
+                transparent 58%
             );
         }
 
-        /* Hover / Toque no conjunto interativo */
         .gatilho-ampliar:hover .lente-lupa {
             box-shadow:
-                0 30px 60px -10px rgba(0, 12, 26, 0.85),
-                0 0 36px rgba(56, 189, 248, 0.45),
-                inset 0 0 30px rgba(186, 230, 253, 0.5),
-                inset 2px 3px 10px rgba(255, 255, 255, 0.6);
+                0 28px 65px -8px rgba(0, 10, 24, 0.88),
+                0 0 42px rgba(56, 189, 248, 0.45),
+                inset 0 0 32px rgba(186, 230, 253, 0.52),
+                inset 2px 3px 10px rgba(255, 255, 255, 0.65);
         }
 
         /* Transição de Aproximação (Zoom-Through) ao clicar/tocar */
@@ -123,7 +142,7 @@
 
         #telaAberturaAmpliar.ampliando .texto-chamada {
             opacity: 0;
-            transform: translateY(12px);
+            transform: translateY(14px);
             transition: all 0.3s ease;
         }
 
@@ -134,23 +153,13 @@
         }
 
         @keyframes zoomCinematografico {
-            0% {
-                transform: scale(1);
-                opacity: 1;
-            }
-            45% {
-                transform: scale(1.22);
-                opacity: 1;
-            }
-            100% {
-                transform: scale(3.4);
-                opacity: 0;
-            }
+            0% { transform: scale(1); opacity: 1; }
+            42% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(3.5); opacity: 0; }
         }
 
-        /* Pulso suave no texto de convite */
         @keyframes pulsoTexto {
-            0%, 100% { opacity: 0.88; transform: translateY(0); }
+            0%, 100% { opacity: 0.92; transform: translateY(0); }
             50% { opacity: 1; transform: translateY(-2px); }
         }
         .anim-pulso-suave {
@@ -161,15 +170,80 @@
 <body class="bg-uni-bg text-slate-800 antialiased overflow-x-hidden">
 
     <!-- =====================================================================
-         TELA DE ABERTURA INTERATIVA: LUPA + LOGO VETORIAL DO PROGRAMA AMPLIAR
+         TELA DE ABERTURA INTERATIVA: LUPA + LOGO VETORIAL + ELEMENTOS DAS ÁREAS
     ====================================================================== -->
-    <div id="telaAberturaAmpliar" class="fixed inset-0 z-50 splash-bg grid-cientifica flex flex-col items-center justify-center p-6 select-none overflow-hidden">
+    <div id="telaAberturaAmpliar" class="fixed inset-0 z-50 tela-abertura-fundo flex flex-col items-center justify-center p-6 select-none overflow-hidden">
         
         <!-- Halo luminoso central atrás da logo -->
-        <div class="absolute w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] rounded-full bg-sky-400/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute w-[360px] h-[360px] sm:w-[520px] sm:h-[520px] rounded-full bg-sky-400/15 blur-3xl pointer-events-none"></div>
 
-        <!-- Selo Institucional Discreto no Topo -->
-        <div class="absolute top-6 sm:top-8 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.07] border border-white/15 backdrop-blur-md text-sky-200 text-xs font-medium tracking-wide">
+        <!-- CAMADA DE ELEMENTOS DAS ÁREAS DO PROGRAMA (Discretos no mesmo tom azul-ciano da lupa) -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+            <!-- 1. Matemática (Superior Esquerda) -->
+            <div class="elemento-area-bg absolute top-[13%] left-[7%] sm:left-[12%] flex flex-col items-center" style="--rot: -8deg; --dur: 7.5s;">
+                <svg class="w-16 h-16 sm:w-24 sm:h-24" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M36 18 C28 18 26 26 26 36 V64 C26 74 24 82 16 82"/>
+                    <text x="40" y="55" fill="currentColor" stroke="none" font-family="serif" font-style="italic" font-size="22">f(x)dx</text>
+                    <path d="M18 88 H84 M22 88 V32" stroke-dasharray="3 3" stroke-width="1.5"/>
+                </svg>
+            </div>
+
+            <!-- 2. Saúde / Batimento e Cruz (Superior Direita) -->
+            <div class="elemento-area-bg absolute top-[14%] right-[8%] sm:right-[13%]" style="--rot: 6deg; --dur: 8.2s; --delay: 0.8s;">
+                <svg class="w-16 h-16 sm:w-24 sm:h-24" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M50 82 C50 82 16 60 16 36 C16 24 25 16 36 16 C43 16 48 20 50 25 C52 20 57 16 64 16 C75 16 84 24 84 36 C84 60 50 82 50 82 Z"/>
+                    <path d="M24 46 H38 L44 34 L52 58 L58 44 H76"/>
+                </svg>
+            </div>
+
+            <!-- 3. Física / Átomo (Meio Esquerda) -->
+            <div class="elemento-area-bg hidden sm:block absolute top-[46%] left-[5%] lg:left-[9%]" style="--rot: 12deg; --dur: 9s; --delay: 1.2s;">
+                <svg class="w-20 h-20 lg:w-24 lg:h-24" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                    <ellipse cx="50" cy="50" rx="40" ry="15" transform="rotate(30 50 50)"/>
+                    <ellipse cx="50" cy="50" rx="40" ry="15" transform="rotate(-30 50 50)"/>
+                    <ellipse cx="50" cy="50" rx="40" ry="15" transform="rotate(90 50 50)"/>
+                    <circle cx="50" cy="50" r="5" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <!-- 4. Tecnologia / Código e Nó de Rede (Meio Direita) -->
+            <div class="elemento-area-bg hidden sm:block absolute top-[45%] right-[5%] lg:right-[9%]" style="--rot: -10deg; --dur: 7.8s; --delay: 0.4s;">
+                <svg class="w-20 h-20 lg:w-24 lg:h-24" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="14" y="20" width="72" height="52" rx="8"/>
+                    <path d="M38 38 L26 46 L38 54"/>
+                    <path d="M62 38 L74 46 L62 54"/>
+                    <path d="M53 34 L47 58"/>
+                    <path d="M36 80 H64 M50 72 V80"/>
+                </svg>
+            </div>
+
+            <!-- 5. Química / Estrutura Molecular (Inferior Esquerda) -->
+            <div class="elemento-area-bg absolute bottom-[12%] left-[8%] sm:left-[14%]" style="--rot: 5deg; --dur: 8.5s; --delay: 1.5s;">
+                <svg class="w-16 h-16 sm:w-24 sm:h-24" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <polygon points="50,22 72,35 72,61 50,74 28,61 28,35"/>
+                    <circle cx="50" cy="50" r="11" stroke-dasharray="4 3"/>
+                    <line x1="50" y1="22" x2="50" y2="10"/>
+                    <line x1="72" y1="35" x2="84" y2="28"/>
+                    <line x1="72" y1="61" x2="84" y2="68"/>
+                    <circle cx="50" cy="9" r="3" fill="currentColor"/>
+                    <circle cx="85" cy="27" r="3" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <!-- 6. Fotografia / Lente e Obturador (Inferior Direita) -->
+            <div class="elemento-area-bg absolute bottom-[12%] right-[8%] sm:right-[14%]" style="--rot: -7deg; --dur: 7.4s; --delay: 1s;">
+                <svg class="w-16 h-16 sm:w-24 sm:h-24" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="14" y="28" width="72" height="50" rx="9"/>
+                    <path d="M34 28 L40 19 H60 L66 28"/>
+                    <circle cx="50" cy="53" r="16"/>
+                    <circle cx="50" cy="53" r="7"/>
+                    <circle cx="74" cy="37" r="2.5" fill="currentColor"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Selo Institucional no Topo -->
+        <div class="relative z-10 mb-auto mt-2 sm:mt-4 flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.08] border border-sky-300/25 backdrop-blur-md text-sky-100 text-xs font-medium tracking-wide shadow-md">
             <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
             <span>UniCesumar • Programa Institucional de Monitoria</span>
         </div>
@@ -180,110 +254,109 @@
             id="btnAmpliarEntrada"
             onclick="executarTransicaoAmpliar()"
             aria-label="Toque para AMPLIAR seus conhecimentos e entrar no portal"
-            class="gatilho-ampliar group relative flex flex-col items-center focus:outline-none cursor-pointer"
+            class="gatilho-ampliar relative z-10 my-auto group flex flex-col items-center focus:outline-none cursor-pointer"
         >
             <div class="conjunto-central relative flex items-center justify-center">
                 
-                <!-- 1. LOGO VETORIAL DO PROGRAMA AMPLIAR (100% SVG, sem imagem externa) -->
-                <div id="containerLogoVetorial" class="relative z-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 px-6 py-6 transition-transform duration-300 group-hover:scale-[1.03]">
+                <!-- 1. LOGO VETORIAL DO PROGRAMA AMPLIAR -->
+                <div id="containerLogoVetorial" class="relative z-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 px-6 py-4 transition-transform duration-300 group-hover:scale-[1.02]">
                     
-                    <!-- Emblema Geométrico: Anel + 6 Setas Radiais + Perfil com Lâmpada -->
-                    <svg class="w-32 h-32 sm:w-40 sm:h-40 shrink-0 overflow-visible drop-shadow-[0_12px_28px_rgba(0,18,38,0.55)]" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Emblema Geométrico: Anel + 6 Setas Ciano/Azul + Cabeça Centralizada com Lâmpada -->
+                    <svg class="w-32 h-32 sm:w-40 sm:h-40 shrink-0 overflow-visible drop-shadow-[0_14px_28px_rgba(0,12,28,0.65)]" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <defs>
-                            <!-- Gradiente das 6 setas de expansão (âmbar/dourado institucional refinado) -->
-                            <linearGradient id="gradSetasAmpliar" x1="30" y1="20" x2="190" y2="200" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#FDE047"/>
-                                <stop offset="55%" stop-color="#FACC15"/>
-                                <stop offset="100%" stop-color="#EAB308"/>
-                            </linearGradient>
-
-                            <!-- Gradiente do anel estrutural -->
-                            <linearGradient id="gradAnelAmpliar" x1="40" y1="40" x2="180" y2="180" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#FFFFFF"/>
-                                <stop offset="100%" stop-color="#BAE6FD"/>
-                            </linearGradient>
-
-                            <!-- Gradiente ciano da silhueta do estudante -->
-                            <linearGradient id="gradSilhuetaAmpliar" x1="75" y1="65" x2="145" y2="155" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#38BDF8"/>
+                            <!-- Gradiente Ciano/Azul Institucional das 6 Setas -->
+                            <linearGradient id="gradSetasAzul" x1="30" y1="20" x2="190" y2="200" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#BAE6FD"/>
+                                <stop offset="50%" stop-color="#38BDF8"/>
                                 <stop offset="100%" stop-color="#0284C7"/>
                             </linearGradient>
+
+                            <!-- Gradiente do Anel Estrutural -->
+                            <linearGradient id="gradAnelAmpliar" x1="40" y1="40" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="100%" stop-color="#E0F2FE"/>
+                            </linearGradient>
+
+                            <!-- Gradiente do Núcleo Interno -->
+                            <radialGradient id="gradNucleo" cx="50%" cy="45%" r="55%">
+                                <stop offset="0%" stop-color="#00457A"/>
+                                <stop offset="100%" stop-color="#001F3A"/>
+                            </radialGradient>
                         </defs>
 
-                        <!-- Grupo das 6 Setas Radiais (Representando a ampliação do conhecimento em todas as direções) -->
-                        <g class="setas-expansao" fill="url(#gradSetasAmpliar)">
-                            <!-- Seta 0° (Topo) -->
-                            <path d="M110 8 L128 30 H118 V48 H102 V30 H92 Z"/>
-                            <!-- Seta 60° (Superior Direita) -->
-                            <path d="M110 8 L128 30 H118 V48 H102 V30 H92 Z" transform="rotate(60 110 110)"/>
-                            <!-- Seta 120° (Inferior Direita) -->
-                            <path d="M110 8 L128 30 H118 V48 H102 V30 H92 Z" transform="rotate(120 110 110)"/>
-                            <!-- Seta 180° (Base) -->
-                            <path d="M110 8 L128 30 H118 V48 H102 V30 H92 Z" transform="rotate(180 110 110)"/>
-                            <!-- Seta 240° (Inferior Esquerda) -->
-                            <path d="M110 8 L128 30 H118 V48 H102 V30 H92 Z" transform="rotate(240 110 110)"/>
-                            <!-- Seta 300° (Superior Esquerda) -->
-                            <path d="M110 8 L128 30 H118 V48 H102 V30 H92 Z" transform="rotate(300 110 110)"/>
+                        <!-- Grupo das 6 Setas Radiais (Azul Ciano Harmonizado) -->
+                        <g class="setas-expansao" fill="url(#gradSetasAzul)" stroke="#002342" stroke-width="1.5" stroke-linejoin="round">
+                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z"/>
+                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(60 110 110)"/>
+                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(120 110 110)"/>
+                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(180 110 110)"/>
+                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(240 110 110)"/>
+                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(300 110 110)"/>
                         </g>
 
                         <!-- Anel Branco Externo -->
-                        <circle cx="110" cy="110" r="64" fill="url(#gradAnelAmpliar)" stroke="#003B66" stroke-width="3"/>
+                        <circle cx="110" cy="110" r="64" fill="url(#gradAnelAmpliar)" stroke="#002342" stroke-width="3"/>
 
                         <!-- Núcleo Azul Profundo -->
-                        <circle cx="110" cy="110" r="48" fill="#002B4D"/>
+                        <circle cx="110" cy="110" r="50" fill="url(#gradNucleo)"/>
 
-                        <!-- Silhueta Estilizada da Cabeça (voltada para a direita, como na logo original) -->
-                        <path d="M98 153 V140 C86 135 79 123 79 109 C79 89 94 74 113 74 C129 74 141 84 144 99 L150 110 C151 112 149 115 146 115 H143 V124 C143 130 138 134 132 134 H124 V153 Z" fill="url(#gradSilhuetaAmpliar)"/>
+                        <!-- Recorte circular perfeito para o busto/cabeça ficar 100% centralizado -->
+                        <clipPath id="clipNucleoCabeca">
+                            <circle cx="110" cy="110" r="49"/>
+                        </clipPath>
 
-                        <!-- Lâmpada Central Iluminada (Ideia / Aprendizagem) -->
-                        <g class="lampada-ideia">
-                            <!-- Bulbo da lâmpada -->
-                            <path d="M112 83 C103 83 96 90 96 99 C96 105 99 109 103 113 C105 115 106 117 106 119 H118 C118 117 119 115 121 113 C125 109 128 105 128 99 C128 90 121 83 112 83 Z" fill="#FFFFFF"/>
-                            <!-- Base da lâmpada -->
-                            <rect x="107" y="121" width="10" height="3" rx="1.5" fill="#FDE047"/>
-                            <rect x="108.5" y="125.5" width="7" height="2.5" rx="1.25" fill="#FACC15"/>
-                            <!-- Filamento interno sutil -->
-                            <path d="M109 103 L112 97 L115 103" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <g clip-path="url(#clipNucleoCabeca)">
+                            <!-- Silhueta Humana Estilizada, Proporcional e Centralizada em x=110 -->
+                            <path d="M92 162 V146 C80 140 73 127 73 111 C73 90 89 74 110 74 C128 74 142 86 144 103 L149 113 C150 115 148 118 145 118 H142 V127 C142 133 137 137 131 137 H125 V162 Z" fill="#0EA5E9" fill-opacity="0.32" stroke="#7DD3FC" stroke-width="2" stroke-linejoin="round"/>
+
+                            <!-- Lâmpada Centralizada no Eixo (x=110) -->
+                            <g class="lampada-ideia">
+                                <!-- Bulbo simétrico em x=110 -->
+                                <path d="M110 83 C100.5 83 93 90.5 93 100 C93 106 96.2 110.5 100.5 114.2 C102.5 116 103.5 118 103.5 120.5 H116.5 C116.5 118 117.5 116 119.5 114.2 C123.8 110.5 127 106 127 100 C127 90.5 119.5 83 110 83 Z" fill="#FFFFFF"/>
+                                <!-- Base da lâmpada -->
+                                <rect x="104.5" y="122.5" width="11" height="3.2" rx="1.6" fill="#7DD3FC"/>
+                                <rect x="106.5" y="127" width="7" height="2.8" rx="1.4" fill="#38BDF8"/>
+                                <!-- Filamento interno -->
+                                <path d="M106.5 105 L110 98 L113.5 105" stroke="#003B66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="110" y1="105" x2="110" y2="115" stroke="#003B66" stroke-width="2" stroke-linecap="round"/>
+                            </g>
                         </g>
                     </svg>
 
                     <!-- Tipografia Vetorial da Marca -->
                     <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
-                        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.38em] text-sky-300 uppercase mb-0.5">
+                        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.42em] text-sky-300 uppercase mb-1 drop-shadow">
                             PROGRAMA
                         </span>
-                        <span class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-none drop-shadow-[0_4px_16px_rgba(0,0,0,0.4)]">
-                            AMPLI<span class="text-sky-300">AR</span>
+                        <span class="texto-ampliar-contorno font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-none">
+                            AMPLIAR
                         </span>
-                        <div class="mt-2.5 flex items-center gap-1.5">
-                            <span class="h-1 w-8 rounded-full bg-amber-400"></span>
-                            <span class="h-1 w-3 rounded-full bg-sky-400"></span>
-                            <span class="h-1 w-1.5 rounded-full bg-white/60"></span>
+                        <div class="mt-3 flex items-center gap-1.5">
+                            <span class="h-1.5 w-10 rounded-full bg-sky-400"></span>
+                            <span class="h-1.5 w-4 rounded-full bg-white"></span>
+                            <span class="h-1.5 w-2 rounded-full bg-sky-300/70"></span>
                         </div>
                     </div>
                 </div>
 
-                <!-- 2. LENTE DA LUPA SOBREPOSTA (Efeito Óptico Interativo) -->
+                <!-- 2. LENTE DA LUPA SOBREPOSTA (Com maior raio de deslocamento) -->
                 <div id="lupaInterativa" class="pointer-events-none absolute z-20 flex items-center justify-center">
-                    <!-- Aro Circular de Vidro da Lupa -->
-                    <div class="lente-lupa relative w-[250px] h-[250px] sm:w-[320px] sm:h-[320px] rounded-full border-[5px] sm:border-[6px] border-sky-200/80">
+                    <div class="lente-lupa relative w-[230px] h-[230px] sm:w-[290px] sm:h-[290px] rounded-full border-[5px] sm:border-[6px] border-sky-200/85">
                         
-                        <!-- Anel Interno Dourado/Ciano de Precisão Óptica -->
-                        <div class="absolute inset-1.5 rounded-full border border-amber-300/45"></div>
+                        <!-- Anel Interno de Precisão Óptica -->
+                        <div class="absolute inset-1.5 rounded-full border border-sky-300/50"></div>
 
                         <!-- Reflexo Curvo do Vidro -->
                         <div class="reflexo-vidro absolute inset-2 rounded-full"></div>
 
                         <!-- Ponto de Brilho Especular -->
-                        <div class="absolute top-6 left-9 w-8 h-3 -rotate-35 rounded-full bg-white/40 blur-[1px]"></div>
+                        <div class="absolute top-6 left-8 w-8 h-3 -rotate-35 rounded-full bg-white/45 blur-[1px]"></div>
 
-                        <!-- Cabo da Lupa (Posicionado em 45° no canto inferior direito) -->
-                        <div class="absolute -bottom-[68px] -right-[68px] sm:-bottom-[82px] sm:-right-[82px] w-24 sm:w-28 h-5 sm:h-6 rotate-45 origin-top-left flex items-center">
-                            <!-- Pescoço metálico -->
-                            <div class="w-4 h-3.5 bg-gradient-to-b from-slate-200 to-slate-400 rounded-l-sm shadow"></div>
-                            <!-- Empunhadura ergonômica -->
-                            <div class="flex-1 h-full rounded-r-full bg-gradient-to-r from-[#005A9C] via-[#003B66] to-[#001E36] border-y border-r border-sky-300/50 shadow-[0_10px_20px_rgba(0,0,0,0.6)] flex items-center justify-end pr-2.5">
-                                <span class="w-2 h-2 rounded-full bg-amber-400/90"></span>
+                        <!-- Cabo da Lupa (Posicionamento compacto para não cobrir o texto inferior) -->
+                        <div class="absolute -bottom-[54px] -right-[54px] sm:-bottom-[66px] sm:-right-[66px] w-20 sm:w-24 h-4.5 sm:h-5 rotate-45 origin-top-left flex items-center">
+                            <div class="w-3.5 h-3 bg-gradient-to-b from-slate-100 to-slate-400 rounded-l-sm shadow"></div>
+                            <div class="flex-1 h-full rounded-r-full bg-gradient-to-r from-[#005A9C] via-[#003B66] to-[#00162B] border-y border-r border-sky-300/60 shadow-[0_10px_22px_rgba(0,0,0,0.75)] flex items-center justify-end pr-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-sky-300"></span>
                             </div>
                         </div>
                     </div>
@@ -292,18 +365,21 @@
             </div>
 
             <!-- 3. CHAMADA HARMÔNICA ABAIXO DA LUPA -->
-            <div class="texto-chamada mt-16 sm:mt-20 flex flex-col items-center gap-2.5 anim-pulso-suave">
-                <div class="px-5 py-2.5 rounded-2xl bg-white/[0.08] group-hover:bg-white/[0.15] border border-white/20 group-hover:border-sky-300/60 backdrop-blur-md shadow-lg transition-all flex items-center gap-2.5">
-                    <i class="ph-bold ph-magnifying-glass-plus text-xl text-amber-300 group-hover:scale-125 transition-transform"></i>
+            <div class="texto-chamada mt-14 sm:mt-16 flex flex-col items-center gap-2 anim-pulso-suave">
+                <div class="px-5 py-2.5 rounded-2xl bg-[#001B33]/75 group-hover:bg-[#002B4D]/90 border border-sky-300/35 group-hover:border-sky-300/80 backdrop-blur-md shadow-[0_10px_30px_rgba(0,10,24,0.5)] transition-all flex items-center gap-2.5">
+                    <i class="ph-bold ph-magnifying-glass-plus text-xl text-sky-300 group-hover:scale-125 transition-transform"></i>
                     <span class="font-display text-sm sm:text-lg font-semibold text-white tracking-wide">
-                        Toque para <strong class="font-extrabold text-sky-300 underline decoration-amber-400/80 decoration-2 underline-offset-4">AMPLIAR</strong> seus conhecimentos
+                        Toque para <strong class="font-extrabold text-sky-300 underline decoration-sky-400 decoration-2 underline-offset-4">AMPLIAR</strong> seus conhecimentos
                     </span>
                 </div>
-                <span class="text-[11px] text-sky-200/75 tracking-wider uppercase">
-                    Clique ou toque na lupa para acessar as monitorias
+                <span class="text-[11px] text-sky-200/80 tracking-wider uppercase font-medium">
+                    Mova a lupa e clique para acessar as monitorias
                 </span>
             </div>
         </button>
+
+        <!-- Espaçador inferior equilibrado -->
+        <div class="mt-auto h-4"></div>
 
     </div>
 
@@ -313,23 +389,22 @@
     <div id="conteudoPrincipalPortal" class="min-h-screen flex flex-col opacity-0 transition-opacity duration-700">
         <header class="bg-uni-dark text-white h-16 px-4 sm:px-8 flex items-center justify-between shadow-md">
             <div class="flex items-center gap-3">
-                <!-- Miniatura da mesma logo vetorial no cabeçalho -->
                 <svg class="w-9 h-9" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g fill="#FACC15">
-                        <path d="M110 8 L128 30 H118 V48 H102 V30 H92 Z"/>
-                        <path d="M110 8 L128 30 H118 V48 H102 V30 H92 Z" transform="rotate(60 110 110)"/>
-                        <path d="M110 8 L128 30 H118 V48 H102 V30 H92 Z" transform="rotate(120 110 110)"/>
-                        <path d="M110 8 L128 30 H118 V48 H102 V30 H92 Z" transform="rotate(180 110 110)"/>
-                        <path d="M110 8 L128 30 H118 V48 H102 V30 H92 Z" transform="rotate(240 110 110)"/>
-                        <path d="M110 8 L128 30 H118 V48 H102 V30 H92 Z" transform="rotate(300 110 110)"/>
+                    <g fill="#38BDF8">
+                        <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z"/>
+                        <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(60 110 110)"/>
+                        <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(120 110 110)"/>
+                        <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(180 110 110)"/>
+                        <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(240 110 110)"/>
+                        <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(300 110 110)"/>
                     </g>
                     <circle cx="110" cy="110" r="64" fill="#FFFFFF"/>
-                    <circle cx="110" cy="110" r="48" fill="#002B4D"/>
-                    <path d="M98 153 V140 C86 135 79 123 79 109 C79 89 94 74 113 74 C129 74 141 84 144 99 L150 110 C151 112 149 115 146 115 H143 V124 C143 130 138 134 132 134 H124 V153 Z" fill="#38BDF8"/>
-                    <path d="M112 83 C103 83 96 90 96 99 C96 105 99 109 103 113 C105 115 106 117 106 119 H118 C118 117 119 115 121 113 C125 109 128 105 128 99 C128 90 121 83 112 83 Z" fill="#FFFFFF"/>
+                    <circle cx="110" cy="110" r="50" fill="#002342"/>
+                    <path d="M110 83 C100.5 83 93 90.5 93 100 C93 106 96.2 110.5 100.5 114.2 C102.5 116 103.5 118 103.5 120.5 H116.5 C116.5 118 117.5 116 119.5 114.2 C123.8 110.5 127 106 127 100 C127 90.5 119.5 83 110 83 Z" fill="#FFFFFF"/>
+                    <rect x="104.5" y="122.5" width="11" height="3.2" rx="1.6" fill="#7DD3FC"/>
                 </svg>
                 <div class="flex items-center gap-2 leading-none">
-                    <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight">AMPLI<span class="text-sky-300">AR</span></span>
+                    <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight">AMPLIAR</span>
                     <span class="text-white/30">|</span>
                     <span class="text-xs sm:text-sm text-sky-100 font-medium">UniCesumar</span>
                 </div>
@@ -365,27 +440,27 @@
         const conteudoPortal = document.getElementById('conteudoPrincipalPortal');
         let transicaoEmAndamento = false;
 
-        // Efeito óptico sutil: a lupa acompanha suavemente o ponteiro no desktop
+        // Raio ampliado de movimento da lupa acompanhando o mouse em toda a área da logo
         telaAbertura.addEventListener('mousemove', (e) => {
             if (transicaoEmAndamento) return;
             const rect = telaAbertura.getBoundingClientRect();
             const relX = (e.clientX - rect.width / 2) / (rect.width / 2);
             const relY = (e.clientY - rect.height / 2) / (rect.height / 2);
 
-            const deslocamentoX = relX * 22;
-            const deslocamentoY = relY * 16;
+            // Raio ampliado: até 135px na horizontal e 85px na vertical
+            const deslocamentoX = Math.max(-135, Math.min(135, relX * 190));
+            const deslocamentoY = Math.max(-85, Math.min(85, relY * 120));
 
             lupa.style.transform = `translate(${deslocamentoX}px, ${deslocamentoY}px)`;
-            logoVetorial.style.transform = `translate(${-deslocamentoX * 0.25}px, ${-deslocamentoY * 0.25}px) scale(1.02)`;
+            logoVetorial.style.transform = `translate(${-deslocamentoX * 0.08}px, ${-deslocamentoY * 0.08}px)`;
         });
 
         telaAbertura.addEventListener('mouseleave', () => {
             if (transicaoEmAndamento) return;
             lupa.style.transform = 'translate(0px, 0px)';
-            logoVetorial.style.transform = 'translate(0px, 0px) scale(1)';
+            logoVetorial.style.transform = 'translate(0px, 0px)';
         });
 
-        // Executa o efeito de aproximação (Zoom-Through) e revela a página principal
         function executarTransicaoAmpliar() {
             if (transicaoEmAndamento) return;
             transicaoEmAndamento = true;
@@ -400,7 +475,6 @@
             }, 620);
         }
 
-        // Função auxiliar para você testar a abertura novamente sem precisar dar F5
         function reverAnimacaoAbertura() {
             transicaoEmAndamento = false;
             conteudoPortal.classList.add('opacity-0');
