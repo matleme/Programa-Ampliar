@@ -1981,7 +1981,7 @@
 
             const badgeCiclo = document.getElementById("badgeCicloAtualMonitorias");
             if (badgeCiclo && estadoApp.config.cicloAtual) {
-                badgeCiclo.textContent = "Ciclo " + estadoApp.config.cicloAtual;
+                badgeCiclo.textContent = "Ciclo " + normalizarCiclo(estadoApp.config.cicloAtual);
             }
 
             const btnAnexo = document.getElementById("btnAnexarPdfCircular");
@@ -2110,6 +2110,7 @@
             estadoApp.moduloFiltro = "todos";
 
             document.getElementById("telaInicialCursos").classList.add("hidden");
+            document.getElementById("secaoChatComunidade").classList.add("hidden");
             document.getElementById("telaConteudoCurso").classList.remove("hidden");
 
             const nomeArea = NOMES_AREAS[area] || area;
@@ -2141,6 +2142,7 @@
             estadoApp.cursoAtual = null;
             document.getElementById("telaConteudoCurso").classList.add("hidden");
             document.getElementById("telaInicialCursos").classList.remove("hidden");
+            document.getElementById("secaoChatComunidade").classList.remove("hidden");
             filtrarChatDisciplina("todas");
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
@@ -2194,18 +2196,18 @@
             const gridAnteriores = document.getElementById("gridMonitoriasAnteriores");
             if (!area || !gridAtuais) return;
 
-            const cicloVigente = String(estadoApp.config.cicloAtual || "2026/2").trim().toLowerCase();
+            const cicloVigente = normalizarCiclo(estadoApp.config.cicloAtual || "2026/2").toLowerCase();
 
             // Filtra monitorias que pertencem à área atual (suporta múltiplas áreas separadas por vírgula)
             const daArea = estadoApp.monitorias.filter(m => parseAreasMonitoria(m.areas).includes(area));
 
-            const vigentes = daArea.filter(m => String(m.anoModulo || "").trim().toLowerCase() === cicloVigente);
-            const anteriores = daArea.filter(m => String(m.anoModulo || "").trim().toLowerCase() !== cicloVigente);
+            const vigentes = daArea.filter(m => normalizarCiclo(m.anoModulo).toLowerCase() === cicloVigente);
+            const anteriores = daArea.filter(m => normalizarCiclo(m.anoModulo).toLowerCase() !== cicloVigente);
 
             if (vigentes.length === 0) {
                 gridAtuais.innerHTML = `
                     <div class="col-span-full bg-white/90 rounded-2xl p-6 border border-amp-border text-center text-xs sm:text-sm text-slate-500">
-                        Nenhuma monitoria ativa no ciclo <strong>${estadoApp.config.cicloAtual}</strong> para ${NOMES_AREAS[area]} no momento.
+                        Nenhuma monitoria ativa no ciclo <strong>${normalizarCiclo(estadoApp.config.cicloAtual)}</strong> para ${NOMES_AREAS[area]} no momento.
                     </div>
                 `;
             } else {
@@ -2223,10 +2225,21 @@
             }
         }
 
-        function formatarCicloCurto(valor) {
+        function normalizarCiclo(valor) {
             const s = String(valor || "").trim();
-            if (!s || s.includes("GMT") || s.length > 15) return "";
+            if (!s) return "";
+            // Se o Google Sheets converteu "2026/2" em Date ("Sun Feb 01 2026..."), extrai Ano e Mês
+            if (s.includes("GMT") || /^\w{3}\s+\w{3}\s+\d{2}\s+\d{4}/.test(s)) {
+                const d = new Date(s);
+                if (!isNaN(d.getTime())) {
+                    return `${d.getFullYear()}/${d.getMonth() + 1}`;
+                }
+            }
             return s;
+        }
+
+        function formatarCicloCurto(valor) {
+            return normalizarCiclo(valor);
         }
 
         function criarCardMonitoriaHTML(m, ehAnterior) {
