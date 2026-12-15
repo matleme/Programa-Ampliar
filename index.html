@@ -58,12 +58,12 @@
            ESTILOS DA TELA DE ABERTURA INTERATIVA (LUPA)
         ====================================================================== */
         .tela-abertura-fundo {
-            background-color: #002342;
+            background-color: #F8FAFC;
             background-image: 
-                radial-gradient(circle at 50% 44%, rgba(0, 119, 204, 0.52) 0%, rgba(0, 49, 86, 0.85) 55%, #00162B 100%),
-                linear-gradient(to right, rgba(125, 211, 252, 0.08) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(125, 211, 252, 0.08) 1px, transparent 1px);
-            background-size: 100% 100%, 38px 38px, 38px 38px;
+                radial-gradient(circle at 50% 44%, rgba(224, 242, 254, 0.95) 0%, rgba(240, 249, 255, 0.88) 55%, #F1F5F9 100%),
+                linear-gradient(to right, rgba(2, 132, 199, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(2, 132, 199, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 36px 36px, 36px 36px;
         }
 
         @keyframes flutuarSuave {
@@ -71,7 +71,7 @@
             50% { transform: translateY(-8px) rotate(calc(var(--rot, 0deg) + 3deg)); }
         }
         .elemento-area-bg {
-            color: rgba(125, 211, 252, 0.14);
+            color: rgba(2, 132, 199, 0.16);
             animation: flutuarSuave var(--dur, 7s) ease-in-out infinite;
             animation-delay: var(--delay, 0s);
         }
@@ -309,8 +309,8 @@
         </div>
 
         <!-- Selo Institucional no Topo -->
-        <div class="relative z-10 mb-auto mt-2 sm:mt-4 flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.08] border border-sky-300/25 backdrop-blur-md text-sky-100 text-xs font-medium tracking-wide shadow-md pointer-events-none">
-            <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+        <div class="relative z-10 mb-auto mt-2 sm:mt-4 flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-sky-200 backdrop-blur-md text-amp-dark text-xs font-semibold tracking-wide shadow-sm pointer-events-none">
+            <span class="w-2 h-2 rounded-full bg-amp-vibrant animate-ping"></span>
             <span>UniCesumar • Programa Institucional de Aprofundamento</span>
         </div>
 
@@ -376,16 +376,16 @@
 
                     <!-- Tipografia Vetorial da Marca -->
                     <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
-                        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.42em] text-sky-300 uppercase mb-1 drop-shadow">
+                        <span class="font-display font-extrabold text-xs sm:text-sm tracking-[0.42em] text-amp-vibrant uppercase mb-1">
                             PROGRAMA
                         </span>
-                        <span class="texto-ampliar-contorno font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-none">
+                        <span class="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-none text-amp-dark drop-shadow-xs">
                             AMPLIAR
                         </span>
                         <div class="mt-3 flex items-center gap-1.5">
-                            <span class="h-1.5 w-10 rounded-full bg-sky-400"></span>
-                            <span class="h-1.5 w-4 rounded-full bg-white"></span>
-                            <span class="h-1.5 w-2 rounded-full bg-sky-300/70"></span>
+                            <span class="h-1.5 w-10 rounded-full bg-amp-vibrant"></span>
+                            <span class="h-1.5 w-4 rounded-full bg-amp-dark"></span>
+                            <span class="h-1.5 w-2 rounded-full bg-sky-400"></span>
                         </div>
                     </div>
                 </div>
@@ -411,13 +411,13 @@
 
             <!-- 3. CHAMADA HARMÔNICA ABAIXO DA LUPA -->
             <div class="texto-chamada mt-14 sm:mt-16 flex flex-col items-center gap-2 anim-pulso-suave">
-                <div class="px-5 py-2.5 rounded-2xl bg-[#001B33]/75 group-hover:bg-[#002B4D]/90 border border-sky-300/35 group-hover:border-sky-300/80 backdrop-blur-md shadow-[0_10px_30px_rgba(0,10,24,0.5)] transition-all flex items-center gap-2.5">
-                    <i class="ph-bold ph-magnifying-glass-plus text-xl text-sky-300 group-hover:scale-125 transition-transform"></i>
-                    <span class="font-display text-sm sm:text-lg font-semibold text-white tracking-wide">
-                        Toque para <strong class="font-extrabold text-sky-300 underline decoration-sky-400 decoration-2 underline-offset-4">AMPLIAR</strong> seus conhecimentos
+                <div class="px-5 py-2.5 rounded-2xl bg-white/95 group-hover:bg-white border border-sky-200 group-hover:border-amp-vibrant backdrop-blur-md shadow-lg transition-all flex items-center gap-2.5">
+                    <i class="ph-bold ph-magnifying-glass-plus text-xl text-amp-vibrant group-hover:scale-125 transition-transform"></i>
+                    <span class="font-display text-sm sm:text-lg font-semibold text-amp-dark tracking-wide">
+                        Toque para <strong class="font-extrabold text-amp-vibrant underline decoration-sky-400 decoration-2 underline-offset-4">AMPLIAR</strong> seus conhecimentos
                     </span>
                 </div>
-                <span class="text-[11px] text-sky-200/80 tracking-wider uppercase font-medium">
+                <span class="text-[11px] text-slate-500 tracking-wider uppercase font-semibold">
                     Clique em qualquer lugar da tela para acessar as trilhas
                 </span>
             </div>
@@ -571,10 +571,14 @@
                     Fotografia
                 </button>
             </nav>
+        </div>
+    </header>
 
     <!-- =====================================================================
          CONTEÚDO PRINCIPAL (SOBRE O FUNDO PAPEL QUADRICULADO BRANCO)
     ====================================================================== -->
+
+    
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
 
         <!-- =================================================================
@@ -582,48 +586,51 @@
         ================================================================== -->
         <div id="telaInicialCursos" class="space-y-9 animate-[fadeIn_0.25s_ease-out]">
             
-            <!-- 1. BANNER INTERDISCIPLINAR MINIMALISTA COM LUPA VETORIAL -->
-            <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#041E36] via-amp-dark to-amp-medium text-white p-6 sm:p-8 lg:px-10 lg:py-9 shadow-soft border border-white/10">
+            <!-- 1. BANNER INTERDISCIPLINAR CLARO COM LUPA VETORIAL -->
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-sky-50/90 to-cyan-50/70 text-amp-dark p-6 sm:p-8 lg:px-10 lg:py-9 shadow-soft border border-sky-200/80">
                 
+                <!-- Barra de destaque superior -->
+                <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amp-medium via-amp-vibrant to-cyan-400"></div>
+
                 <!-- Malha quadriculada sutil dentro do banner -->
-                <div class="absolute inset-0 opacity-[0.07] pointer-events-none" 
-                     style="background-image: linear-gradient(to right, #38BDF8 1px, transparent 1px), linear-gradient(to bottom, #38BDF8 1px, transparent 1px); background-size: 24px 24px;">
+                <div class="absolute inset-0 opacity-[0.45] pointer-events-none" 
+                     style="background-image: linear-gradient(to right, rgba(2, 132, 199, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(2, 132, 199, 0.06) 1px, transparent 1px); background-size: 24px 24px;">
                 </div>
-                <div class="absolute -right-12 -top-12 w-72 h-72 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none"></div>
-                <div class="absolute left-1/4 -bottom-24 w-72 h-72 rounded-full bg-teal-400/10 blur-3xl pointer-events-none"></div>
+                <div class="absolute -right-12 -top-12 w-72 h-72 rounded-full bg-sky-300/20 blur-3xl pointer-events-none"></div>
+                <div class="absolute left-1/4 -bottom-24 w-72 h-72 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none"></div>
 
                 <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 lg:gap-10">
                     
                     <!-- Coluna Esquerda: Proposta de Valor Clara -->
                     <div class="max-w-xl space-y-3.5 text-center md:text-left flex flex-col items-center md:items-start">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/25 text-xs font-semibold text-cyan-200 tracking-wide">
-                            <i class="ph-fill ph-compass text-cyan-300"></i>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-100/90 border border-sky-200 text-xs font-bold text-amp-medium tracking-wide shadow-2xs">
+                            <i class="ph-fill ph-compass text-amp-vibrant"></i>
                             <span>Aprofundamento & Interdisciplinaridade • UniCesumar</span>
                         </div>
                         
-                        <h1 class="font-display text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-white leading-tight">
-                            Expanda seus horizontes com o Programa Ampliar
+                        <h1 class="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold tracking-tight text-amp-dark leading-[1.15]">
+                            Expanda seus horizontes com o <span class="text-transparent bg-clip-text bg-gradient-to-r from-amp-medium to-amp-vibrant">Programa Ampliar</span>
                         </h1>
                         
-                        <p class="text-sm sm:text-base text-sky-100/85 leading-relaxed max-w-lg">
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-lg">
                             Selecione seu curso para explorar trilhas de aprofundamento, conexões interdisciplinares e trocar ideias no chat com colegas e docentes.
                         </p>
                     </div>
 
-                    <!-- Coluna Direita: Emblema da Lupa Interdisciplinar + Botão de Avaliação -->
+                    <!-- Coluna Direita: Emblema da Lupa Interdisciplinar + Ações -->
                     <div class="shrink-0 w-full md:w-auto flex flex-col items-center gap-3">
-                        <div onclick="reverAnimacaoAbertura()" title="Clique para rever a animação da lupa" class="ampliar-logo-card relative group w-full sm:w-auto justify-center flex items-center gap-4 px-5 py-4 sm:px-6 sm:py-5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.10] transition-colors duration-300 backdrop-blur-md border border-white/15 hover:border-cyan-300/40 shadow-lg cursor-pointer">
+                        <div onclick="reverAnimacaoAbertura()" title="Clique para rever a animação da lupa" class="ampliar-logo-card relative group w-full sm:w-auto justify-center flex items-center gap-4 px-5 py-4 sm:px-6 sm:py-5 rounded-2xl bg-white/95 hover:bg-white transition-all duration-300 backdrop-blur-md border border-sky-200/90 hover:border-amp-vibrant shadow-soft hover:shadow-card-hover cursor-pointer">
                             
                             <!-- Ilustração Vetorial Minimalista: Lupa + Elementos Interdisciplinares -->
-                            <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 overflow-visible drop-shadow-[0_6px_16px_rgba(34,211,238,0.28)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 overflow-visible drop-shadow-[0_6px_14px_rgba(2,132,199,0.22)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <defs>
                                     <linearGradient id="lupaGradiente" x1="16" y1="16" x2="72" y2="72" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#67E8F9"/>
-                                        <stop offset="100%" stop-color="#0284C7"/>
+                                        <stop offset="0%" stop-color="#0EA5E9"/>
+                                        <stop offset="100%" stop-color="#062846"/>
                                     </linearGradient>
                                     <radialGradient id="lenteBrilho" cx="40%" cy="35%" r="60%">
-                                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
-                                        <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.03"/>
+                                        <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.85"/>
+                                        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.12"/>
                                     </radialGradient>
                                 </defs>
 
@@ -631,56 +638,56 @@
                                 
                                 <g class="lupa-aro">
                                     <path d="M64 64L83 83" stroke="url(#lupaGradiente)" stroke-width="7" stroke-linecap="round"/>
-                                    <path d="M68 68L82 82" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                                    <path d="M68 68L82 82" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
                                     
                                     <circle cx="44" cy="44" r="27" stroke="url(#lupaGradiente)" stroke-width="4.5"/>
-                                    <circle cx="44" cy="44" r="22" stroke="#BAE6FD" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+                                    <circle cx="44" cy="44" r="22" stroke="#0284C7" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.55"/>
 
-                                    <path d="M31 50C35 50 37 36 43 36C49 36 50 48 56 44" stroke="#67E8F9" stroke-width="2.2" stroke-linecap="round"/>
-                                    <circle cx="43" cy="36" r="2.5" fill="#FACC15"/>
-                                    <circle cx="56" cy="44" r="2.5" fill="#34D399"/>
+                                    <path d="M31 50C35 50 37 36 43 36C49 36 50 48 56 44" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round"/>
+                                    <circle cx="43" cy="36" r="2.6" fill="#F59E0B"/>
+                                    <circle cx="56" cy="44" r="2.6" fill="#10B981"/>
                                 </g>
 
-                                <circle class="particula-1" cx="44" cy="9" r="3.2" fill="#38BDF8"/>
-                                <circle class="particula-2" cx="81" cy="32" r="3.2" fill="#818CF8"/>
-                                <circle class="particula-3" cx="12" cy="64" r="3.2" fill="#34D399"/>
+                                <circle class="particula-1" cx="44" cy="9" r="3.4" fill="#0284C7"/>
+                                <circle class="particula-2" cx="81" cy="32" r="3.4" fill="#6366F1"/>
+                                <circle class="particula-3" cx="12" cy="64" r="3.4" fill="#10B981"/>
                             </svg>
 
                             <!-- Tipografia Programa Ampliar -->
                             <div class="flex flex-col text-left">
-                                <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-300">
+                                <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amp-vibrant">
                                     Programa
                                 </span>
-                                <span class="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight leading-none mt-0.5">
+                                <span class="font-display font-extrabold text-2xl sm:text-3xl text-amp-dark tracking-tight leading-none mt-0.5">
                                     AMPLIAR
                                 </span>
-                                <span class="text-[11px] font-medium text-sky-200/85 mt-1">
-                                    Conexões em Exatas
+                                <span class="text-[11px] font-medium text-slate-500 mt-1">
+                                    Conexões Interdisciplinares
                                 </span>
-                                <div class="flex flex-wrap items-center gap-1 mt-2 max-w-[230px]">
-                                    <span class="px-1.5 py-0.5 rounded bg-sky-400/20 text-sky-200 text-[8px] font-bold tracking-wider">MATEMÁTICA</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-indigo-400/20 text-indigo-200 text-[8px] font-bold tracking-wider">FÍSICA</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-200 text-[8px] font-bold tracking-wider">QUÍMICA</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-purple-400/20 text-purple-200 text-[8px] font-bold tracking-wider">TECNOLOGIA</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-rose-400/20 text-rose-200 text-[8px] font-bold tracking-wider">SAÚDE</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 text-[8px] font-bold tracking-wider">FOTOGRAFIA</span>
+                                <div class="flex flex-wrap items-center gap-1 mt-2 max-w-[235px]">
+                                    <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[8px] font-bold tracking-wider">MATEMÁTICA</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[8px] font-bold tracking-wider">FÍSICA</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 text-[8px] font-bold tracking-wider">QUÍMICA</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[8px] font-bold tracking-wider">TECNOLOGIA</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[8px] font-bold tracking-wider">SAÚDE</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[8px] font-bold tracking-wider">FOTOGRAFIA</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Linha de Botões abaixo da logo: Avaliação + Grupos de WhatsApp -->
-                        <div class="flex items-center justify-center gap-2">
+                        <div class="flex items-center justify-center gap-2 w-full sm:w-auto">
                             <!-- Botão de Avaliação do Programa -->
                             <button 
                                 type="button"
                                 onclick="abrirModalFeedback()"
-                                class="group px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.98] backdrop-blur-md border border-white/20 hover:border-cyan-300/60 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2.5 shadow-sm transition-all cursor-pointer"
+                                class="group flex-1 sm:flex-initial justify-center px-4 py-2.5 rounded-xl bg-white hover:bg-sky-50 active:scale-[0.98] border border-sky-200 hover:border-amp-vibrant text-amp-dark text-xs sm:text-sm font-bold inline-flex items-center gap-2.5 shadow-2xs transition-all cursor-pointer"
                             >
-                                <span class="w-6 h-6 rounded-lg bg-cyan-400/20 text-cyan-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <span class="w-6 h-6 rounded-lg bg-sky-100 text-amp-vibrant flex items-center justify-center group-hover:scale-110 transition-transform">
                                     <i class="ph-fill ph-chat-teardrop-text text-sm"></i>
                                 </span>
                                 <span>Avaliar o Programa Ampliar</span>
-                                <i class="ph-bold ph-caret-right text-xs text-cyan-300 group-hover:translate-x-0.5 transition-transform"></i>
+                                <i class="ph-bold ph-caret-right text-xs text-amp-vibrant group-hover:translate-x-0.5 transition-transform"></i>
                             </button>
 
                             <!-- Botão Grupos de WhatsApp (Controlado pela chave Liga/Desliga na Coordenação) -->
@@ -690,7 +697,7 @@
                                 onclick="abrirModalWhatsapp()"
                                 title="Grupos de WhatsApp dos Cursos"
                                 aria-label="Grupos de WhatsApp dos Cursos"
-                                class="group w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.98] backdrop-blur-md border border-white/20 hover:border-[#25D366]/70 text-cyan-300 hover:text-[#25D366] inline-flex items-center justify-center shadow-sm transition-all duration-200 cursor-pointer shrink-0"
+                                class="group w-10 h-10 rounded-xl bg-white hover:bg-emerald-50 active:scale-[0.98] border border-sky-200 hover:border-emerald-500 text-emerald-600 inline-flex items-center justify-center shadow-2xs transition-all duration-200 cursor-pointer shrink-0"
                             >
                                 <svg class="w-5 h-5 group-hover:scale-110 transition-transform duration-200" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <path d="M12.031 2C6.508 2 2.023 6.485 2.023 12.008c0 1.766.461 3.489 1.337 5.008L2 22l5.128-1.345a9.96 9.96 0 0 0 4.903 1.284h.004c5.522 0 10.008-4.485 10.008-10.008A9.946 9.946 0 0 0 19.11 4.93 9.936 9.936 0 0 0 12.031 2Zm0 18.252h-.003a8.268 8.268 0 0 1-4.215-1.153l-.302-.18-3.133.822.836-3.054-.197-.313a8.257 8.257 0 0 1-1.268-4.366c0-4.573 3.721-8.294 8.297-8.294 2.215 0 4.298.864 5.864 2.431a8.241 8.241 0 0 1 2.426 5.866c-.002 4.574-3.723 8.241-8.297 8.241Zm4.55-6.212c-.249-.125-1.475-.728-1.704-.811-.228-.083-.395-.125-.561.125-.166.25-.644.811-.79.978-.145.166-.291.187-.54.062-.25-.125-1.053-.388-2.006-1.238-.742-.662-1.243-1.479-1.388-1.729-.146-.249-.016-.384.11-.509.112-.111.249-.291.374-.437.124-.145.166-.249.249-.416.083-.166.042-.312-.021-.437-.062-.125-.561-1.352-.769-1.851-.202-.486-.408-.42-.561-.428-.145-.007-.312-.009-.478-.009a.916.916 0 0 0-.665.312c-.229.25-.873.853-.873 2.08s.894 2.413 1.019 2.58c.124.166 1.759 2.686 4.262 3.767.595.257 1.06.41 1.422.525.598.19 1.142.163 1.572.099.48-.072 1.475-.603 1.683-1.186.208-.582.208-1.081.145-1.185-.062-.104-.228-.166-.478-.291Z"/>
