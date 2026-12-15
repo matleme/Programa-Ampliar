@@ -1,21 +1,30 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Programa AMPLIAR | UniCesumar</title>
-
+    <title>Programa Ampliar | UniCesumar</title>
+    
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-
+    
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
+    <!-- Emojis modernos -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+
+    <!-- KaTeX para renderização de fórmulas LaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="inicializarRenderizacaoKatex()"></script>
+
+    <!-- Paleta Programa Ampliar (Identidade Própria Harmônica com UniCesumar) -->
     <script>
         tailwind.config = {
             theme: {
@@ -25,450 +34,2030 @@
                         display: ['Plus Jakarta Sans', 'sans-serif'],
                     },
                     colors: {
-                        uni: {
-                            deep: '#001B33',
-                            dark: '#003B66',
-                            medium: '#005A9C',
-                            vibrant: '#0077CC',
-                            cyan: '#38BDF8',
-                            bg: '#F4F7FA',
+                        amp: {
+                            dark: '#062846',      /* Azul petróleo profundo */
+                            medium: '#0B4F7A',    /* Azul oceano */
+                            vibrant: '#0284C7',   /* Azul ciano vibrante */
+                            cyan: '#22D3EE',      /* Destaque lupa / ciano luminoso */
+                            light: '#E0F2FE',     /* Azul névoa */
+                            paper: '#FAFCFF',     /* Base papel branco */
+                            border: '#DCE6F1',    /* Linha quadriculada sutil */
                         }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(6, 40, 70, 0.05)',
+                        'card-hover': '0 14px 30px -6px rgba(11, 79, 122, 0.14)',
+                        'lupa-glow': '0 18px 42px -8px rgba(34, 211, 238, 0.35)',
                     }
                 }
             }
         }
     </script>
-
     <style>
-        /* =====================================================================
-           FUNDO INSTITUCIONAL AZUL PROFUNDO + MALHA QUADRICULADA
-        ====================================================================== */
-        .tela-abertura-fundo {
-            background-color: #002342;
+        /* Fundo de Papel Quadriculado Branco Minimalista */
+        .bg-papel-quadriculado {
+            background-color: #FAFCFF;
             background-image: 
-                radial-gradient(circle at 50% 44%, rgba(0, 119, 204, 0.52) 0%, rgba(0, 49, 86, 0.85) 55%, #00162B 100%),
-                linear-gradient(to right, rgba(125, 211, 252, 0.08) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(125, 211, 252, 0.08) 1px, transparent 1px);
-            background-size: 100% 100%, 38px 38px, 38px 38px;
+                linear-gradient(to right, rgba(148, 163, 184, 0.13) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+            background-size: 28px 28px;
+            background-position: -1px -1px;
         }
 
-        /* Flutuação sutil dos ícones das áreas (Exatas, Saúde, Tech, Química, Física, Foto) */
-        @keyframes flutuarSuave {
-            0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
-            50% { transform: translateY(-8px) rotate(calc(var(--rot, 0deg) + 3deg)); }
+        /* Barra de rolagem personalizada */
+        .scrollbar-amp {
+            scrollbar-width: thin;
+            scrollbar-color: #7DD3FC #F0F9FF;
         }
-        .elemento-area-bg {
-            color: rgba(125, 211, 252, 0.14);
-            animation: flutuarSuave var(--dur, 7s) ease-in-out infinite;
-            animation-delay: var(--delay, 0s);
+        .scrollbar-amp::-webkit-scrollbar { width: 6px; height: 6px; }
+        .scrollbar-amp::-webkit-scrollbar-track { background: #F0F9FF; border-radius: 9999px; }
+        .scrollbar-amp::-webkit-scrollbar-thumb { background-color: #7DD3FC; border-radius: 9999px; }
+        .scrollbar-amp::-webkit-scrollbar-thumb:hover { background-color: #0284C7; }
+
+        /* Animação sutil da Lupa Interdisciplinar no Banner */
+        .ampliar-logo-card:hover .lupa-aro {
+            transform: scale(1.06) rotate(-4deg);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .ampliar-logo-card .lupa-aro {
+            transform-origin: 44px 44px;
+            transition: transform 0.45s ease;
+        }
+        .ampliar-logo-card:hover .particula-1 { animation: flutuarParticula 1.4s ease-in-out infinite alternate; }
+        .ampliar-logo-card:hover .particula-2 { animation: flutuarParticula 1.6s ease-in-out 0.2s infinite alternate; }
+        .ampliar-logo-card:hover .particula-3 { animation: flutuarParticula 1.5s ease-in-out 0.4s infinite alternate; }
+
+        @keyframes flutuarParticula {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-3px) scale(1.18); }
         }
 
-        /* Animação de expansão das 6 setas radiais da logo */
-        @keyframes pulsarSetas {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.055); }
+        @keyframes starPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.42) rotate(-10deg); }
+            100% { transform: scale(1) rotate(0deg); }
         }
-        .setas-expansao {
-            transform-origin: 110px 110px;
-            animation: pulsarSetas 3.4s ease-in-out infinite;
-        }
+        .animate-star-pop { animation: starPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
 
-        /* Brilho sutil da lâmpada central */
-        @keyframes brilhoIdeia {
-            0%, 100% { opacity: 0.9; filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45)); }
-            50% { opacity: 1; filter: drop-shadow(0 0 14px rgba(186, 230, 253, 0.9)); }
+        @media screen and (max-width: 768px) {
+            input, textarea, select { font-size: 16px !important; }
+            .katex-display { overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; }
         }
-        .lampada-ideia {
-            animation: brilhoIdeia 2.8s ease-in-out infinite;
-        }
-
-        /* Texto AMPLIAR branco sólido com contorno azul escuro institucional */
-        .texto-ampliar-contorno {
-            color: #FFFFFF;
-            -webkit-text-stroke: 2.5px #002342;
-            paint-order: stroke fill;
-            text-shadow: 0 6px 20px rgba(0, 15, 32, 0.65);
-        }
-
-        /* Lente da Lupa Interativa */
-        .lente-lupa {
-            background: radial-gradient(
-                circle at 32% 28%,
-                rgba(255, 255, 255, 0.24) 0%,
-                rgba(186, 230, 253, 0.08) 48%,
-                rgba(0, 59, 102, 0.16) 85%,
-                rgba(125, 211, 252, 0.36) 100%
-            );
-            box-shadow:
-                0 24px 55px -10px rgba(0, 10, 24, 0.8),
-                0 0 32px rgba(56, 189, 248, 0.22),
-                inset 0 0 26px rgba(186, 230, 253, 0.38),
-                inset 2px 3px 9px rgba(255, 255, 255, 0.55);
-            backdrop-filter: brightness(1.16) contrast(1.06);
-            -webkit-backdrop-filter: brightness(1.16) contrast(1.06);
-            transition: box-shadow 0.35s ease;
-        }
-
-        #lupaInterativa {
-            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: transform;
-        }
-
-        .reflexo-vidro {
-            background: linear-gradient(
-                135deg,
-                rgba(255, 255, 255, 0.42) 0%,
-                rgba(255, 255, 255, 0.07) 40%,
-                transparent 58%
-            );
-        }
-
-        #telaAberturaAmpliar:hover .lente-lupa {
-            box-shadow:
-                0 28px 65px -8px rgba(0, 10, 24, 0.88),
-                0 0 42px rgba(56, 189, 248, 0.45),
-                inset 0 0 32px rgba(186, 230, 253, 0.52),
-                inset 2px 3px 10px rgba(255, 255, 255, 0.65);
-        }
-
-        /* Transição de Aproximação (Zoom-Through) ao clicar/tocar em qualquer lugar */
-        #telaAberturaAmpliar {
-            transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.75s;
-        }
-
-        #telaAberturaAmpliar.ampliando .conjunto-central {
-            animation: zoomCinematografico 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        #telaAberturaAmpliar.ampliando .texto-chamada {
-            opacity: 0;
-            transform: translateY(14px);
-            transition: all 0.3s ease;
-        }
-
-        #telaAberturaAmpliar.concluido {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        @keyframes zoomCinematografico {
-            0% { transform: scale(1); opacity: 1; }
-            42% { transform: scale(1.2); opacity: 1; }
-            100% { transform: scale(3.5); opacity: 0; }
-        }
-
-        @keyframes pulsoTexto {
-            0%, 100% { opacity: 0.92; transform: translateY(0); }
-            50% { opacity: 1; transform: translateY(-2px); }
-        }
-        .anim-pulso-suave {
-            animation: pulsoTexto 2.6s ease-in-out infinite;
-        }
+        body { padding-bottom: env(safe-area-inset-bottom); }
     </style>
 </head>
-<body class="bg-uni-bg text-slate-800 antialiased overflow-x-hidden">
+<body class="bg-papel-quadriculado text-slate-800 antialiased selection:bg-amp-vibrant selection:text-white flex flex-col min-h-screen">
 
     <!-- =====================================================================
-         TELA DE ABERTURA INTERATIVA (100% CLICÁVEL EM QUALQUER ÁREA)
+         1. CABEÇALHO INSTITUCIONAL (LOGO + BUSCADOR + CURSOS)
     ====================================================================== -->
-    <div 
-        id="telaAberturaAmpliar" 
-        role="button"
-        tabindex="0"
-        onclick="executarTransicaoAmpliar()"
-        onkeydown="if(event.key==='Enter' || event.key===' ') executarTransicaoAmpliar()"
-        aria-label="Toque em qualquer lugar para AMPLIAR seus conhecimentos e entrar no portal"
-        class="group fixed inset-0 z-50 tela-abertura-fundo flex flex-col items-center justify-center p-6 select-none overflow-hidden cursor-pointer focus:outline-none"
-    >
-        
-        <!-- Halo luminoso central atrás da logo -->
-        <div class="absolute w-[360px] h-[360px] sm:w-[520px] sm:h-[520px] rounded-full bg-sky-400/15 blur-3xl pointer-events-none"></div>
-
-        <!-- CAMADA DE ELEMENTOS DAS ÁREAS DO PROGRAMA (Discretos no mesmo tom azul-ciano da lupa) -->
-        <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-            <!-- 1. Matemática: Apenas o símbolo da Integral ∫ f(x)dx -->
-            <div class="elemento-area-bg absolute top-[13%] left-[7%] sm:left-[12%] flex flex-col items-center" style="--rot: -8deg; --dur: 7.5s;">
-                <svg class="w-16 h-16 sm:w-24 sm:h-24" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-                    <path d="M36 16 C28 16 26 24 26 35 V65 C26 76 24 84 16 84"/>
-                    <text x="38" y="56" fill="currentColor" stroke="none" font-family="serif" font-style="italic" font-size="22">f(x)dx</text>
-                </svg>
-            </div>
-
-            <!-- 2. Saúde / Batimento e Cruz (Superior Direita) -->
-            <div class="elemento-area-bg absolute top-[14%] right-[8%] sm:right-[13%]" style="--rot: 6deg; --dur: 8.2s; --delay: 0.8s;">
-                <svg class="w-16 h-16 sm:w-24 sm:h-24" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M50 82 C50 82 16 60 16 36 C16 24 25 16 36 16 C43 16 48 20 50 25 C52 20 57 16 64 16 C75 16 84 24 84 36 C84 60 50 82 50 82 Z"/>
-                    <path d="M24 46 H38 L44 34 L52 58 L58 44 H76"/>
-                </svg>
-            </div>
-
-            <!-- 3. Física / Átomo (Meio Esquerda) -->
-            <div class="elemento-area-bg hidden sm:block absolute top-[46%] left-[5%] lg:left-[9%]" style="--rot: 12deg; --dur: 9s; --delay: 1.2s;">
-                <svg class="w-20 h-20 lg:w-24 lg:h-24" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
-                    <ellipse cx="50" cy="50" rx="40" ry="15" transform="rotate(30 50 50)"/>
-                    <ellipse cx="50" cy="50" rx="40" ry="15" transform="rotate(-30 50 50)"/>
-                    <ellipse cx="50" cy="50" rx="40" ry="15" transform="rotate(90 50 50)"/>
-                    <circle cx="50" cy="50" r="5" fill="currentColor"/>
-                </svg>
-            </div>
-
-            <!-- 4. Tecnologia / Código e Nó de Rede (Meio Direita) -->
-            <div class="elemento-area-bg hidden sm:block absolute top-[45%] right-[5%] lg:right-[9%]" style="--rot: -10deg; --dur: 7.8s; --delay: 0.4s;">
-                <svg class="w-20 h-20 lg:w-24 lg:h-24" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="14" y="20" width="72" height="52" rx="8"/>
-                    <path d="M38 38 L26 46 L38 54"/>
-                    <path d="M62 38 L74 46 L62 54"/>
-                    <path d="M53 34 L47 58"/>
-                    <path d="M36 80 H64 M50 72 V80"/>
-                </svg>
-            </div>
-
-            <!-- 5. Química / Estrutura Molecular - Anel Benzênico (Inferior Esquerda) -->
-            <div class="elemento-area-bg absolute bottom-[12%] left-[8%] sm:left-[14%]" style="--rot: 5deg; --dur: 8.5s; --delay: 1.5s;">
-                <svg class="w-16 h-16 sm:w-24 sm:h-24" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                    <polygon points="50,22 72,35 72,61 50,74 28,61 28,35"/>
-                    <circle cx="50" cy="48" r="13"/>
-                    <line x1="50" y1="22" x2="50" y2="10"/>
-                    <line x1="72" y1="35" x2="84" y2="28"/>
-                    <line x1="72" y1="61" x2="84" y2="68"/>
-                    <circle cx="50" cy="9" r="3" fill="currentColor"/>
-                    <circle cx="85" cy="27" r="3" fill="currentColor"/>
-                </svg>
-            </div>
-
-            <!-- 6. Fotografia / Lente e Obturador (Inferior Direita) -->
-            <div class="elemento-area-bg absolute bottom-[12%] right-[8%] sm:right-[14%]" style="--rot: -7deg; --dur: 7.4s; --delay: 1s;">
-                <svg class="w-16 h-16 sm:w-24 sm:h-24" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="14" y="28" width="72" height="50" rx="9"/>
-                    <path d="M34 28 L40 19 H60 L66 28"/>
-                    <circle cx="50" cy="53" r="16"/>
-                    <circle cx="50" cy="53" r="7"/>
-                    <circle cx="74" cy="37" r="2.5" fill="currentColor"/>
-                </svg>
-            </div>
-        </div>
-
-        <!-- Selo Institucional no Topo -->
-        <div class="relative z-10 mb-auto mt-2 sm:mt-4 flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.08] border border-sky-300/25 backdrop-blur-md text-sky-100 text-xs font-medium tracking-wide shadow-md pointer-events-none">
-            <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
-            <span>UniCesumar • Programa Institucional de Monitoria</span>
-        </div>
-
-        <!-- CONJUNTO CENTRAL INTERATIVO (LUPA + LOGO VETORIAL) -->
-        <div class="relative z-10 my-auto flex flex-col items-center pointer-events-none">
-            <div class="conjunto-central relative flex items-center justify-center">
+    <header class="bg-amp-dark/95 backdrop-blur-md text-white sticky top-0 z-40 shadow-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-4">
                 
-                <!-- 1. LOGO VETORIAL DO PROGRAMA AMPLIAR -->
-                <div id="containerLogoVetorial" class="relative z-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 px-6 py-4 transition-transform duration-300 group-hover:scale-[1.02]">
-                    
-                    <!-- Emblema Geométrico: Anel + 6 Setas Ciano/Azul + Cabeça Centralizada com Lâmpada -->
-                    <svg class="w-32 h-32 sm:w-40 sm:h-40 shrink-0 overflow-visible drop-shadow-[0_14px_28px_rgba(0,12,28,0.65)]" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <defs>
-                            <!-- Gradiente Ciano/Azul Institucional das 6 Setas -->
-                            <linearGradient id="gradSetasAzul" x1="30" y1="20" x2="190" y2="200" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#BAE6FD"/>
-                                <stop offset="50%" stop-color="#38BDF8"/>
-                                <stop offset="100%" stop-color="#0284C7"/>
-                            </linearGradient>
-
-                            <!-- Gradiente do Anel Estrutural -->
-                            <linearGradient id="gradAnelAmpliar" x1="40" y1="40" x2="180" y2="180" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#FFFFFF"/>
-                                <stop offset="100%" stop-color="#E0F2FE"/>
-                            </linearGradient>
-
-                            <!-- Gradiente do Núcleo Interno -->
-                            <radialGradient id="gradNucleo" cx="50%" cy="45%" r="55%">
-                                <stop offset="0%" stop-color="#00457A"/>
-                                <stop offset="100%" stop-color="#001F3A"/>
-                            </radialGradient>
-                        </defs>
-
-                        <!-- Grupo das 6 Setas Radiais (Azul Ciano Harmonizado) -->
-                        <g class="setas-expansao" fill="url(#gradSetasAzul)" stroke="#002342" stroke-width="1.5" stroke-linejoin="round">
-                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z"/>
-                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(60 110 110)"/>
-                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(120 110 110)"/>
-                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(180 110 110)"/>
-                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(240 110 110)"/>
-                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(300 110 110)"/>
-                        </g>
-
-                        <!-- Anel Branco Externo -->
-                        <circle cx="110" cy="110" r="64" fill="url(#gradAnelAmpliar)" stroke="#002342" stroke-width="3"/>
-
-                        <!-- Núcleo Azul Profundo -->
-                        <circle cx="110" cy="110" r="50" fill="url(#gradNucleo)"/>
-
-                        <!-- Recorte circular perfeito para o busto/cabeça ficar 100% centralizado -->
-                        <clipPath id="clipNucleoCabeca">
-                            <circle cx="110" cy="110" r="49"/>
-                        </clipPath>
-
-                        <g clip-path="url(#clipNucleoCabeca)">
-                            <!-- Silhueta Humana Estilizada, Proporcional e Centralizada em x=110 -->
-                            <path d="M92 162 V146 C80 140 73 127 73 111 C73 90 89 74 110 74 C128 74 142 86 144 103 L149 113 C150 115 148 118 145 118 H142 V127 C142 133 137 137 131 137 H125 V162 Z" fill="#0EA5E9" fill-opacity="0.32" stroke="#7DD3FC" stroke-width="2" stroke-linejoin="round"/>
-
-                            <!-- Lâmpada Centralizada no Eixo (x=110) -->
-                            <g class="lampada-ideia">
-                                <path d="M110 83 C100.5 83 93 90.5 93 100 C93 106 96.2 110.5 100.5 114.2 C102.5 116 103.5 118 103.5 120.5 H116.5 C116.5 118 117.5 116 119.5 114.2 C123.8 110.5 127 106 127 100 C127 90.5 119.5 83 110 83 Z" fill="#FFFFFF"/>
-                                <rect x="104.5" y="122.5" width="11" height="3.2" rx="1.6" fill="#7DD3FC"/>
-                                <rect x="106.5" y="127" width="7" height="2.8" rx="1.4" fill="#38BDF8"/>
-                                <path d="M106.5 105 L110 98 L113.5 105" stroke="#003B66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <line x1="110" y1="105" x2="110" y2="115" stroke="#003B66" stroke-width="2" stroke-linecap="round"/>
-                            </g>
-                        </g>
-                    </svg>
-
-                    <!-- Tipografia Vetorial da Marca -->
-                    <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
-                        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.42em] text-sky-300 uppercase mb-1 drop-shadow">
-                            PROGRAMA
-                        </span>
-                        <span class="texto-ampliar-contorno font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-none">
-                            AMPLIAR
-                        </span>
-                        <div class="mt-3 flex items-center gap-1.5">
-                            <span class="h-1.5 w-10 rounded-full bg-sky-400"></span>
-                            <span class="h-1.5 w-4 rounded-full bg-white"></span>
-                            <span class="h-1.5 w-2 rounded-full bg-sky-300/70"></span>
+                <!-- LOGO PROGRAMA AMPLIAR (Clique volta ao início; clique triplo abre painel coordenação) -->
+                <div id="logoPortal" class="flex items-center gap-3 shrink-0 cursor-pointer select-none group" onclick="lidarCliqueLogo()">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-amp-vibrant flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform">
+                        <i class="ph-bold ph-magnifying-glass-plus text-xl text-amp-dark"></i>
+                    </div>
+                    <div class="flex items-center gap-2.5 leading-none">
+                        <div class="flex flex-col">
+                            <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-cyan-300 leading-none mb-0.5">Programa</span>
+                            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white leading-none">AMPLIAR</span>
                         </div>
+                        <span class="text-white/25 font-light text-lg">|</span>
+                        <span class="text-xs sm:text-sm font-medium text-sky-100/90 tracking-wide">UniCesumar</span>
                     </div>
                 </div>
 
-                <!-- 2. LENTE DA LUPA SOBREPOSTA -->
-                <div id="lupaInterativa" class="pointer-events-none absolute z-20 flex items-center justify-center">
-                    <div class="lente-lupa relative w-[230px] h-[230px] sm:w-[290px] sm:h-[290px] rounded-full border-[5px] sm:border-[6px] border-sky-200/85">
-                        <div class="absolute inset-1.5 rounded-full border border-sky-300/50"></div>
-                        <div class="reflexo-vidro absolute inset-2 rounded-full"></div>
-                        <div class="absolute top-6 left-8 w-8 h-3 -rotate-35 rounded-full bg-white/45 blur-[1px]"></div>
+                <!-- BUSCADOR RÁPIDO (Desktop) -->
+                <div id="containerBuscaDesktop" class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-cyan-200 text-lg"></i>
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            oninput="filtrarConteudos()"
+                            placeholder="Buscar atividade, tema, módulo ou curso..." 
+                            class="w-full bg-white/10 hover:bg-white/15 focus:bg-white text-white focus:text-slate-900 placeholder-sky-200/75 focus:placeholder-slate-400 text-sm rounded-xl pl-10 pr-8 py-2 outline-none border border-white/15 focus:border-cyan-300 transition-all"
+                        >
+                        <button 
+                            id="btnLimparBuscaTop"
+                            onclick="limparBuscaGlobal()" 
+                            title="Limpar busca"
+                            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                        >
+                            <i class="ph-bold ph-x text-sm"></i>
+                        </button>
+                    </div>
+                </div>
 
-                        <!-- Cabo da Lupa -->
-                        <div class="absolute -bottom-[54px] -right-[54px] sm:-bottom-[66px] sm:-right-[66px] w-20 sm:w-24 h-4.5 sm:h-5 rotate-45 origin-top-left flex items-center">
-                            <div class="w-3.5 h-3 bg-gradient-to-b from-slate-100 to-slate-400 rounded-l-sm shadow"></div>
-                            <div class="flex-1 h-full rounded-r-full bg-gradient-to-r from-[#005A9C] via-[#003B66] to-[#00162B] border-y border-r border-sky-300/60 shadow-[0_10px_22px_rgba(0,0,0,0.75)] flex items-center justify-end pr-2">
-                                <span class="w-1.5 h-1.5 rounded-full bg-sky-300"></span>
+                <!-- NAVEGAÇÃO ENTRE CURSOS (Desktop) -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <button onclick="voltarParaInicio()" data-nav="inicio" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium bg-white/15 text-white transition-colors">
+                        Início
+                    </button>
+                    <button onclick="iniciarAcessoTrilha('matematica')" data-nav="matematica" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">
+                        Matemática
+                    </button>
+                    <button onclick="iniciarAcessoTrilha('fisica')" data-nav="fisica" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">
+                        Física
+                    </button>
+                    <button onclick="iniciarAcessoTrilha('quimica')" data-nav="quimica" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">
+                        Química
+                    </button>
+                </nav>
+
+                <!-- Badge do Aluno Identificado -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div id="badgeAlunoLogado" class="hidden items-center gap-2 bg-white/10 border border-white/15 px-3 py-1.5 rounded-xl text-xs">
+                        <div class="w-6 h-6 rounded-full bg-cyan-400/20 text-cyan-200 flex items-center justify-center font-bold">
+                            <i class="ph-bold ph-user"></i>
+                        </div>
+                        <div class="hidden sm:flex flex-col leading-tight">
+                            <span id="headerNomeAluno" class="font-semibold text-white truncate max-w-[120px]">Aluno</span>
+                            <span id="headerRaAluno" class="text-[10px] text-cyan-200">RA: 000000</span>
+                        </div>
+                        <button onclick="trocarAluno()" title="Trocar Aluno / Sair" class="ml-1 text-sky-200 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors">
+                            <i class="ph-bold ph-sign-out text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de Busca Mobile -->
+            <div id="containerBuscaMobile" class="pb-2.5 md:hidden">
+                <div class="relative w-full">
+                    <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-cyan-200 text-base"></i>
+                    <input 
+                        type="text" 
+                        id="searchInputMobile"
+                        oninput="sincronizarBusca(this.value)"
+                        placeholder="Buscar tema, módulo ou disciplina..." 
+                        class="w-full bg-white/10 focus:bg-white text-white focus:text-slate-900 placeholder-sky-200/75 text-sm rounded-xl pl-9 pr-4 py-2 outline-none border border-white/15 transition-all"
+                    >
+                </div>
+            </div>
+
+            <!-- Pílulas de Cursos Mobile / Tablet -->
+            <nav aria-label="Navegação rápida entre cursos" class="lg:hidden pb-3 flex items-center gap-1.5 overflow-x-auto">
+                <button onclick="voltarParaInicio()" data-nav-mobile="inicio" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-amp-dark shadow-xs transition-all">
+                    Início
+                </button>
+                <button onclick="iniciarAcessoTrilha('matematica')" data-nav-mobile="matematica" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all">
+                    Matemática
+                </button>
+                <button onclick="iniciarAcessoTrilha('fisica')" data-nav-mobile="fisica" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all">
+                    Física
+                </button>
+                <button onclick="iniciarAcessoTrilha('quimica')" data-nav-mobile="quimica" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all">
+                    Química
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         CONTEÚDO PRINCIPAL (SOBRE O FUNDO PAPEL QUADRICULADO BRANCO)
+    ====================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+
+        <!-- =================================================================
+             TELA 1: BANNER + RESULTADOS DE BUSCA + SELETOR DE CURSOS
+        ================================================================== -->
+        <div id="telaInicialCursos" class="space-y-9 animate-[fadeIn_0.25s_ease-out]">
+            
+            <!-- 1. BANNER INTERDISCIPLINAR MINIMALISTA COM LUPA VETORIAL -->
+            <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#041E36] via-amp-dark to-amp-medium text-white p-6 sm:p-8 lg:px-10 lg:py-9 shadow-soft border border-white/10">
+                
+                <!-- Malha quadriculada sutil dentro do banner para continuidade visual -->
+                <div class="absolute inset-0 opacity-[0.07] pointer-events-none" 
+                     style="background-image: linear-gradient(to right, #38BDF8 1px, transparent 1px), linear-gradient(to bottom, #38BDF8 1px, transparent 1px); background-size: 24px 24px;">
+                </div>
+                <div class="absolute -right-12 -top-12 w-72 h-72 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none"></div>
+                <div class="absolute left-1/4 -bottom-24 w-72 h-72 rounded-full bg-teal-400/10 blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 lg:gap-10">
+                    
+                    <!-- Coluna Esquerda: Proposta de Valor Clara -->
+                    <div class="max-w-xl space-y-3.5 text-center md:text-left flex flex-col items-center md:items-start">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/25 text-xs font-semibold text-cyan-200 tracking-wide">
+                            <i class="ph-fill ph-compass text-cyan-300"></i>
+                            <span>Aprofundamento & Interdisciplinaridade • UniCesumar</span>
+                        </div>
+                        
+                        <h1 class="font-display text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-white leading-tight">
+                            Expanda seus horizontes nas Ciências Exatas
+                        </h1>
+                        
+                        <p class="text-sm sm:text-base text-sky-100/85 leading-relaxed max-w-lg">
+                            Selecione seu curso para explorar trilhas de aprofundamento, conexões interdisciplinares e trocar ideias no chat com colegas e docentes.
+                        </p>
+                    </div>
+
+                    <!-- Coluna Direita: Emblema da Lupa Interdisciplinar + Botão de Avaliação -->
+                    <div class="shrink-0 w-full md:w-auto flex flex-col items-center gap-3">
+                        <div class="ampliar-logo-card relative group w-full sm:w-auto justify-center flex items-center gap-4 px-5 py-4 sm:px-6 sm:py-5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.10] transition-colors duration-300 backdrop-blur-md border border-white/15 hover:border-cyan-300/40 shadow-lg cursor-pointer">
+                            
+                            <!-- Ilustração Vetorial Minimalista: Lupa + Elementos Interdisciplinares -->
+                            <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 overflow-visible drop-shadow-[0_6px_16px_rgba(34,211,238,0.28)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="lupaGradiente" x1="16" y1="16" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#67E8F9"/>
+                                        <stop offset="100%" stop-color="#0284C7"/>
+                                    </linearGradient>
+                                    <radialGradient id="lenteBrilho" cx="40%" cy="35%" r="60%">
+                                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+                                        <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.03"/>
+                                    </radialGradient>
+                                </defs>
+
+                                <!-- Malha interna discreta dentro da lente -->
+                                <circle cx="44" cy="44" r="26" fill="url(#lenteBrilho)"/>
+                                
+                                <!-- Grupo da Lupa -->
+                                <g class="lupa-aro">
+                                    <!-- Cabo da Lupa -->
+                                    <path d="M64 64L83 83" stroke="url(#lupaGradiente)" stroke-width="7" stroke-linecap="round"/>
+                                    <path d="M68 68L82 82" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                                    
+                                    <!-- Aro Externo -->
+                                    <circle cx="44" cy="44" r="27" stroke="url(#lupaGradiente)" stroke-width="4.5"/>
+                                    <circle cx="44" cy="44" r="22" stroke="#BAE6FD" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+
+                                    <!-- Elementos Minimalistas dentro da Lupa (Gráfico + Átomo/Hexágono) -->
+                                    <path d="M31 50C35 50 37 36 43 36C49 36 50 48 56 44" stroke="#67E8F9" stroke-width="2.2" stroke-linecap="round"/>
+                                    <circle cx="43" cy="36" r="2.5" fill="#FACC15"/>
+                                    <circle cx="56" cy="44" r="2.5" fill="#34D399"/>
+                                </g>
+
+                                <!-- 3 Partículas Interdisciplinares Orbitando (Matemática, Física, Química) -->
+                                <circle class="particula-1" cx="44" cy="9" r="3.2" fill="#38BDF8"/>
+                                <circle class="particula-2" cx="81" cy="32" r="3.2" fill="#818CF8"/>
+                                <circle class="particula-3" cx="12" cy="64" r="3.2" fill="#34D399"/>
+                            </svg>
+
+                            <!-- Tipografia Programa Ampliar -->
+                            <div class="flex flex-col text-left">
+                                <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-300">
+                                    Programa
+                                </span>
+                                <span class="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight leading-none mt-0.5">
+                                    AMPLIAR
+                                </span>
+                                <span class="text-[11px] font-medium text-sky-200/85 mt-1">
+                                    Conexões em Exatas
+                                </span>
+                                <div class="flex items-center gap-1.5 mt-2">
+                                    <span class="px-2 py-0.5 rounded bg-sky-400/20 text-sky-200 text-[8px] font-bold tracking-wider">MATEMÁTICA</span>
+                                    <span class="px-2 py-0.5 rounded bg-indigo-400/20 text-indigo-200 text-[8px] font-bold tracking-wider">FÍSICA</span>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-400/20 text-emerald-200 text-[8px] font-bold tracking-wider">QUÍMICA</span>
+                                </div>
                             </div>
                         </div>
+
+                        <!-- Botão de Avaliação do Programa -->
+                        <button 
+                            type="button"
+                            onclick="abrirModalFeedback()"
+                            class="group px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.98] backdrop-blur-md border border-white/20 hover:border-cyan-300/60 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2.5 shadow-sm transition-all cursor-pointer"
+                        >
+                            <span class="w-6 h-6 rounded-lg bg-cyan-400/20 text-cyan-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i class="ph-fill ph-chat-teardrop-text text-sm"></i>
+                            </span>
+                            <span>Avaliar o Programa Ampliar</span>
+                            <i class="ph-bold ph-caret-right text-xs text-cyan-300 group-hover:translate-x-0.5 transition-transform"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Painel de Resultados da Busca Global -->
+            <section id="secaoResultadosBuscaInicial" class="hidden bg-white/95 backdrop-blur-xs rounded-2xl p-6 border border-amp-border shadow-soft space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amp-border pb-3">
+                    <div class="flex items-center gap-2">
+                        <i class="ph-bold ph-magnifying-glass text-amp-vibrant text-xl"></i>
+                        <h2 class="font-display font-bold text-base sm:text-lg text-amp-dark">
+                            Resultados encontrados para "<span id="termoBuscaInicialLabel" class="text-amp-vibrant"></span>"
+                        </h2>
+                    </div>
+                    <button onclick="limparBuscaGlobal()" class="text-xs font-semibold text-slate-500 hover:text-amp-dark flex items-center gap-1">
+                        <i class="ph-bold ph-x"></i> Fechar pesquisa
+                    </button>
+                </div>
+                <div id="gridResultadosBuscaInicial" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- 2. SELETOR DE CURSOS (CARDS MINIMALISTAS COM IDENTIDADE INTERDISCIPLINAR) -->
+            <section aria-label="Escolha o curso para acessar os materiais" class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-display text-lg sm:text-xl font-bold text-amp-dark flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-amp-light text-amp-vibrant flex items-center justify-center">
+                            <i class="ph-bold ph-compass text-lg"></i>
+                        </span>
+                        <span>Selecione o seu Curso</span>
+                    </h2>
+                    <span class="text-xs text-slate-500 hidden sm:inline bg-white/80 px-3 py-1 rounded-full border border-amp-border">
+                        Identificação rápida necessária para liberar os conteúdos
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- CARD 1: MATEMÁTICA (Azul Ciano) -->
+                    <button 
+                        onclick="iniciarAcessoTrilha('matematica')"
+                        class="group text-left relative overflow-hidden rounded-2xl bg-white hover:bg-gradient-to-br hover:from-[#062846] hover:to-[#0284C7] border border-amp-border hover:border-sky-400 p-7 shadow-soft hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-sky-300 min-h-[205px] flex flex-col justify-between"
+                    >
+                        <div class="absolute right-0 bottom-0 text-sky-500/[0.07] group-hover:text-white/10 group-hover:scale-110 transition-all duration-500 pointer-events-none">
+                            <i class="ph-light ph-function text-[135px] -mr-4 -mb-4"></i>
+                        </div>
+                        
+                        <div class="relative z-10 flex items-center justify-between w-full">
+                            <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 group-hover:bg-white/15 group-hover:text-cyan-300 flex items-center justify-center border border-sky-200/70 group-hover:border-white/20 transition-colors">
+                                <i class="ph-bold ph-function text-2xl"></i>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 group-hover:bg-white/15 group-hover:text-sky-100 transition-colors">
+                                Licenciatura
+                            </span>
+                        </div>
+
+                        <div class="relative z-10 space-y-2 pt-6">
+                            <h3 class="font-display text-2xl font-extrabold text-amp-dark group-hover:text-white tracking-tight transition-colors">
+                                Matemática
+                            </h3>
+                            <p class="text-xs text-slate-500 group-hover:text-sky-100/85 line-clamp-1 transition-colors">
+                                Modelagem, raciocínio lógico e aplicações
+                            </p>
+                            <div class="pt-1 flex items-center text-xs sm:text-sm font-bold text-sky-600 group-hover:text-cyan-300 transition-colors">
+                                <span>Explorar trilha</span>
+                                <i class="ph-bold ph-arrow-right ml-2 group-hover:translate-x-1.5 transition-transform"></i>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- CARD 2: FÍSICA (Índigo / Azul Profundo) -->
+                    <button 
+                        onclick="iniciarAcessoTrilha('fisica')"
+                        class="group text-left relative overflow-hidden rounded-2xl bg-white hover:bg-gradient-to-br hover:from-[#1E1B4B] hover:to-[#4338CA] border border-amp-border hover:border-indigo-400 p-7 shadow-soft hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-indigo-300 min-h-[205px] flex flex-col justify-between"
+                    >
+                        <div class="absolute right-0 bottom-0 text-indigo-500/[0.07] group-hover:text-white/10 group-hover:scale-110 transition-all duration-500 pointer-events-none">
+                            <i class="ph-light ph-atom text-[135px] -mr-4 -mb-4"></i>
+                        </div>
+                        
+                        <div class="relative z-10 flex items-center justify-between w-full">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-white/15 group-hover:text-indigo-200 flex items-center justify-center border border-indigo-200/70 group-hover:border-white/20 transition-colors">
+                                <i class="ph-bold ph-atom text-2xl"></i>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 group-hover:bg-white/15 group-hover:text-indigo-100 transition-colors">
+                                Licenciatura
+                            </span>
+                        </div>
+
+                        <div class="relative z-10 space-y-2 pt-6">
+                            <h3 class="font-display text-2xl font-extrabold text-amp-dark group-hover:text-white tracking-tight transition-colors">
+                                Física
+                            </h3>
+                            <p class="text-xs text-slate-500 group-hover:text-indigo-100/85 line-clamp-1 transition-colors">
+                                Fenômenos naturais, experimentação e energia
+                            </p>
+                            <div class="pt-1 flex items-center text-xs sm:text-sm font-bold text-indigo-600 group-hover:text-indigo-200 transition-colors">
+                                <span>Explorar trilha</span>
+                                <i class="ph-bold ph-arrow-right ml-2 group-hover:translate-x-1.5 transition-transform"></i>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- CARD 3: QUÍMICA (Esmeralda / Teal) -->
+                    <button 
+                        onclick="iniciarAcessoTrilha('quimica')"
+                        class="group text-left relative overflow-hidden rounded-2xl bg-white hover:bg-gradient-to-br hover:from-[#064E3B] hover:to-[#0D9488] border border-amp-border hover:border-teal-400 p-7 shadow-soft hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-teal-300 min-h-[205px] flex flex-col justify-between"
+                    >
+                        <div class="absolute right-0 bottom-0 text-teal-500/[0.07] group-hover:text-white/10 group-hover:scale-110 transition-all duration-500 pointer-events-none">
+                            <i class="ph-light ph-flask text-[135px] -mr-4 -mb-4"></i>
+                        </div>
+                        
+                        <div class="relative z-10 flex items-center justify-between w-full">
+                            <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 group-hover:bg-white/15 group-hover:text-teal-200 flex items-center justify-center border border-teal-200/70 group-hover:border-white/20 transition-colors">
+                                <i class="ph-bold ph-flask text-2xl"></i>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 group-hover:bg-white/15 group-hover:text-teal-100 transition-colors">
+                                Licenciatura
+                            </span>
+                        </div>
+
+                        <div class="relative z-10 space-y-2 pt-6">
+                            <h3 class="font-display text-2xl font-extrabold text-amp-dark group-hover:text-white tracking-tight transition-colors">
+                                Química
+                            </h3>
+                            <p class="text-xs text-slate-500 group-hover:text-teal-100/85 line-clamp-1 transition-colors">
+                                Transformações da matéria, síntese e análise
+                            </p>
+                            <div class="pt-1 flex items-center text-xs sm:text-sm font-bold text-teal-600 group-hover:text-teal-200 transition-colors">
+                                <span>Explorar trilha</span>
+                                <i class="ph-bold ph-arrow-right ml-2 group-hover:translate-x-1.5 transition-transform"></i>
+                            </div>
+                        </div>
+                    </button>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================
+             TELA 2: AMBIENTE DA TRILHA SELECIONADA
+        ================================================================== -->
+        <div id="telaConteudoCurso" class="hidden space-y-6 animate-[fadeIn_0.25s_ease-out]">
+            
+            <!-- Barra Superior de Navegação da Trilha -->
+            <div class="bg-white/95 backdrop-blur-xs rounded-2xl p-4 sm:p-5 shadow-soft border border-amp-border flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <button 
+                        onclick="voltarParaInicio()" 
+                        class="px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-amp-light text-amp-dark text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors border border-amp-border shrink-0"
+                    >
+                        <i class="ph-bold ph-arrow-left"></i>
+                        <span>Voltar para escolha de cursos</span>
+                    </button>
+                    <div class="h-6 w-px bg-amp-border hidden sm:block"></div>
+                    <div class="flex items-center gap-2">
+                        <span id="badgeTrilhaAtual" class="px-2.5 py-1 rounded-lg bg-amp-medium text-white text-xs font-bold uppercase tracking-wider">
+                            Matemática
+                        </span>
+                        <span id="contadorResultados" class="text-xs text-slate-500 font-medium hidden sm:inline">
+                            (0 conteúdos)
+                        </span>
                     </div>
                 </div>
 
+                <!-- Alternador Rápido entre os 3 Cursos -->
+                <div class="flex items-center gap-1.5 bg-slate-100/80 p-1 rounded-xl self-start md:self-auto">
+                    <button onclick="iniciarAcessoTrilha('matematica')" data-switch="matematica" class="switch-curso-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+                        Matemática
+                    </button>
+                    <button onclick="iniciarAcessoTrilha('fisica')" data-switch="fisica" class="switch-curso-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+                        Física
+                    </button>
+                    <button onclick="iniciarAcessoTrilha('quimica')" data-switch="quimica" class="switch-curso-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+                        Química
+                    </button>
+                </div>
             </div>
 
-            <!-- 3. CHAMADA HARMÔNICA ABAIXO DA LUPA -->
-            <div class="texto-chamada mt-14 sm:mt-16 flex flex-col items-center gap-2 anim-pulso-suave">
-                <div class="px-5 py-2.5 rounded-2xl bg-[#001B33]/75 group-hover:bg-[#002B4D]/90 border border-sky-300/35 group-hover:border-sky-300/80 backdrop-blur-md shadow-[0_10px_30px_rgba(0,10,24,0.5)] transition-all flex items-center gap-2.5">
-                    <i class="ph-bold ph-magnifying-glass-plus text-xl text-sky-300 group-hover:scale-125 transition-transform"></i>
-                    <span class="font-display text-sm sm:text-lg font-semibold text-white tracking-wide">
-                        Toque na tela para <strong class="font-extrabold text-sky-300 underline decoration-sky-400 decoration-2 underline-offset-4">AMPLIAR</strong> seus conhecimentos
-                    </span>
+            <!-- MATERIAIS / VIDEOAULAS DO CURSO + FILTRO POR MÓDULO -->
+            <section class="space-y-5" aria-label="Conteúdos da trilha selecionada">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                    <div>
+                        <h2 id="tituloSecaoVideos" class="font-display text-xl sm:text-2xl font-bold text-amp-dark">
+                            TRILHA AMPLIAR — Matemática
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                            Filtre por módulo/edição ou clique em qualquer atividade abaixo para assistir e fazer anotações.
+                        </p>
+                    </div>
+
+                    <!-- Filtro Rápido por Módulo -->
+                    <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-xl border border-amp-border shadow-soft self-start lg:self-auto">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase px-2 flex items-center gap-1">
+                            <i class="ph-bold ph-funnel"></i> Módulo:
+                        </span>
+                        <div id="containerFiltrosModulo" class="flex flex-wrap items-center gap-1"></div>
+                    </div>
                 </div>
-                
-            </div>
+
+                <!-- Grid de Cards -->
+                <div id="gridVideos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+                <!-- Estado Vazio -->
+                <div id="emptyStateVideos" class="hidden bg-white rounded-2xl p-10 text-center border border-amp-border shadow-soft">
+                    <div class="w-14 h-14 rounded-full bg-amp-light text-amp-medium flex items-center justify-center mx-auto mb-3">
+                        <i class="ph-bold ph-magnifying-glass text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-slate-800 text-base">Nenhum conteúdo encontrado</h3>
+                    <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+                        Ainda não há materiais cadastrados neste filtro ou termo. Adicione aulas pela aba <strong>Aulas</strong> da planilha do Programa Ampliar.
+                    </p>
+                    <button onclick="resetarFiltrosTrilha()" class="mt-4 px-4 py-2 bg-amp-medium hover:bg-amp-dark text-white text-xs font-semibold rounded-xl transition-colors">
+                        Mostrar todos os conteúdos do curso
+                    </button>
+                </div>
+            </section>
         </div>
 
-        <!-- Espaçador inferior equilibrado -->
-        <div class="mt-auto h-4 pointer-events-none"></div>
+        <!-- =================================================================
+             3. CHAT DE INTERAÇÃO (Nuvem + LaTeX + Equipe Docente)
+        ================================================================== -->
+        <section id="secaoChatComunidade" aria-label="Chat de interação do Programa Ampliar" class="bg-white/95 backdrop-blur-xs rounded-2xl shadow-soft border border-amp-border overflow-hidden">
+            
+            <!-- Cabeçalho do Chat -->
+            <div class="bg-gradient-to-r from-amp-dark to-amp-medium text-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-chats-circle text-2xl text-cyan-300"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <h2 id="chatTituloPrincipal" class="font-display font-bold text-lg sm:text-xl text-white">
+                                Chat do Programa <span class="text-cyan-300">Ampliar</span>
+                            </h2>
+                            <span id="chatContadorMensagens" class="px-2.5 py-0.5 rounded-full bg-white/15 text-cyan-100 text-xs font-semibold">
+                                0 mensagens
+                            </span>
+                        </div>
+                        <p id="chatSubtituloPrincipal" class="text-xs sm:text-sm text-sky-100/90 mt-0.5 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
+                            <span id="chatTextoSubtitulo">Espaço interdisciplinar para debates, projetos e dúvidas</span>
+                        </p>
+                    </div>
+                </div>
 
+                <!-- Abas de Filtro por Curso -->
+                <div id="chatContainerAbasFiltro" class="flex flex-wrap items-center gap-1.5 bg-black/20 p-1.5 rounded-xl self-start md:self-auto">
+                    <button onclick="filtrarChatDisciplina('todas')" data-chat-tab="todas" class="chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-amp-dark shadow-sm transition-all">
+                        Todas
+                    </button>
+                    <button onclick="filtrarChatDisciplina('matematica')" data-chat-tab="matematica" class="chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 transition-all">
+                        Matemática
+                    </button>
+                    <button onclick="filtrarChatDisciplina('fisica')" data-chat-tab="fisica" class="chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 transition-all">
+                        Física
+                    </button>
+                    <button onclick="filtrarChatDisciplina('quimica')" data-chat-tab="quimica" class="chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 transition-all">
+                        Química
+                    </button>
+                </div>
+            </div>
+
+            <!-- Corpo Dividido: Feed de Mensagens + Formulário -->
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- Feed de Mensagens -->
+                <div class="lg:col-span-7 xl:col-span-8 relative bg-slate-50/60 border-b lg:border-b-0 lg:border-r border-amp-border flex flex-col">
+                    <div id="bannerMensagensFixadas" class="hidden bg-sky-50/95 backdrop-blur-sm border-b border-sky-200 px-4 sm:px-6 py-3 space-y-2 z-10 shadow-2xs"></div>
+
+                    <div id="listaMensagensChat" onscroll="verificarScrollChat()" class="p-4 sm:p-6 space-y-4 max-h-[60vh] sm:max-h-[480px] overflow-y-auto scrollbar-amp flex-1"></div>
+                    
+                    <button 
+                        type="button" 
+                        id="btnNovasMensagensChat" 
+                        onclick="rolarParaFimChat()" 
+                        class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-amp-dark hover:bg-amp-medium text-white text-xs font-bold shadow-lg border border-white/20 items-center gap-1.5 transition-all animate-bounce"
+                    >
+                        <i class="ph-bold ph-arrow-down"></i>
+                        <span id="textoBtnNovasMensagens">Novas mensagens</span>
+                    </button>
+                </div>
+
+                <!-- Formulário de Envio Rápido -->
+                <div class="lg:col-span-5 xl:col-span-4 p-5 sm:p-6 bg-white flex flex-col justify-between">
+                    <form onsubmit="enviarMensagemChat(event)" class="space-y-4">
+                        <div class="flex items-center gap-2 text-amp-dark">
+                            <i class="ph-bold ph-pencil-simple-line text-lg text-amp-vibrant"></i>
+                            <h3 class="font-display font-bold text-sm sm:text-base">Participe da Discussão</h3>
+                        </div>
+
+                        <!-- Banner de Equipe Autenticada -->
+                        <div id="bannerEquipeLogada" class="hidden items-center justify-between gap-2 bg-amp-dark text-white px-3.5 py-2.5 rounded-xl text-xs">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <i class="ph-fill ph-seal-check text-cyan-300 text-base shrink-0"></i>
+                                <div class="truncate">
+                                    <span id="nomeEquipeLogada" class="font-bold">Prof. Matheus</span>
+                                    <span id="cargoEquipeLogada" class="ml-1.5 px-1.5 py-0.5 rounded bg-amp-vibrant text-[10px] font-bold uppercase">Professor</span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="sairModoEquipe()" class="text-cyan-200 hover:text-white text-[11px] underline shrink-0">
+                                Sair
+                            </button>
+                        </div>
+
+                        <!-- Nome do Participante -->
+                        <div id="containerInputNomeChat" class="space-y-1">
+                            <label for="chatInputNome" class="block text-xs font-semibold text-slate-600">Seu Nome</label>
+                            <input 
+                                type="text" 
+                                id="chatInputNome" 
+                                required
+                                placeholder="Ex: Ana Clara"
+                                class="w-full text-xs sm:text-sm bg-slate-50 border border-amp-border focus:border-amp-vibrant focus:bg-white rounded-xl px-3.5 py-2.5 outline-none transition-all"
+                            >
+                        </div>
+
+                        <!-- Seleção do Curso -->
+                        <div id="chatContainerSelectDisciplina" class="space-y-1">
+                            <label for="chatSelectDisciplina" class="block text-xs font-semibold text-slate-600">Seu curso</label>
+                            <select 
+                                id="chatSelectDisciplina"
+                                class="w-full text-xs sm:text-sm bg-slate-50 border border-amp-border focus:border-amp-vibrant focus:bg-white rounded-xl px-3.5 py-2.5 outline-none font-medium text-slate-700 transition-all"
+                            >
+                                <option value="matematica">Matemática</option>
+                                <option value="fisica">Física</option>
+                                <option value="quimica">Química</option>
+                            </select>
+                        </div>
+
+                        <!-- Campo de Mensagem + Ferramentas LaTeX -->
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <label for="chatTextoMensagem" class="block text-xs font-semibold text-slate-600">Mensagem</label>
+                                <span class="inline-flex items-center gap-1 text-[10px] text-slate-500">
+                                    <i class="ph-fill ph-check-circle text-emerald-500 text-xs"></i>
+                                    <code class="bg-slate-100 px-1 rounded text-amp-medium">Aceita LaTeX</code>
+                                </span>
+                            </div>
+
+                            <!-- Barra de Resposta -->
+                            <div id="barraContextoResposta" class="hidden items-center justify-between gap-2 bg-amber-50 border border-amber-300 text-amber-950 px-3 py-2 rounded-xl text-xs">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <i class="ph-bold ph-arrow-bend-up-left text-amber-600 shrink-0"></i>
+                                    <div class="truncate leading-tight">
+                                        <span class="font-semibold">Respondendo a <strong id="respostaAlvoAutor" class="text-amp-dark"></strong></span>
+                                        <p id="respostaAlvoTrecho" class="text-[11px] text-amber-800/85 truncate"></p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="cancelarRespostaChat()" class="p-1 rounded-lg text-amber-700 hover:bg-amber-200/60 shrink-0">
+                                    <i class="ph-bold ph-x text-xs"></i>
+                                </button>
+                            </div>
+
+                            <textarea 
+                                id="chatTextoMensagem" 
+                                rows="3"
+                                oninput="atualizarPreviewLatexChat()"
+                                onkeydown="lidarTecladoChat(event)"
+                                placeholder="Compartilhe sua dúvida, reflexão ou descoberta..."
+                                class="w-full text-xs sm:text-sm bg-slate-50 border border-amp-border focus:border-amp-vibrant focus:bg-white rounded-xl p-3 outline-none resize-none transition-all"
+                            ></textarea>
+
+                            <!-- Input PDF Oculto + Preview -->
+                            <input type="file" id="inputAnexoChat" class="hidden" accept="application/pdf,.pdf" onchange="selecionarArquivoAnexoChat(event)">
+                            <div id="previewMidiaProntaChat" class="hidden items-center justify-between gap-2.5 bg-sky-50 border border-sky-200 px-3 py-2.5 rounded-xl">
+                                <div id="conteudoPreviewMidiaPronta" class="flex items-center gap-2.5 min-w-0 flex-1"></div>
+                                <button type="button" onclick="removerMidiaSelecionadaChat()" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 shrink-0">
+                                    <i class="ph-bold ph-x text-sm"></i>
+                                </button>
+                            </div>
+
+                            <!-- Preview LaTeX -->
+                            <div id="containerPreviewLatex" class="hidden bg-sky-50/70 border border-sky-200 rounded-xl p-3 space-y-1">
+                                <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wide text-amp-medium">
+                                    <span class="flex items-center gap-1"><i class="ph-bold ph-eye"></i> Pré-visualização</span>
+                                    <span id="avisoCifraoLatex" class="hidden text-amber-600 font-semibold normal-case">Feche o $</span>
+                                </div>
+                                <div id="conteudoPreviewLatex" class="text-xs sm:text-sm text-slate-800 leading-relaxed break-words whitespace-pre-line"></div>
+                            </div>
+
+                            <!-- Botões Símbolos e Atalhos LaTeX -->
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button type="button" id="btnToggleSimbolos" onclick="alternarPainelSimbolos()" aria-expanded="false" class="min-w-0 inline-flex items-center justify-between gap-1 text-[11px] font-semibold text-amp-medium hover:text-amp-dark bg-slate-50 hover:bg-amp-light/70 border border-amp-border px-2.5 py-2 rounded-lg transition-colors">
+                                    <span class="flex items-center gap-1 truncate">
+                                        <i class="ph-bold ph-math-operations text-sm shrink-0"></i>
+                                        <span>Símbolos</span>
+                                    </span>
+                                    <i id="iconeSetaSimbolos" class="ph-bold ph-caret-down text-xs transition-transform shrink-0"></i>
+                                </button>
+
+                                <button type="button" id="btnToggleAtalhosLatex" onclick="alternarPainelAtalhosLatex()" aria-expanded="false" class="min-w-0 inline-flex items-center justify-between gap-1 text-[11px] font-semibold text-amp-dark hover:text-amp-medium bg-amp-light/60 hover:bg-amp-light border border-sky-200 px-2.5 py-2 rounded-lg transition-colors">
+                                    <span class="flex items-center gap-1 truncate">
+                                        <i class="ph-bold ph-function text-sm text-amp-vibrant shrink-0"></i>
+                                        <span>Atalhos LaTeX</span>
+                                    </span>
+                                    <i id="iconeSetaLatex" class="ph-bold ph-caret-down text-xs transition-transform shrink-0"></i>
+                                </button>
+                            </div>
+
+                            <!-- Painel Símbolos -->
+                            <div id="painelSimbolosMatematicos" class="hidden space-y-1.5 bg-sky-50/70 p-2 rounded-xl border border-sky-200">
+                                <div class="grid grid-cols-6 gap-1.5 max-h-[132px] overflow-y-auto scrollbar-amp pr-1">
+                                    <button type="button" onclick="inserirSimboloChat('∫')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">∫</button>
+                                    <button type="button" onclick="inserirSimboloChat('∑')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">∑</button>
+                                    <button type="button" onclick="inserirSimboloChat('√')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">√</button>
+                                    <button type="button" onclick="inserirSimboloChat('π')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">π</button>
+                                    <button type="button" onclick="inserirSimboloChat('Δ')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">Δ</button>
+                                    <button type="button" onclick="inserirSimboloChat('→')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">→</button>
+                                    <button type="button" onclick="inserirSimboloChat('²')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">²</button>
+                                    <button type="button" onclick="inserirSimboloChat('³')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">³</button>
+                                    <button type="button" onclick="inserirSimboloChat('∞')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">∞</button>
+                                    <button type="button" onclick="inserirSimboloChat('±')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">±</button>
+                                    <button type="button" onclick="inserirSimboloChat('≈')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">≈</button>
+                                    <button type="button" onclick="inserirSimboloChat('≤')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">≤</button>
+                                    <button type="button" onclick="inserirSimboloChat('≥')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">≥</button>
+                                    <button type="button" onclick="inserirSimboloChat('≠')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">≠</button>
+                                    <button type="button" onclick="inserirSimboloChat('∂')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">∂</button>
+                                    <button type="button" onclick="inserirSimboloChat('∇')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">∇</button>
+                                    <button type="button" onclick="inserirSimboloChat('θ')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">θ</button>
+                                    <button type="button" onclick="inserirSimboloChat('λ')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">λ</button>
+                                </div>
+                            </div>
+
+                            <!-- Painel Atalhos LaTeX -->
+                            <div id="painelAtalhosLatex" class="hidden space-y-1.5 bg-sky-50/70 p-2 rounded-xl border border-sky-200">
+                                <div id="gridAtalhosLatex" class="grid grid-cols-4 gap-1.5 max-h-[132px] overflow-y-auto scrollbar-amp pr-1"></div>
+                            </div>
+                        </div>
+
+                        <!-- Ações de Envio + Emojis + Anexo PDF -->
+                        <div class="pt-1 relative">
+                            <div id="painelEmojisChat" class="hidden absolute bottom-14 left-0 z-30 w-[calc(100vw-3rem)] max-w-[320px] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+                                <div id="abasCategoriasEmoji" class="flex items-center justify-between bg-slate-100/90 px-2 py-1.5 border-b border-slate-200 text-base"></div>
+                                <div id="gridEmojisChat" class="p-2.5 grid grid-cols-8 gap-1 max-h-48 overflow-y-auto text-xl select-none"></div>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="btnAbrirEmojisChat" onclick="alternarPainelEmojisChat(event)" title="Inserir emoji" class="w-11 h-11 rounded-full bg-amp-light hover:bg-sky-200/80 text-amp-dark border border-sky-200 flex items-center justify-center shadow-sm transition-all shrink-0">
+                                    <i class="ph-bold ph-smiley text-xl text-amp-medium"></i>
+                                </button>
+                                <button type="submit" id="btnEnviarMensagemChat" class="flex-1 bg-amp-medium hover:bg-amp-dark text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-sm active:scale-[0.99]">
+                                    <i class="ph-bold ph-paper-plane-right text-base"></i>
+                                    <span>Enviar Mensagem</span>
+                                </button>
+                                <button type="button" id="btnAnexarPdfCircular" onclick="document.getElementById('inputAnexoChat').click()" title="Anexar arquivo PDF (máx. 5MB)" class="hidden w-11 h-11 rounded-full bg-amp-light hover:bg-sky-200/80 text-amp-dark border border-sky-200 items-center justify-center shadow-sm transition-all shrink-0">
+                                    <i class="ph-bold ph-paperclip text-lg text-amp-medium"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         4. RODAPÉ INSTITUCIONAL (NOME + ACESSO PROFESSORES + COORDENAÇÃO)
+    ====================================================================== -->
+    <footer class="bg-white/95 backdrop-blur-xs border-t border-amp-border mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-extrabold text-amp-dark text-sm">PROGRAMA AMPLIAR</span>
+                <span>•</span>
+                <span>UniCesumar</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <button 
+                    type="button" 
+                    id="btnAbrirLoginEquipe"
+                    onclick="abrirModalLoginEquipe()" 
+                    title="Identificação para Professores e Coordenação"
+                    class="text-[11px] font-semibold text-amp-medium hover:text-amp-dark bg-amp-light/70 hover:bg-amp-light px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 transition-colors"
+                >
+                    <i class="ph-bold ph-chalkboard-teacher"></i>
+                    <span>Acesso de Professores</span>
+                </button>
+                <button 
+                    onclick="abrirModalLoginAdmin()" 
+                    title="Acesso Restrito — Coordenação"
+                    aria-label="Acesso Restrito — Coordenação"
+                    class="text-[11px] font-medium text-slate-400 hover:text-amp-medium hover:bg-slate-100 px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1 transition-colors"
+                >
+                    <i class="ph-bold ph-lock-key text-sm"></i>
+                    <span class="hidden sm:inline">Acesso Restrito — Coordenação</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAIS DO SISTEMA (IDENTIFICAÇÃO, PLAYER/NOTAS, LOGIN EQUIPE, COORDENAÇÃO, FEEDBACK)
+    ====================================================================== -->
+    <!-- MODAL 1: IDENTIFICAÇÃO DO ESTUDANTE -->
+    <div id="modalIdentificacao" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-white/20">
+            <div class="bg-gradient-to-r from-amp-dark to-amp-medium text-white px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center border border-white/20">
+                        <i class="ph-bold ph-identification-card text-xl text-cyan-200"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base sm:text-lg leading-tight">Identificação de Estudante</h3>
+                        <p class="text-xs text-cyan-200 mt-0.5">Acesso à trilha de <strong id="modalIdNomeTrilha" class="text-white underline">Matemática</strong></p>
+                    </div>
+                </div>
+                <button onclick="fecharModalIdentificacao()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                    <i class="ph-bold ph-x text-base"></i>
+                </button>
+            </div>
+            <form onsubmit="confirmarIdentificacao(event)" class="p-6 space-y-4">
+                <p class="text-xs text-slate-500 leading-relaxed">Informe seus dados acadêmicos para liberar os materiais do <strong>Programa Ampliar</strong>.</p>
+                <div class="space-y-1.5">
+                    <label for="inputIdNome" class="block text-xs font-bold text-amp-dark">Nome Completo <span class="text-red-500">*</span></label>
+                    <input type="text" id="inputIdNome" required minlength="3" placeholder="Ex: João Pedro da Silva" class="w-full text-sm bg-slate-50 border border-amp-border focus:border-amp-vibrant focus:bg-white rounded-xl px-3.5 py-2.5 outline-none">
+                </div>
+                <div class="space-y-1.5">
+                    <label for="inputIdRa" class="block text-xs font-bold text-amp-dark">RA (Registro Acadêmico) <span class="text-red-500">*</span></label>
+                    <input type="text" id="inputIdRa" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')" required pattern="[0-9\-]{4,15}" placeholder="Ex: 21045892-5" class="w-full text-sm bg-slate-50 border border-amp-border focus:border-amp-vibrant focus:bg-white rounded-xl px-3.5 py-2.5 outline-none">
+                </div>
+                <div class="space-y-1.5">
+                    <label for="selectIdCurso" class="block text-xs font-bold text-amp-dark">Seu Curso <span class="text-red-500">*</span></label>
+                    <select id="selectIdCurso" required class="w-full text-sm bg-slate-50 border border-amp-border focus:border-amp-vibrant focus:bg-white rounded-xl px-3.5 py-2.5 outline-none font-medium">
+                        <option value="Licenciatura em Matemática">Licenciatura em Matemática</option>
+                        <option value="Licenciatura em Física">Licenciatura em Física</option>
+                        <option value="Licenciatura em Química">Licenciatura em Química</option>
+                    </select>
+                </div>
+                <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-amp-border">
+                    <button type="button" onclick="fecharModalIdentificacao()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Cancelar</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-amp-medium hover:bg-amp-dark text-white text-xs sm:text-sm font-bold shadow-sm flex items-center gap-2">
+                        <span>Acessar Conteúdos</span>
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: PLAYER DE AULA + CADERNO DE ANOTAÇÕES -->
+    <div id="modalVideo" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-4 bg-slate-900/75 backdrop-blur-sm overflow-y-auto">
+        <div id="modalVideoContainer" class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-white/20 transition-all duration-300 my-auto max-h-[92dvh] overflow-y-auto">
+            <div class="bg-amp-dark text-white px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="flex items-center justify-between sm:justify-start gap-2.5 min-w-0 flex-1">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span id="modalBadgeDisciplina" class="px-2.5 py-0.5 rounded-md bg-amp-vibrant text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0">Matemática</span>
+                        <h3 id="modalTituloVideo" class="font-display font-bold text-sm sm:text-base truncate">Título da Atividade</h3>
+                    </div>
+                    <button type="button" onclick="fecharModalVideo()" class="sm:hidden w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white"><i class="ph-bold ph-x"></i></button>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
+                    <div id="containerAvaliacaoAula" class="hidden items-center gap-2 bg-white/10 border border-white/15 px-3 py-1 rounded-xl">
+                        <span id="labelAvaliacaoAula" class="text-[11px] font-semibold text-cyan-200">Avaliar:</span>
+                        <div id="estrelasAvaliacaoAula" class="flex items-center gap-0.5" onmouseleave="restaurarHoverEstrelasAula()">
+                            <button type="button" onclick="avaliarAula(1)" onmouseenter="previewHoverEstrelasAula(1)" data-estrela="1" class="btn-estrela-aula p-0.5 text-cyan-300/60"><i class="ph ph-star text-base sm:text-lg block"></i></button>
+                            <button type="button" onclick="avaliarAula(2)" onmouseenter="previewHoverEstrelasAula(2)" data-estrela="2" class="btn-estrela-aula p-0.5 text-cyan-300/60"><i class="ph ph-star text-base sm:text-lg block"></i></button>
+                            <button type="button" onclick="avaliarAula(3)" onmouseenter="previewHoverEstrelasAula(3)" data-estrela="3" class="btn-estrela-aula p-0.5 text-cyan-300/60"><i class="ph ph-star text-base sm:text-lg block"></i></button>
+                            <button type="button" onclick="avaliarAula(4)" onmouseenter="previewHoverEstrelasAula(4)" data-estrela="4" class="btn-estrela-aula p-0.5 text-cyan-300/60"><i class="ph ph-star text-base sm:text-lg block"></i></button>
+                            <button type="button" onclick="avaliarAula(5)" onmouseenter="previewHoverEstrelasAula(5)" data-estrela="5" class="btn-estrela-aula p-0.5 text-cyan-300/60"><i class="ph ph-star text-base sm:text-lg block"></i></button>
+                        </div>
+                    </div>
+                    <button type="button" onclick="fecharModalVideo()" class="hidden sm:flex w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 items-center justify-center text-white"><i class="ph-bold ph-x text-lg"></i></button>
+                </div>
+            </div>
+
+            <div id="gridPlayerEAnotacoes" class="grid grid-cols-1">
+                <div class="flex flex-col min-w-0">
+                    <div class="relative w-full pt-[56.25%] bg-black">
+                        <iframe id="iframeYoutube" class="absolute inset-0 w-full h-full" src="" title="Player Programa Ampliar" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-5 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1 min-w-0">
+                            <div class="flex items-center gap-3 text-xs text-slate-500 font-medium">
+                                <span id="modalProfessor">Docente</span>
+                                <span>•</span>
+                                <span id="modalDuracao">45 min</span>
+                            </div>
+                            <p id="modalDescricaoVideo" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+                        </div>
+                        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
+                            <button type="button" id="btnToggleAnotacoesAula" onclick="alternarPainelAnotacoesAula()" class="px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="ph-bold ph-notebook text-base text-amber-600"></i>
+                                <span id="textoBtnToggleAnotacoes">Fazer Anotações</span>
+                            </button>
+                            <button id="btnCopiarLinkAula" onclick="copiarLinkAulaAtual()" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="ph-bold ph-link text-base text-amp-medium"></i>
+                                <span>Copiar Link</span>
+                            </button>
+                            <button id="btnBaixarPdfModal" onclick="baixarMaterialSimulado()" class="col-span-2 sm:col-span-1 px-4 py-2.5 rounded-xl bg-amp-light text-amp-dark text-xs font-bold flex items-center justify-center gap-2">
+                                <i class="ph-bold ph-file-pdf text-base text-amp-medium"></i>
+                                <span>Material (PDF)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel Lateral de Anotações -->
+                <div id="painelAnotacoesAula" class="hidden flex-col justify-between bg-slate-50 border-t lg:border-t-0 lg:border-l border-amp-border p-4 sm:p-5 space-y-3 max-h-[82vh] overflow-y-auto scrollbar-amp">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between border-b border-amp-border pb-2.5">
+                            <h4 class="font-display font-bold text-sm text-amp-dark">Caderno de Anotações</h4>
+                            <button type="button" onclick="alternarPainelAnotacoesAula()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700"><i class="ph-bold ph-x text-sm"></i></button>
+                        </div>
+                        <textarea id="textareaAnotacoesAula" rows="10" oninput="aoDigitarAnotacaoAula()" placeholder="Anote seus insights e fórmulas ($x^2$) aqui. Depois baixe em PDF..." class="w-full text-xs sm:text-sm bg-white border border-amp-border focus:border-amp-vibrant rounded-xl p-3 outline-none resize-y leading-relaxed"></textarea>
+                        <div id="containerPreviewLatexNotas" class="hidden bg-white border border-sky-200 rounded-xl p-3 space-y-1">
+                            <span class="text-[10px] font-bold uppercase text-amp-medium">Pré-visualização LaTeX</span>
+                            <div id="conteudoPreviewLatexNotas" class="text-xs sm:text-sm text-slate-800 whitespace-pre-line"></div>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-amp-border flex items-center justify-between gap-2">
+                        <button type="button" onclick="limparAnotacoesAulaAtual()" class="px-2.5 py-2 rounded-xl text-[11px] font-semibold text-slate-500 hover:text-red-600">Limpar</button>
+                        <button type="button" onclick="baixarAnotacoesPdf()" class="px-4 py-2 rounded-xl bg-amp-medium hover:bg-amp-dark text-white text-xs font-bold flex items-center gap-1.5">
+                            <i class="ph-bold ph-file-pdf text-base"></i>
+                            <span>Baixar Anotações (PDF)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: LOGIN PROFESSORES -->
+    <div id="modalLoginEquipe" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl">
+            <div class="bg-amp-dark text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="ph-bold ph-chalkboard-teacher text-xl text-cyan-300"></i>
+                    <h3 class="font-display font-bold text-sm sm:text-base">Acesso de Professores</h3>
+                </div>
+                <button onclick="fecharModalLoginEquipe()" class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-white"><i class="ph-bold ph-x text-sm"></i></button>
+            </div>
+            <form onsubmit="validarLoginEquipe(event)" class="p-5 space-y-4">
+                <p class="text-xs text-slate-500">Insira sua credencial institucional de <strong>Professor(a)</strong> ou <strong>Coordenação</strong>.</p>
+                <div class="space-y-1.5">
+                    <label for="inputSenhaEquipe" class="block text-xs font-bold text-amp-dark">Credencial Institucional</label>
+                    <input type="password" id="inputSenhaEquipe" required placeholder="Digite sua senha..." class="w-full text-sm bg-slate-50 border border-amp-border focus:border-amp-vibrant rounded-xl px-3.5 py-2.5 outline-none">
+                    <p id="erroSenhaEquipe" class="hidden text-[11px] text-red-600 font-semibold">Senha não reconhecida.</p>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="fecharModalLoginEquipe()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600">Cancelar</button>
+                    <button type="submit" id="btnSubmitLoginEquipe" class="px-4 py-2 rounded-xl bg-amp-medium hover:bg-amp-dark text-white text-xs font-bold">Confirmar Identidade</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 4: LOGIN COORDENAÇÃO -->
+    <div id="modalLoginAdmin" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl">
+            <div class="bg-amp-dark text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="ph-bold ph-shield-check text-xl text-cyan-300"></i>
+                    <h3 class="font-display font-bold text-sm sm:text-base">Acesso Restrito — Coordenação</h3>
+                </div>
+                <button onclick="fecharModalLoginAdmin()" class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-white"><i class="ph-bold ph-x text-sm"></i></button>
+            </div>
+            <form onsubmit="validarLoginAdmin(event)" class="p-5 space-y-4">
+                <p class="text-xs text-slate-500">Área exclusiva da coordenação do <strong>Programa Ampliar</strong>.</p>
+                <div class="space-y-1.5">
+                    <label for="inputSenhaAdmin" class="block text-xs font-bold text-amp-dark">Senha Administrativa</label>
+                    <input type="password" id="inputSenhaAdmin" required placeholder="Digite a senha de acesso..." class="w-full text-sm bg-slate-50 border border-amp-border focus:border-amp-vibrant rounded-xl px-3.5 py-2.5 outline-none">
+                    <p id="erroSenhaAdmin" class="hidden text-[11px] text-red-600 font-semibold">Senha incorreta.</p>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="fecharModalLoginAdmin()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600">Cancelar</button>
+                    <button type="submit" id="btnSubmitLoginAdmin" class="px-4 py-2 rounded-xl bg-amp-medium hover:bg-amp-dark text-white text-xs font-bold">Entrar no Painel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 5: PAINEL COORDENAÇÃO -->
+    <div id="modalAnalytics" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="bg-amp-dark text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-amp-vibrant flex items-center justify-center"><i class="ph-bold ph-chart-bar text-lg"></i></div>
+                    <div>
+                        <h3 class="font-display font-bold text-base sm:text-lg">Painel Coordenação — Programa Ampliar</h3>
+                        <p class="text-xs text-cyan-200">Métricas de acesso e permissões do chat</p>
+                    </div>
+                </div>
+                <button onclick="fecharModalAnalytics()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"><i class="ph-bold ph-x text-lg"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-6 flex-1">
+                <div class="p-4 rounded-xl bg-slate-50 border border-amp-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h4 class="font-display font-bold text-sm text-amp-dark">Permissão de Anexos PDF no Chat</h4>
+                        <p class="text-xs text-slate-500">Define quem pode anexar PDFs (máx. 5MB) nas mensagens.</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-amp-border shrink-0">
+                        <button type="button" id="btnChaveMidiaEquipe" onclick="alterarChavePermissaoMidia('equipe')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amp-dark text-white">Apenas Equipe</button>
+                        <button type="button" id="btnChaveMidiaTodos" onclick="alterarChavePermissaoMidia('todos')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600">Liberado para Todos</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-amp-border">
+                        <span class="text-[11px] font-bold uppercase text-slate-500">Total Geral</span>
+                        <p id="statTotalAcessos" class="font-display text-2xl font-extrabold text-amp-dark mt-1">0</p>
+                    </div>
+                    <div class="bg-sky-50/70 p-4 rounded-xl border border-sky-200">
+                        <span class="text-[11px] font-bold uppercase text-sky-700">Matemática</span>
+                        <p id="statAcessosMat" class="font-display text-2xl font-extrabold text-sky-700 mt-1">0</p>
+                    </div>
+                    <div class="bg-indigo-50/70 p-4 rounded-xl border border-indigo-200">
+                        <span class="text-[11px] font-bold uppercase text-indigo-700">Física</span>
+                        <p id="statAcessosFis" class="font-display text-2xl font-extrabold text-indigo-700 mt-1">0</p>
+                    </div>
+                    <div class="bg-teal-50/70 p-4 rounded-xl border border-teal-200">
+                        <span class="text-[11px] font-bold uppercase text-teal-700">Química</span>
+                        <p id="statAcessosQui" class="font-display text-2xl font-extrabold text-teal-700 mt-1">0</p>
+                    </div>
+                </div>
+                <div class="border border-amp-border rounded-xl overflow-hidden">
+                    <div class="overflow-x-auto max-h-60">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead class="bg-slate-50 text-amp-dark font-bold uppercase border-b border-amp-border sticky top-0">
+                                <tr>
+                                    <th class="py-3 px-4">Data / Hora</th>
+                                    <th class="py-3 px-4">Nome</th>
+                                    <th class="py-3 px-4">RA</th>
+                                    <th class="py-3 px-4">Curso</th>
+                                    <th class="py-3 px-4">Trilha</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaCorpoAcessos" class="divide-y divide-amp-border bg-white"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-amp-border flex justify-between gap-3">
+                <button onclick="exportarAcessosCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Exportar CSV</button>
+                <button onclick="fecharModalAnalytics()" class="px-4 py-2 rounded-xl bg-amp-dark text-white text-xs font-semibold">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 6: FEEDBACK PROGRAMA AMPLIAR -->
+    <div id="modalFeedback" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="bg-gradient-to-r from-amp-dark to-amp-medium text-white px-6 py-5 flex items-center justify-between">
+                <div>
+                    <h3 class="font-display font-bold text-base sm:text-lg">Avalie o Programa Ampliar</h3>
+                    <p class="text-xs text-cyan-200 mt-0.5">Contribua para o aprimoramento das nossas trilhas</p>
+                </div>
+                <button type="button" onclick="fecharModalFeedback()" class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white"><i class="ph-bold ph-x"></i></button>
+            </div>
+            <form onsubmit="enviarFeedbackAluno(event)" class="p-6 space-y-4">
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-amp-dark">1. Nota para o formato do Programa Ampliar (1 a 5) *</label>
+                    <div class="grid grid-cols-5 gap-1.5">
+                        <button type="button" onclick="selecionarNotaFeedback('formato', 1)" data-fb-grupo="formato" data-fb-valor="1" class="fb-scale-btn py-2 rounded-xl border border-amp-border bg-slate-50 font-bold text-xs">1</button>
+                        <button type="button" onclick="selecionarNotaFeedback('formato', 2)" data-fb-grupo="formato" data-fb-valor="2" class="fb-scale-btn py-2 rounded-xl border border-amp-border bg-slate-50 font-bold text-xs">2</button>
+                        <button type="button" onclick="selecionarNotaFeedback('formato', 3)" data-fb-grupo="formato" data-fb-valor="3" class="fb-scale-btn py-2 rounded-xl border border-amp-border bg-slate-50 font-bold text-xs">3</button>
+                        <button type="button" onclick="selecionarNotaFeedback('formato', 4)" data-fb-grupo="formato" data-fb-valor="4" class="fb-scale-btn py-2 rounded-xl border border-amp-border bg-slate-50 font-bold text-xs">4</button>
+                        <button type="button" onclick="selecionarNotaFeedback('formato', 5)" data-fb-grupo="formato" data-fb-valor="5" class="fb-scale-btn py-2 rounded-xl border border-amp-border bg-slate-50 font-bold text-xs">5</button>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-amp-dark">2. Contribuição para sua formação interdisciplinar (1 a 5) *</label>
+                    <div class="grid grid-cols-5 gap-1.5">
+                        <button type="button" onclick="selecionarNotaFeedback('aprendizado', 1)" data-fb-grupo="aprendizado" data-fb-valor="1" class="fb-scale-btn py-2 rounded-xl border border-amp-border bg-slate-50 font-bold text-xs">1</button>
+                        <button type="button" onclick="selecionarNotaFeedback('aprendizado', 2)" data-fb-grupo="aprendizado" data-fb-valor="2" class="fb-scale-btn py-2 rounded-xl border border-amp-border bg-slate-50 font-bold text-xs">2</button>
+                        <button type="button" onclick="selecionarNotaFeedback('aprendizado', 3)" data-fb-grupo="aprendizado" data-fb-valor="3" class="fb-scale-btn py-2 rounded-xl border border-amp-border bg-slate-50 font-bold text-xs">3</button>
+                        <button type="button" onclick="selecionarNotaFeedback('aprendizado', 4)" data-fb-grupo="aprendizado" data-fb-valor="4" class="fb-scale-btn py-2 rounded-xl border border-amp-border bg-slate-50 font-bold text-xs">4</button>
+                        <button type="button" onclick="selecionarNotaFeedback('aprendizado', 5)" data-fb-grupo="aprendizado" data-fb-valor="5" class="fb-scale-btn py-2 rounded-xl border border-amp-border bg-slate-50 font-bold text-xs">5</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="selectFeedbackCurso" class="block text-xs font-bold text-amp-dark mb-1">Curso *</label>
+                        <select id="selectFeedbackCurso" class="w-full text-xs bg-slate-50 border border-amp-border rounded-xl p-2.5">
+                            <option value="Matemática">Matemática</option>
+                            <option value="Física">Física</option>
+                            <option value="Química">Química</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="inputFeedbackDisciplina" class="block text-xs font-bold text-amp-dark mb-1">Tema / Disciplina</label>
+                        <input type="text" id="inputFeedbackDisciplina" placeholder="Opcional" class="w-full text-xs bg-slate-50 border border-amp-border rounded-xl p-2.5">
+                    </div>
+                </div>
+                <div>
+                    <label for="textareaFeedbackMelhorias" class="block text-xs font-bold text-amp-dark mb-1">Sugestões</label>
+                    <textarea id="textareaFeedbackMelhorias" rows="3" placeholder="Deixe sua sugestão..." class="w-full text-xs bg-slate-50 border border-amp-border rounded-xl p-2.5 resize-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2 border-t border-amp-border">
+                    <button type="button" onclick="fecharModalFeedback()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600">Cancelar</button>
+                    <button type="submit" id="btnEnviarFeedback" class="px-5 py-2 rounded-xl bg-amp-medium hover:bg-amp-dark text-white text-xs font-bold">Enviar Avaliação</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toastNotificacao" class="fixed bottom-5 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-amp-dark text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-xs sm:text-sm border border-white/10">
+        <i class="ph-fill ph-check-circle text-emerald-400 text-lg"></i>
+        <span id="toastTexto">Ação concluída!</span>
     </div>
 
     <!-- =====================================================================
-         PRÉVIA DA PÁGINA PRINCIPAL (Onde construiremos o portal completo)
+         JAVASCRIPT DO PROGRAMA AMPLIAR
     ====================================================================== -->
-    <div id="conteudoPrincipalPortal" class="min-h-screen flex flex-col opacity-0 transition-opacity duration-700">
-        <header class="bg-uni-dark text-white h-16 px-4 sm:px-8 flex items-center justify-between shadow-md">
-            <div class="flex items-center gap-3">
-                <svg class="w-9 h-9" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g fill="#38BDF8">
-                        <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z"/>
-                        <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(60 110 110)"/>
-                        <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(120 110 110)"/>
-                        <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(180 110 110)"/>
-                        <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(240 110 110)"/>
-                        <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(300 110 110)"/>
-                    </g>
-                    <circle cx="110" cy="110" r="64" fill="#FFFFFF"/>
-                    <circle cx="110" cy="110" r="50" fill="#002342"/>
-                    <path d="M110 83 C100.5 83 93 90.5 93 100 C93 106 96.2 110.5 100.5 114.2 C102.5 116 103.5 118 103.5 120.5 H116.5 C116.5 118 117.5 116 119.5 114.2 C123.8 110.5 127 106 127 100 C127 90.5 119.5 83 110 83 Z" fill="#FFFFFF"/>
-                    <rect x="104.5" y="122.5" width="11" height="3.2" rx="1.6" fill="#7DD3FC"/>
-                </svg>
-                <div class="flex items-center gap-2 leading-none">
-                    <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight">AMPLIAR</span>
-                    <span class="text-white/30">|</span>
-                    <span class="text-xs sm:text-sm text-sky-100 font-medium">UniCesumar</span>
-                </div>
-            </div>
-
-            <button 
-                type="button" 
-                onclick="reverAnimacaoAbertura()"
-                class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-sky-100 flex items-center gap-1.5 transition-colors cursor-pointer"
-            >
-                <i class="ph-bold ph-magnifying-glass-plus"></i>
-                <span>Rever abertura da Lupa</span>
-            </button>
-        </header>
-
-        <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-12 flex flex-col items-center justify-center text-center space-y-4">
-            <span class="px-3 py-1 rounded-full bg-sky-100 text-uni-medium text-xs font-bold uppercase tracking-wider">
-                Transição Concluída
-            </span>
-            <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-uni-dark">
-                Aqui iniciaremos a Página Principal do Programa Ampliar
-            </h1>
-            <p class="text-sm text-slate-600 max-w-xl">
-                Na próxima etapa, construiremos aqui a seleção dinâmica por <strong>Módulo (51 a 54)</strong>, os cards das áreas/disciplinas, a sala do monitor com link direto para o <strong>Microsoft Teams</strong>, as pílulas de conteúdo e a <strong>Avaliação Diagnóstica com LaTeX</strong>.
-            </p>
-        </main>
-    </div>
-
     <script>
-        const telaAbertura = document.getElementById('telaAberturaAmpliar');
-        const lupa = document.getElementById('lupaInterativa');
-        const logoVetorial = document.getElementById('containerLogoVetorial');
-        const conteudoPortal = document.getElementById('conteudoPrincipalPortal');
-        let transicaoEmAndamento = false;
+        
+        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbymGDKJJO-ut0benfbZLc8Ef84IA8GlHEHnEEAV44Mubr4eC6_hBoHBI_7BhlgRyijo_w/exec";
 
-        telaAbertura.addEventListener('mousemove', (e) => {
-            if (transicaoEmAndamento) return;
-            const rect = telaAbertura.getBoundingClientRect();
-            const relX = (e.clientX - rect.width / 2) / (rect.width / 2);
-            const relY = (e.clientY - rect.height / 2) / (rect.height / 2);
+        const ATALHOS_LATEX_VISUAIS = [
+            { titulo: 'Fração', preview: '\\frac{a}{b}', snippet: '$\\frac{}{}$', cursorOffset: 7 },
+            { titulo: 'Raiz Quadrada', preview: '\\sqrt{x}', snippet: '$\\sqrt{}$', cursorOffset: 7 },
+            { titulo: 'Potência', preview: 'x^{b}', snippet: '$^{}$', cursorOffset: 3 },
+            { titulo: 'Subscrito', preview: 'x_{a}', snippet: '$_{}$', cursorOffset: 3 },
+            { titulo: 'Integral', preview: '\\int_{a}^{b}', snippet: '$\\int_{}^{} \\, dx$', cursorOffset: 7 },
+            { titulo: 'Somatório', preview: '\\sum_{a}^{b}', snippet: '$\\sum_{}^{}$', cursorOffset: 7 },
+            { titulo: 'Limite', preview: '\\lim_{a \\to b}', snippet: '$\\lim_{ \\to }$', cursorOffset: 6 },
+            { titulo: 'Derivada', preview: '\\frac{dy}{dx}', snippet: '$\\frac{dy}{dx}$', cursorOffset: 14 },
+            { titulo: 'Vetor', preview: '\\vec{x}', snippet: '$\\vec{}$', cursorOffset: 6 },
+            { titulo: 'Bhaskara', preview: '\\frac{-b \\pm \\sqrt{\\Delta}}{2a}', snippet: '$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$', cursorOffset: 39 }
+        ];
 
-            const deslocamentoX = Math.max(-135, Math.min(135, relX * 190));
-            const deslocamentoY = Math.max(-85, Math.min(85, relY * 120));
+        // Catálogo inicial (será complementado/substituído dinamicamente pela aba "Aulas" da planilha)
+        const VIDEOAULAS_BASE = [
+            {
+                id: 101,
+                area: 'matematica',
+                areaLabel: 'Matemática',
+                disciplina: 'PROGRAMA AMPLIAR',
+                titulo: 'Trilha Interdisciplinar — Modelagem Matemática',
+                modulo: '2026/1',
+                descricao: 'Conteúdo introdutório do Programa Ampliar. Adicione novas atividades pela aba Aulas da planilha.',
+                duracao: '45 min',
+                professor: 'Equipe Docente Ampliar',
+                youtubeId: 'dzBv41TC0ko',
+                pdfUrl: ''
+            },
+            {
+                id: 201,
+                area: 'fisica',
+                areaLabel: 'Física',
+                disciplina: 'PROGRAMA AMPLIAR',
+                titulo: 'Trilha Interdisciplinar — Fenômenos e Experimentação',
+                modulo: '2026/1',
+                descricao: 'Conteúdo introdutório do Programa Ampliar. Adicione novas atividades pela aba Aulas da planilha.',
+                duracao: '45 min',
+                professor: 'Equipe Docente Ampliar',
+                youtubeId: 'jTM5WDHncxY',
+                pdfUrl: ''
+            },
+            {
+                id: 301,
+                area: 'quimica',
+                areaLabel: 'Química',
+                disciplina: 'PROGRAMA AMPLIAR',
+                titulo: 'Trilha Interdisciplinar — Química e Sustentabilidade',
+                modulo: '2026/1',
+                descricao: 'Conteúdo introdutório do Programa Ampliar. Adicione novas atividades pela aba Aulas da planilha.',
+                duracao: '45 min',
+                professor: 'Equipe Docente Ampliar',
+                youtubeId: '5SPwlv2mJkg',
+                pdfUrl: ''
+            }
+        ];
 
-            lupa.style.transform = `translate(${deslocamentoX}px, ${deslocamentoY}px)`;
-            logoVetorial.style.transform = `translate(${-deslocamentoX * 0.08}px, ${-deslocamentoY * 0.08}px)`;
-        });
+        let VIDEOAULAS = [...VIDEOAULAS_BASE];
 
-        telaAbertura.addEventListener('mouseleave', () => {
-            if (transicaoEmAndamento) return;
-            lupa.style.transform = 'translate(0px, 0px)';
-            logoVetorial.style.transform = 'translate(0px, 0px)';
-        });
+        let estado = {
+            trilhaAtiva: null,
+            trilhaPendente: null,
+            videoPendenteId: null,
+            moduloSelecionado: 'todos',
+            busca: '',
+            filtroChat: 'todas',
+            alunoAtual: null,
+            equipeAtual: null,
+            permissaoMidia: 'equipe',
+            senhaAdminSessao: ''
+        };
 
-        function executarTransicaoAmpliar() {
-            if (transicaoEmAndamento) return;
-            transicaoEmAndamento = true;
+        const NOMES_TRILHAS = {
+            matematica: { label: 'Matemática', cursoPadrao: 'Licenciatura em Matemática', badgeClass: 'bg-sky-100 text-sky-800', gradienteCard: 'from-[#062846] via-[#0B4F7A] to-[#0284C7]' },
+            fisica: { label: 'Física', cursoPadrao: 'Licenciatura em Física', badgeClass: 'bg-indigo-100 text-indigo-800', gradienteCard: 'from-[#1E1B4B] via-[#312E81] to-[#4338CA]' },
+            quimica: { label: 'Química', cursoPadrao: 'Licenciatura em Química', badgeClass: 'bg-teal-100 text-teal-800', gradienteCard: 'from-[#064E3B] via-[#0F766E] to-[#0D9488]' }
+        };
 
-            lupa.style.transform = 'translate(0px, 0px)';
-            telaAbertura.classList.add('ampliando');
-
-            setTimeout(() => {
-                telaAbertura.classList.add('concluido');
-                conteudoPortal.classList.remove('opacity-0');
-                conteudoPortal.classList.add('opacity-100');
-            }, 620);
+        function inicializarRenderizacaoKatex() {
+            renderizarChatComunidade({ forcarScroll: true });
+            renderizarGridAtalhosLatex();
         }
 
-        function reverAnimacaoAbertura() {
-            transicaoEmAndamento = false;
-            conteudoPortal.classList.add('opacity-0');
-            conteudoPortal.classList.remove('opacity-100');
-            telaAbertura.classList.remove('ampliando', 'concluido');
+        let cliquesLogo = 0, timerCliquesLogo = null;
+        function lidarCliqueLogo() {
+            cliquesLogo++;
+            clearTimeout(timerCliquesLogo);
+            if (cliquesLogo >= 3) {
+                cliquesLogo = 0;
+                abrirModalLoginAdmin();
+                return;
+            }
+            timerCliquesLogo = setTimeout(() => {
+                if (cliquesLogo > 0) voltarParaInicio();
+                cliquesLogo = 0;
+            }, 320);
         }
+
+        function iniciarAcessoTrilha(trilha, videoId = null) {
+            const alunoSessao = obterAlunoSessao();
+            if (alunoSessao) {
+                registrarAcessoAnalytics(alunoSessao.nome, alunoSessao.ra, alunoSessao.curso, NOMES_TRILHAS[trilha].label);
+                liberarTrilha(trilha, videoId);
+                return;
+            }
+            estado.trilhaPendente = trilha;
+            estado.videoPendenteId = videoId;
+            document.getElementById('modalIdNomeTrilha').textContent = NOMES_TRILHAS[trilha].label;
+            document.getElementById('selectIdCurso').value = NOMES_TRILHAS[trilha].cursoPadrao;
+            const modal = document.getElementById('modalIdentificacao');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('inputIdNome').focus(), 100);
+        }
+
+        function fecharModalIdentificacao() {
+            const modal = document.getElementById('modalIdentificacao');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmarIdentificacao(event) {
+            event.preventDefault();
+            const nome = document.getElementById('inputIdNome').value.trim();
+            const ra = document.getElementById('inputIdRa').value.trim();
+            const curso = document.getElementById('selectIdCurso').value;
+            const trilha = estado.trilhaPendente || 'matematica';
+            const videoId = estado.videoPendenteId;
+            if (!nome || !ra || !curso) return;
+
+            const dadosAluno = { nome, ra, curso };
+            try { sessionStorage.setItem('ampliar_aluno_sessao', JSON.stringify(dadosAluno)); } catch (e) {}
+            estado.alunoAtual = dadosAluno;
+
+            registrarAcessoAnalytics(nome, ra, curso, NOMES_TRILHAS[trilha].label);
+            fecharModalIdentificacao();
+            atualizarBadgeAlunoHeader();
+            preencherAutorChatSeIdentificado();
+            liberarTrilha(trilha, videoId);
+            mostrarToast(`Bem-vindo(a), ${nome.split(' ')[0]}! Trilha de ${NOMES_TRILHAS[trilha].label} liberada.`);
+        }
+
+        function obterAlunoSessao() {
+            if (estado.alunoAtual) return estado.alunoAtual;
+            try {
+                const salvo = sessionStorage.getItem('ampliar_aluno_sessao');
+                if (salvo) { estado.alunoAtual = JSON.parse(salvo); return estado.alunoAtual; }
+            } catch (e) {}
+            return null;
+        }
+
+        function trocarAluno() {
+            if (estado.equipeAtual || (estado.alunoAtual && estado.alunoAtual.isEquipe)) { sairModoEquipe(); return; }
+            try { sessionStorage.removeItem('ampliar_aluno_sessao'); } catch (e) {}
+            estado.alunoAtual = null;
+            document.getElementById('chatInputNome').value = '';
+            atualizarBadgeAlunoHeader();
+            voltarParaInicio();
+            mostrarToast('Sessão encerrada.');
+        }
+
+        function atualizarBadgeAlunoHeader() {
+            const aluno = obterAlunoSessao();
+            const badge = document.getElementById('badgeAlunoLogado');
+            if (aluno) {
+                document.getElementById('headerNomeAluno').textContent = aluno.nome;
+                document.getElementById('headerRaAluno').textContent = aluno.isEquipe ? aluno.ra : `RA: ${aluno.ra}`;
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+            }
+        }
+
+        function preencherAutorChatSeIdentificado() {
+            if (estado.equipeAtual) return;
+            const aluno = obterAlunoSessao();
+            const inputChatNome = document.getElementById('chatInputNome');
+            if (aluno && inputChatNome) {
+                inputChatNome.value = `${aluno.nome} (${aluno.curso.replace('Licenciatura em ', 'Lic. ')})`;
+            }
+            if (estado.trilhaAtiva) {
+                document.getElementById('chatSelectDisciplina').value = estado.trilhaAtiva;
+            }
+        }
+
+        function extrairModuloAula(video) {
+            return (video.modulo && String(video.modulo).trim() !== '') ? String(video.modulo).trim() : 'Geral';
+        }
+
+        function renderizarBotoesFiltroModulo() {
+            const container = document.getElementById('containerFiltrosModulo');
+            if (!container || !estado.trilhaAtiva) return;
+            const aulasDoCurso = VIDEOAULAS.filter(v => v.area === estado.trilhaAtiva);
+            const modulosUnicos = [...new Set(aulasDoCurso.map(extrairModuloAula))];
+            const opcoes = ['todos', ...modulosUnicos];
+            container.innerHTML = opcoes.map(mod => {
+                const ativo = estado.moduloSelecionado === mod;
+                const label = mod === 'todos' ? 'Todos' : mod;
+                const classes = ativo
+                    ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-amp-medium text-white shadow-sm'
+                    : 'px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100';
+                return `<button type="button" onclick="selecionarModulo('${escaparHTML(mod)}')" class="${classes}">${escaparHTML(label)}</button>`;
+            }).join('');
+        }
+
+        function selecionarModulo(modulo) {
+            estado.moduloSelecionado = modulo;
+            renderizarBotoesFiltroModulo();
+            renderizarVideosExclusivos();
+        }
+
+        function resetarFiltrosTrilha() {
+            estado.moduloSelecionado = 'todos';
+            limparBuscaGlobal();
+            renderizarBotoesFiltroModulo();
+            renderizarVideosExclusivos();
+        }
+
+        function liberarTrilha(trilha, videoId = null) {
+            estado.trilhaAtiva = trilha;
+            estado.moduloSelecionado = 'todos';
+            document.getElementById('telaInicialCursos').classList.add('hidden');
+            document.getElementById('telaConteudoCurso').classList.remove('hidden');
+
+            const info = NOMES_TRILHAS[trilha];
+            document.getElementById('badgeTrilhaAtual').textContent = info.label;
+            document.getElementById('tituloSecaoVideos').textContent = `TRILHA AMPLIAR — ${info.label}`;
+
+            atualizarNavegacaoAtiva(trilha);
+            renderizarBotoesFiltroModulo();
+            renderizarVideosExclusivos();
+            atualizarContextoChatPorCurso();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (videoId !== null && videoId !== undefined) {
+                setTimeout(() => abrirModalVideo(videoId), 150);
+            }
+        }
+
+        function voltarParaInicio() {
+            estado.trilhaAtiva = null;
+            estado.moduloSelecionado = 'todos';
+            document.getElementById('telaConteudoCurso').classList.add('hidden');
+            document.getElementById('telaInicialCursos').classList.remove('hidden');
+            atualizarNavegacaoAtiva('inicio');
+            atualizarResultadosBuscaTelaInicial();
+            atualizarContextoChatPorCurso();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function atualizarNavegacaoAtiva(itemAtivo) {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = btn.dataset.nav === itemAtivo
+                    ? 'nav-btn px-3 py-2 rounded-lg text-sm font-medium bg-white/15 text-white transition-colors'
+                    : 'nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors';
+            });
+            document.querySelectorAll('.nav-mobile-btn').forEach(btn => {
+                btn.className = btn.dataset.navMobile === itemAtivo
+                    ? 'nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-amp-dark shadow-xs transition-all'
+                    : 'nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all';
+            });
+            document.querySelectorAll('.switch-curso-btn').forEach(btn => {
+                btn.className = btn.dataset.switch === itemAtivo
+                    ? 'switch-curso-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amp-medium text-white shadow-sm transition-all'
+                    : 'switch-curso-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white transition-all';
+            });
+        }
+
+        function filtrarConteudos() {
+            const termo = document.getElementById('searchInput').value;
+            estado.busca = termo.trim().toLowerCase();
+            const mobileInput = document.getElementById('searchInputMobile');
+            if (mobileInput && mobileInput.value !== termo) mobileInput.value = termo;
+            const btnLimpar = document.getElementById('btnLimparBuscaTop');
+            if (btnLimpar) btnLimpar.classList.toggle('hidden', estado.busca.length === 0);
+
+            if (estado.trilhaAtiva) renderizarVideosExclusivos();
+            else atualizarResultadosBuscaTelaInicial();
+        }
+
+        function sincronizarBusca(valor) {
+            document.getElementById('searchInput').value = valor;
+            filtrarConteudos();
+        }
+
+        function limparBuscaGlobal() {
+            document.getElementById('searchInput').value = '';
+            const mobileInput = document.getElementById('searchInputMobile');
+            if (mobileInput) mobileInput.value = '';
+            filtrarConteudos();
+        }
+
+        function atualizarResultadosBuscaTelaInicial() {
+            const secao = document.getElementById('secaoResultadosBuscaInicial');
+            const grid = document.getElementById('gridResultadosBuscaInicial');
+            const label = document.getElementById('termoBuscaInicialLabel');
+            if (!estado.busca) { secao.classList.add('hidden'); return; }
+
+            label.textContent = document.getElementById('searchInput').value.trim();
+            const encontrados = VIDEOAULAS.filter(v =>
+                v.titulo.toLowerCase().includes(estado.busca) ||
+                v.disciplina.toLowerCase().includes(estado.busca) ||
+                v.descricao.toLowerCase().includes(estado.busca) ||
+                v.areaLabel.toLowerCase().includes(estado.busca)
+            );
+            secao.classList.remove('hidden');
+
+            if (encontrados.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-500">Nenhum conteúdo encontrado com esse termo.</div>`;
+                return;
+            }
+
+            grid.innerHTML = encontrados.map(video => {
+                const infoArea = NOMES_TRILHAS[video.area] || NOMES_TRILHAS.matematica;
+                return `
+                <div onclick="iniciarAcessoTrilha('${video.area}', ${video.id})" class="cursor-pointer p-4 rounded-xl bg-slate-50 hover:bg-amp-light/50 border border-amp-border hover:border-amp-vibrant transition-all flex flex-col justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${infoArea.badgeClass}">${infoArea.label}</span>
+                            <span class="text-[11px] text-slate-400 font-medium">${escaparHTML(video.duracao)}</span>
+                        </div>
+                        <h4 class="font-display font-bold text-sm text-amp-dark line-clamp-2">${escaparHTML(video.titulo)}</h4>
+                    </div>
+                    <div class="text-xs font-semibold text-amp-vibrant flex items-center gap-1">
+                        <span>Acessar atividade</span><i class="ph-bold ph-play-circle"></i>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderizarVideosExclusivos() {
+            const grid = document.getElementById('gridVideos');
+            const emptyState = document.getElementById('emptyStateVideos');
+            const contador = document.getElementById('contadorResultados');
+            const infoArea = NOMES_TRILHAS[estado.trilhaAtiva] || NOMES_TRILHAS.matematica;
+
+            const aulasDoCurso = VIDEOAULAS.filter(v => {
+                if (v.area !== estado.trilhaAtiva) return false;
+                if (estado.moduloSelecionado !== 'todos' && extrairModuloAula(v) !== estado.moduloSelecionado) return false;
+                if (!estado.busca) return true;
+                return v.titulo.toLowerCase().includes(estado.busca) || v.descricao.toLowerCase().includes(estado.busca);
+            });
+
+            contador.textContent = `(${aulasDoCurso.length} ${aulasDoCurso.length === 1 ? 'conteúdo' : 'conteúdos'})`;
+
+            if (aulasDoCurso.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+            grid.classList.remove('hidden');
+
+            grid.innerHTML = aulasDoCurso.map(video => {
+                const temPdf = video.pdfUrl && String(video.pdfUrl).trim() !== '';
+                return `
+                <article onclick="abrirModalVideo(${video.id})" class="group cursor-pointer bg-white rounded-2xl border border-amp-border shadow-soft hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-36 bg-gradient-to-br ${infoArea.gradienteCard} p-5 flex flex-col justify-between text-white overflow-hidden">
+                            <div class="flex items-center justify-between gap-2 relative z-10">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-sm text-[11px] font-bold">Mód. ${escaparHTML(extrairModuloAula(video))}</span>
+                                <span class="px-2 py-0.5 rounded-md bg-black/30 text-[11px] font-medium"><i class="ph-fill ph-clock"></i> ${escaparHTML(video.duracao)}</span>
+                            </div>
+                            <div class="w-11 h-11 rounded-full bg-white/20 group-hover:bg-white group-hover:text-amp-dark text-white flex items-center justify-center self-center backdrop-blur-sm transition-all shadow-md relative z-10">
+                                <i class="ph-fill ph-play text-lg ml-0.5"></i>
+                            </div>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-display font-bold text-base text-amp-dark group-hover:text-amp-vibrant transition-colors line-clamp-2">${escaparHTML(video.titulo)}</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed line-clamp-3">${escaparHTML(video.descricao)}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3 bg-slate-50 border-t border-amp-border flex items-center justify-between text-xs">
+                        <span class="text-slate-500 font-medium truncate pr-2">${escaparHTML(video.professor)}</span>
+                        <span class="font-bold text-amp-medium flex items-center gap-1 shrink-0">${temPdf ? 'Vídeo + PDF' : 'Acessar'} <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        // PLAYER, ANOTAÇÕES E AVALIAÇÃO
+        let pdfAtualDoModal = '', videoAtualDoModal = null, painelAnotacoesAberto = false, notaAtualAula = 0;
+
+        function abrirModalVideo(videoId) {
+            const video = VIDEOAULAS.find(v => v.id === videoId);
+            if (!video) return;
+            videoAtualDoModal = video;
+            pdfAtualDoModal = video.pdfUrl || '';
+            inicializarAvaliacaoAula(video);
+
+            document.getElementById('modalBadgeDisciplina').textContent = `${video.disciplina} • ${extrairModuloAula(video)}`;
+            document.getElementById('modalTituloVideo').textContent = video.titulo;
+            document.getElementById('modalProfessor').textContent = video.professor;
+            document.getElementById('modalDuracao').textContent = video.duracao;
+            document.getElementById('modalDescricaoVideo').textContent = video.descricao;
+            document.getElementById('iframeYoutube').src = `https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0`;
+
+            const notaSalva = localStorage.getItem(`ampliar_notas_aula_${video.id}`) || '';
+            document.getElementById('textareaAnotacoesAula').value = notaSalva;
+            aplicarEstadoPainelAnotacoes(notaSalva.trim().length > 0);
+
+            const modal = document.getElementById('modalVideo');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function fecharModalVideo() {
+            document.getElementById('iframeYoutube').src = '';
+            videoAtualDoModal = null;
+            const modal = document.getElementById('modalVideo');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function aplicarEstadoPainelAnotacoes(abrir) {
+            painelAnotacoesAberto = abrir;
+            const containerModal = document.getElementById('modalVideoContainer');
+            const gridSplit = document.getElementById('gridPlayerEAnotacoes');
+            const painelNotas = document.getElementById('painelAnotacoesAula');
+            const textoBtn = document.getElementById('textoBtnToggleAnotacoes');
+            if (abrir) {
+                containerModal.classList.replace('max-w-4xl', 'max-w-7xl');
+                gridSplit.classList.add('lg:grid-cols-12');
+                gridSplit.children[0].classList.add('lg:col-span-7');
+                painelNotas.classList.remove('hidden');
+                painelNotas.classList.add('flex', 'lg:col-span-5');
+                textoBtn.textContent = 'Ocultar Anotações';
+            } else {
+                containerModal.classList.replace('max-w-7xl', 'max-w-4xl');
+                gridSplit.classList.remove('lg:grid-cols-12');
+                gridSplit.children[0].classList.remove('lg:col-span-7');
+                painelNotas.classList.add('hidden');
+                painelNotas.classList.remove('flex', 'lg:col-span-5');
+                textoBtn.textContent = 'Fazer Anotações';
+            }
+        }
+
+        function alternarPainelAnotacoesAula() { aplicarEstadoPainelAnotacoes(!painelAnotacoesAberto); }
+        function aoDigitarAnotacaoAula() {
+            if (!videoAtualDoModal) return;
+            const texto = document.getElementById('textareaAnotacoesAula').value;
+            localStorage.setItem(`ampliar_notas_aula_${videoAtualDoModal.id}`, texto);
+            const cont = document.getElementById('containerPreviewLatexNotas');
+            const prev = document.getElementById('conteudoPreviewLatexNotas');
+            if (/\$/.test(texto)) {
+                cont.classList.remove('hidden');
+                prev.innerHTML = escaparHTML(texto);
+                if (typeof renderMathInElement === 'function') renderMathInElement(prev, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+            } else { cont.classList.add('hidden'); }
+        }
+        function limparAnotacoesAulaAtual() {
+            if (!videoAtualDoModal) return;
+            document.getElementById('textareaAnotacoesAula').value = '';
+            localStorage.removeItem(`ampliar_notas_aula_${videoAtualDoModal.id}`);
+            document.getElementById('containerPreviewLatexNotas').classList.add('hidden');
+        }
+        function baixarAnotacoesPdf() {
+            const texto = document.getElementById('textareaAnotacoesAula').value.trim();
+            if (!texto) { mostrarToast('Escreva uma anotação antes de gerar o PDF.'); return; }
+            const w = window.open('', '_blank', 'width=800,height=850');
+            w.document.write(`<html><head><title>Anotações - Programa Ampliar</title></head><body style="font-family:sans-serif;padding:40px;"><h2>Programa Ampliar | UniCesumar — ${escaparHTML(videoAtualDoModal.titulo)}</h2><hr><pre style="white-space:pre-wrap;font-family:inherit;font-size:14px;">${escaparHTML(texto)}</pre><script>window.onload=()=>window.print();<\/script></body></html>`);
+            w.document.close();
+        }
+        function baixarMaterialSimulado() {
+            if (!pdfAtualDoModal) { mostrarToast('Esta atividade não possui PDF anexo.'); return; }
+            window.open(pdfAtualDoModal, '_blank');
+        }
+        async function copiarLinkAulaAtual() {
+            if (!videoAtualDoModal) return;
+            const url = new URL(window.location.href);
+            url.searchParams.set('curso', videoAtualDoModal.area);
+            url.searchParams.set('aula', videoAtualDoModal.id);
+            await navigator.clipboard.writeText(url.toString());
+            mostrarToast('Link copiado!');
+        }
+
+        function inicializarAvaliacaoAula(video) {
+            const container = document.getElementById('containerAvaliacaoAula');
+            const aluno = obterAlunoSessao();
+            if (!aluno || !aluno.ra || aluno.isEquipe) { container.classList.add('hidden'); return; }
+            container.classList.remove('hidden');
+            container.classList.add('flex');
+            notaAtualAula = Number(localStorage.getItem(`ampliar_av_${aluno.ra}_${video.id}`) || 0);
+            pintarEstrelasAula(notaAtualAula);
+        }
+        function pintarEstrelasAula(qtd) {
+            document.querySelectorAll('#estrelasAvaliacaoAula .btn-estrela-aula').forEach(btn => {
+                const v = Number(btn.dataset.estrela);
+                btn.querySelector('i').className = v <= qtd ? 'ph-fill ph-star text-base sm:text-lg block text-cyan-300' : 'ph ph-star text-base sm:text-lg block text-cyan-300/50';
+            });
+        }
+        function previewHoverEstrelasAula(v) { pintarEstrelasAula(v); }
+        function restaurarHoverEstrelasAula() { pintarEstrelasAula(notaAtualAula); }
+        async function avaliarAula(nota) {
+            const aluno = obterAlunoSessao();
+            if (!aluno || !videoAtualDoModal) return;
+            notaAtualAula = nota;
+            localStorage.setItem(`ampliar_av_${aluno.ra}_${videoAtualDoModal.id}`, String(nota));
+            pintarEstrelasAula(nota);
+            await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
+                method: 'POST', mode: 'no-cors',
+                body: JSON.stringify({
+                    tipo: 'avaliar_aula',
+                    chaveUnica: `${aluno.ra}_${videoAtualDoModal.id}`,
+                    dataHora: new Date().toLocaleString('pt-BR'),
+                    nome: aluno.nome, ra: aluno.ra, cursoAluno: aluno.curso,
+                    areaAula: NOMES_TRILHAS[videoAtualDoModal.area].label,
+                    modulo: extrairModuloAula(videoAtualDoModal),
+                    disciplina: videoAtualDoModal.disciplina,
+                    aulaId: videoAtualDoModal.id, tituloAula: videoAtualDoModal.titulo, estrelas: nota
+                })
+            });
+            mostrarToast(`Avaliação enviada: ${nota} estrelas!`);
+        }
+
+        // CHAT E SINCRONIZAÇÃO COM PLANILHA
+        let mensagensNuvemCache = [], respostaAlvoAtual = null, midiaPendenteChat = null, bloqueioSincronizacao = false;
+
+        function obterClientId() {
+            let id = localStorage.getItem('ampliar_client_id');
+            if (!id) { id = 'amp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8); localStorage.setItem('ampliar_client_id', id); }
+            return id;
+        }
+
+        async function carregarDadosDaPlanilha() {
+            if (bloqueioSincronizacao || !GOOGLE_SHEETS_WEBHOOK_URL.startsWith('http')) {
+                renderizarChatComunidade();
+                return;
+            }
+            try {
+                const res = await fetch(`${GOOGLE_SHEETS_WEBHOOK_URL.trim()}?t=${Date.now()}`);
+                const dados = await res.json();
+                if (dados && typeof dados === 'object') {
+                    if (dados.config && dados.config.permissaoMidia) {
+                        estado.permissaoMidia = dados.config.permissaoMidia;
+                        atualizarVisibilidadeControlesMidia();
+                    }
+                    if (Array.isArray(dados.chat)) mensagensNuvemCache = dados.chat;
+                    if (Array.isArray(dados.aulas) && dados.aulas.length > 0) {
+                        const aulasPlanilha = dados.aulas.map((a, idx) => ({
+                            id: Number(a.id) || (5000 + idx),
+                            area: String(a.area || 'matematica').trim().toLowerCase(),
+                            areaLabel: NOMES_TRILHAS[String(a.area || 'matematica').trim().toLowerCase()]?.label || 'Matemática',
+                            disciplina: String(a.disciplina || 'AMPLIAR').toUpperCase(),
+                            titulo: String(a.titulo || 'Atividade Ampliar'),
+                            modulo: String(a.modulo || '2026/1'),
+                            descricao: String(a.descricao || `Módulo ${a.modulo || '2026/1'}.`),
+                            duracao: String(a.duracao || '45 min'),
+                            professor: String(a.professor || 'Equipe Programa Ampliar'),
+                            youtubeId: String(a.youtubeId || '').replace(/^.*(?:v=|youtu\.be\/|embed\/)/, '').slice(0, 11),
+                            pdfUrl: String(a.pdfUrl || '').trim()
+                        }));
+                        VIDEOAULAS = aulasPlanilha;
+                        if (estado.trilhaAtiva) { renderizarBotoesFiltroModulo(); renderizarVideosExclusivos(); }
+                    }
+                }
+            } catch (e) { console.warn('Aguardando configuração da URL do Apps Script:', e); }
+            renderizarChatComunidade();
+        }
+
+        function atualizarContextoChatPorCurso() {
+            const titulo = document.getElementById('chatTituloPrincipal');
+            const sub = document.getElementById('chatTextoSubtitulo');
+            const abas = document.getElementById('chatContainerAbasFiltro');
+            const selDiv = document.getElementById('chatContainerSelectDisciplina');
+            if (estado.trilhaAtiva) {
+                const info = NOMES_TRILHAS[estado.trilhaAtiva];
+                titulo.textContent = `Chat Ampliar — ${info.label}`;
+                sub.textContent = `Discussões e projetos da trilha de ${info.label}`;
+                abas.classList.add('hidden');
+                selDiv.classList.add('hidden');
+                document.getElementById('chatSelectDisciplina').value = estado.trilhaAtiva;
+                estado.filtroChat = estado.trilhaAtiva;
+            } else {
+                titulo.innerHTML = 'Chat do Programa <span class="text-cyan-300">Ampliar</span>';
+                sub.textContent = 'Espaço interdisciplinar para debates, projetos e dúvidas';
+                abas.classList.remove('hidden');
+                selDiv.classList.remove('hidden');
+                filtrarChatDisciplina('todas');
+                return;
+            }
+            renderizarChatComunidade({ forcarScroll: true });
+        }
+
+        function filtrarChatDisciplina(filtro) {
+            estado.filtroChat = filtro;
+            document.querySelectorAll('.chat-tab-btn').forEach(btn => {
+                btn.className = btn.dataset.chatTab === filtro
+                    ? 'chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-amp-dark shadow-sm transition-all'
+                    : 'chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 transition-all';
+            });
+            if (filtro !== 'todas') document.getElementById('chatSelectDisciplina').value = filtro;
+            renderizarChatComunidade({ forcarScroll: true });
+        }
+
+        function renderizarChatComunidade(opcoes = {}) {
+            const container = document.getElementById('listaMensagensChat');
+            const bannerFix = document.getElementById('bannerMensagensFixadas');
+            const contador = document.getElementById('chatContadorMensagens');
+            const areaAtiva = estado.trilhaAtiva ? estado.trilhaAtiva : estado.filtroChat;
+            const filtradas = areaAtiva === 'todas' ? mensagensNuvemCache : mensagensNuvemCache.filter(m => m.area === areaAtiva);
+
+            contador.textContent = `${filtradas.length} ${filtradas.length === 1 ? 'mensagem' : 'mensagens'}`;
+            const fixadas = filtradas.filter(m => Boolean(m.fixada));
+            const normais = filtradas.filter(m => !Boolean(m.fixada));
+            const podeModerar = Boolean(estado.equipeAtual);
+
+            if (fixadas.length > 0) {
+                bannerFix.classList.remove('hidden');
+                bannerFix.innerHTML = fixadas.map(msg => `
+                    <div class="p-3 rounded-xl bg-white border-l-4 border-amp-vibrant shadow-xs flex justify-between gap-2">
+                        <div class="text-xs">
+                            <span class="px-1.5 py-0.5 rounded bg-amp-vibrant text-white text-[10px] font-bold uppercase mr-1">Fixada</span>
+                            <strong class="text-amp-dark">${escaparHTML(msg.autor)}</strong>: ${escaparHTML(msg.texto)}
+                        </div>
+                    </div>`).join('');
+            } else { bannerFix.classList.add('hidden'); }
+
+            if (normais.length === 0 && fixadas.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">Nenhuma mensagem ainda. Seja o primeiro a participar do chat do Programa Ampliar!</div>`;
+                return;
+            }
+
+            container.innerHTML = normais.map(msg => {
+                const infoArea = NOMES_TRILHAS[msg.area] || NOMES_TRILHAS.matematica;
+                const cargo = msg.cargoEquipe || (msg.isTutor ? 'Professor(a)' : '');
+                const isEquipe = Boolean(cargo);
+                return `
+                <div class="p-4 rounded-xl border ${isEquipe ? 'border-sky-300 bg-sky-50/40' : 'border-amp-border bg-white'} flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-full ${isEquipe ? 'bg-amp-dark text-white' : 'bg-amp-light text-amp-medium'} flex items-center justify-center font-display font-bold text-xs shrink-0">
+                        ${escaparHTML(String(msg.autor).slice(0, 2).toUpperCase())}
+                    </div>
+                    <div class="flex-1 min-w-0 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="font-bold text-xs sm:text-sm text-slate-800">${escaparHTML(msg.autor)}</span>
+                                ${isEquipe ? `<span class="px-2 py-0.5 bg-amp-dark text-white text-[10px] font-bold rounded-md uppercase">${escaparHTML(cargo)}</span>` : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${infoArea.badgeClass}">${infoArea.label}</span>`}
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="text-[11px] text-slate-400">${escaparHTML(msg.horario)}</span>
+                                ${podeModerar ? `<button onclick="excluirMensagemChat('${msg.id}')" class="p-1 text-slate-400 hover:text-red-600"><i class="ph-bold ph-trash text-xs"></i></button>` : ''}
+                            </div>
+                        </div>
+                        <div class="text-xs sm:text-sm text-slate-600 whitespace-pre-line break-words">${escaparHTML(msg.texto)}</div>
+                        ${msg.urlMidia ? `<a href="${escaparHTML(msg.urlMidia)}" target="_blank" class="mt-2 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-amp-light text-xs font-bold text-amp-dark"><i class="ph-bold ph-file-pdf text-red-600"></i> ${escaparHTML(msg.nomeMidia || 'Anexo PDF')}</a>` : ''}
+                        <div class="pt-1 flex items-center gap-4">
+                            <button onclick="alternarCurtidaMensagem('${msg.id}')" class="text-xs font-semibold text-slate-500 hover:text-amp-vibrant inline-flex items-center gap-1">
+                                <i class="ph-bold ph-heart"></i> <span>${Number(msg.curtidas) || 0}</span>
+                            </button>
+                            <button onclick="responderMensagem('${msg.id}')" class="text-xs font-semibold text-amp-medium hover:text-amp-dark inline-flex items-center gap-1">
+                                <i class="ph-bold ph-arrow-bend-up-left"></i> Responder
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(container, {
+                    delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+                    throwOnError: false
+                });
+            }
+            if (opcoes.forcarScroll) container.scrollTop = container.scrollHeight;
+        }
+
+        async function enviarMensagemChat(event) {
+            event.preventDefault();
+            const autor = estado.equipeAtual ? estado.equipeAtual.nome : document.getElementById('chatInputNome').value.trim();
+            const area = estado.trilhaAtiva ? estado.trilhaAtiva : document.getElementById('chatSelectDisciplina').value;
+            const inputTexto = document.getElementById('chatTextoMensagem');
+            const texto = inputTexto.value.trim();
+            if (!autor || (!texto && !midiaPendenteChat)) return;
+
+            const agora = new Date();
+            const novaMsg = {
+                tipo: 'chat',
+                id: Date.now(),
+                clientId: obterClientId(),
+                replyToId: respostaAlvoAtual ? respostaAlvoAtual.msgId : '',
+                replyToClientId: respostaAlvoAtual ? respostaAlvoAtual.clientId : '',
+                area, autor, texto,
+                horario: `${agora.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`,
+                isTutor: Boolean(estado.equipeAtual),
+                cargoEquipe: estado.equipeAtual ? estado.equipeAtual.cargo : '',
+                curtidas: 0, fixada: false,
+                tipoMidia: midiaPendenteChat ? 'arquivo' : 'texto',
+                nomeMidia: midiaPendenteChat ? midiaPendenteChat.nomeMidia : '',
+                arquivoBase64: midiaPendenteChat ? midiaPendenteChat.base64 : '',
+                mimeType: midiaPendenteChat ? 'application/pdf' : '',
+                nomeArquivoOriginal: midiaPendenteChat ? midiaPendenteChat.nomeOriginal : '',
+                senhaEquipe: estado.equipeAtual ? estado.equipeAtual.senhaModeracao : ''
+            };
+
+            cancelarRespostaChat();
+            removerMidiaSelecionadaChat();
+            mensagensNuvemCache.push(novaMsg);
+            inputTexto.value = '';
+            atualizarPreviewLatexChat();
+            renderizarChatComunidade({ forcarScroll: true });
+
+            if (GOOGLE_SHEETS_WEBHOOK_URL.startsWith('http')) {
+                await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(novaMsg) });
+            }
+            mostrarToast('Mensagem publicada!');
+        }
+
+        function responderMensagem(msgId) {
+            const msg = mensagensNuvemCache.find(m => String(m.id) === String(msgId));
+            if (!msg) return;
+            const nomeCurto = String(msg.autor).split(' (')[0].trim();
+            respostaAlvoAtual = { msgId: String(msg.id), clientId: String(msg.clientId || ''), autor: nomeCurto, trecho: msg.texto };
+            document.getElementById('respostaAlvoAutor').textContent = nomeCurto;
+            document.getElementById('respostaAlvoTrecho').textContent = msg.texto;
+            document.getElementById('barraContextoResposta').classList.remove('hidden');
+            document.getElementById('barraContextoResposta').classList.add('flex');
+            const ta = document.getElementById('chatTextoMensagem');
+            ta.value = `@${nomeCurto} ` + ta.value;
+            ta.focus();
+        }
+        function cancelarRespostaChat() {
+            respostaAlvoAtual = null;
+            document.getElementById('barraContextoResposta').classList.add('hidden');
+        }
+        async function alternarCurtidaMensagem(id) {
+            const msg = mensagensNuvemCache.find(m => String(m.id) === String(id));
+            if (!msg) return;
+            msg.curtidas = (Number(msg.curtidas) || 0) + 1;
+            renderizarChatComunidade();
+            if (GOOGLE_SHEETS_WEBHOOK_URL.startsWith('http')) {
+                await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), { method: 'POST', mode: 'no-cors', body: JSON.stringify({ tipo: 'curtir_chat', id, delta: 1 }) });
+            }
+        }
+        async function excluirMensagemChat(id) {
+            if (!estado.equipeAtual || !confirm('Excluir esta mensagem?')) return;
+            mensagensNuvemCache = mensagensNuvemCache.filter(m => String(m.id) !== String(id));
+            renderizarChatComunidade();
+            await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), { method: 'POST', mode: 'no-cors', body: JSON.stringify({ tipo: 'excluir_chat', id, senha: estado.equipeAtual.senhaModeracao }) });
+        }
+
+        // FERRAMENTAS LATEX E EMOJIS
+        function alternarPainelSimbolos() { document.getElementById('painelSimbolosMatematicos').classList.toggle('hidden'); }
+        function alternarPainelAtalhosLatex() { renderizarGridAtalhosLatex(); document.getElementById('painelAtalhosLatex').classList.toggle('hidden'); }
+        function renderizarGridAtalhosLatex() {
+            const grid = document.getElementById('gridAtalhosLatex');
+            if (!grid || grid.dataset.ok === '1') return;
+            grid.innerHTML = ATALHOS_LATEX_VISUAIS.map((item, i) => `<button type="button" onclick="inserirAtalhoLatex(${i})" class="h-10 px-1 flex items-center justify-center rounded-lg bg-white border border-sky-200 text-amp-dark text-[11px]"><span class="latex-prev" data-latex="${escaparHTML(item.preview)}">${escaparHTML(item.preview)}</span></button>`).join('');
+            if (typeof katex !== 'undefined') {
+                grid.querySelectorAll('.latex-prev').forEach(el => katex.render(el.dataset.latex, el, { throwOnError: false }));
+                grid.dataset.ok = '1';
+            }
+        }
+        function inserirSimboloChat(s) {
+            const ta = document.getElementById('chatTextoMensagem');
+            ta.value += s; ta.focus(); atualizarPreviewLatexChat();
+        }
+        function inserirAtalhoLatex(i) {
+            const ta = document.getElementById('chatTextoMensagem');
+            ta.value += (ta.value ? ' ' : '') + ATALHOS_LATEX_VISUAIS[i].snippet;
+            ta.focus(); atualizarPreviewLatexChat();
+        }
+        function atualizarPreviewLatexChat() {
+            const texto = document.getElementById('chatTextoMensagem').value;
+            const cont = document.getElementById('containerPreviewLatex');
+            const prev = document.getElementById('conteudoPreviewLatex');
+            if (!/\$/.test(texto)) { cont.classList.add('hidden'); return; }
+            cont.classList.remove('hidden');
+            prev.innerHTML = escaparHTML(texto);
+            if (typeof renderMathInElement === 'function') renderMathInElement(prev, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+        }
+        function lidarTecladoChat(e) { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') enviarMensagemChat(e); }
+
+        // ANEXOS PDF
+        function atualizarVisibilidadeControlesMidia() {
+            const btn = document.getElementById('btnAnexarPdfCircular');
+            if (estado.permissaoMidia === 'todos' || estado.equipeAtual) { btn.classList.remove('hidden'); btn.classList.add('flex'); }
+            else { btn.classList.add('hidden'); }
+        }
+        function selecionarArquivoAnexoChat(e) {
+            const file = e.target.files[0];
+            if (!file || file.size > 5242880) { mostrarToast('Selecione um PDF de até 5MB.'); return; }
+            const reader = new FileReader();
+            reader.onload = ev => {
+                midiaPendenteChat = { base64: ev.target.result.split(',')[1], nomeOriginal: file.name, nomeMidia: file.name };
+                document.getElementById('previewMidiaProntaChat').classList.remove('hidden');
+                document.getElementById('previewMidiaProntaChat').classList.add('flex');
+                document.getElementById('conteudoPreviewMidiaPronta').innerHTML = `<span class="text-xs font-bold text-amp-dark truncate">${escaparHTML(file.name)}</span>`;
+            };
+            reader.readAsDataURL(file);
+        }
+        function removerMidiaSelecionadaChat() { midiaPendenteChat = null; document.getElementById('previewMidiaProntaChat').classList.add('hidden'); }
+
+        // EMOJIS
+        const EMOJIS_RAPIDOS = ['😀','😄','😊','🤔','🤓','👏','👍','🙏','❤️','🎉','🔥','⭐','📚','📝','📐','🧮','🔬','🔭','🧪','⚛️','💡','💻','📊','🎯','✅','❓'];
+        function alternarPainelEmojisChat(e) {
+            e.stopPropagation();
+            const p = document.getElementById('painelEmojisChat');
+            document.getElementById('gridEmojisChat').innerHTML = EMOJIS_RAPIDOS.map(em => `<button type="button" onclick="inserirSimboloChat('${em}')" class="w-8 h-8 hover:bg-sky-100 rounded-lg">${em}</button>`).join('');
+            p.classList.toggle('hidden');
+        }
+
+        // AUTENTICAÇÃO PROFESSORES E COORDENAÇÃO
+        function abrirModalLoginEquipe() { document.getElementById('modalLoginEquipe').classList.replace('hidden', 'flex'); }
+        function fecharModalLoginEquipe() { document.getElementById('modalLoginEquipe').classList.replace('flex', 'hidden'); }
+        async function validarLoginEquipe(e) {
+            e.preventDefault();
+            const senha = document.getElementById('inputSenhaEquipe').value.trim();
+            const res = await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), { method: 'POST', body: JSON.stringify({ tipo: 'autenticar_equipe', senha }) }).then(r => r.json());
+            if (res && res.autorizado) {
+                estado.equipeAtual = { nome: res.nome, cargo: res.cargo, senhaModeracao: senha };
+                document.getElementById('nomeEquipeLogada').textContent = res.nome;
+                document.getElementById('cargoEquipeLogada').textContent = res.cargo;
+                document.getElementById('bannerEquipeLogada').classList.replace('hidden', 'flex');
+                document.getElementById('containerInputNomeChat').classList.add('hidden');
+                atualizarVisibilidadeControlesMidia();
+                fecharModalLoginEquipe();
+                renderizarChatComunidade();
+                mostrarToast(`Bem-vindo(a), ${res.nome}!`);
+            } else { document.getElementById('erroSenhaEquipe').classList.remove('hidden'); }
+        }
+        function sairModoEquipe() {
+            estado.equipeAtual = null;
+            document.getElementById('bannerEquipeLogada').classList.replace('flex', 'hidden');
+            document.getElementById('containerInputNomeChat').classList.remove('hidden');
+            atualizarVisibilidadeControlesMidia();
+            renderizarChatComunidade();
+        }
+
+        function abrirModalLoginAdmin() { document.getElementById('modalLoginAdmin').classList.replace('hidden', 'flex'); }
+        function fecharModalLoginAdmin() { document.getElementById('modalLoginAdmin').classList.replace('flex', 'hidden'); }
+        async function validarLoginAdmin(e) {
+            e.preventDefault();
+            const senha = document.getElementById('inputSenhaAdmin').value;
+            const res = await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), { method: 'POST', body: JSON.stringify({ tipo: 'autenticar_admin', senha }) }).then(r => r.json());
+            if (res && res.autorizado) {
+                estado.senhaAdminSessao = senha;
+                fecharModalLoginAdmin();
+                abrirModalAnalytics();
+            } else { document.getElementById('erroSenhaAdmin').classList.remove('hidden'); }
+        }
+        function abrirModalAnalytics() {
+            const regs = JSON.parse(localStorage.getItem('ampliar_acessos') || '[]');
+            document.getElementById('statTotalAcessos').textContent = regs.length;
+            document.getElementById('statAcessosMat').textContent = regs.filter(r => r.trilha === 'Matemática').length;
+            document.getElementById('statAcessosFis').textContent = regs.filter(r => r.trilha === 'Física').length;
+            document.getElementById('statAcessosQui').textContent = regs.filter(r => r.trilha === 'Química').length;
+            document.getElementById('tabelaCorpoAcessos').innerHTML = regs.map(r => `<tr><td class="p-3">${escaparHTML(r.dataHora)}</td><td class="p-3 font-bold">${escaparHTML(r.nome)}</td><td class="p-3">${escaparHTML(r.ra)}</td><td class="p-3">${escaparHTML(r.curso)}</td><td class="p-3">${escaparHTML(r.trilha)}</td></tr>`).join('');
+            document.getElementById('modalAnalytics').classList.replace('hidden', 'flex');
+        }
+        function fecharModalAnalytics() { document.getElementById('modalAnalytics').classList.replace('flex', 'hidden'); }
+        async function alterarChavePermissaoMidia(modo) {
+            estado.permissaoMidia = modo;
+            atualizarVisibilidadeControlesMidia();
+            await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), { method: 'POST', body: JSON.stringify({ tipo: 'config_midia', modo, senha: estado.senhaAdminSessao }) });
+            mostrarToast(`Permissão de PDF alterada para: ${modo}`);
+        }
+
+        // ANALYTICS E FEEDBACK
+        async function registrarAcessoAnalytics(nome, ra, curso, trilhaClicada) {
+            const dataHora = new Date().toLocaleString('pt-BR');
+            const regs = JSON.parse(localStorage.getItem('ampliar_acessos') || '[]');
+            regs.unshift({ dataHora, nome, ra, curso, trilha: trilhaClicada });
+            localStorage.setItem('ampliar_acessos', JSON.stringify(regs));
+            if (GOOGLE_SHEETS_WEBHOOK_URL.startsWith('http')) {
+                await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), { method: 'POST', mode: 'no-cors', body: JSON.stringify({ dataHora, nome, ra, curso, trilhaClicada }) });
+            }
+        }
+        function exportarAcessosCSV() {
+            const regs = JSON.parse(localStorage.getItem('ampliar_acessos') || '[]');
+            const csv = '\uFEFFData/Hora;Nome;RA;Curso;Trilha\n' + regs.map(r => `${r.dataHora};${r.nome};${r.ra};${r.curso};${r.trilha}`).join('\n');
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+            a.download = 'acessos_programa_ampliar.csv';
+            a.click();
+        }
+
+        let notasFb = { formato: 0, aprendizado: 0 };
+        function abrirModalFeedback() { notasFb = { formato: 0, aprendizado: 0 }; document.getElementById('modalFeedback').classList.replace('hidden', 'flex'); }
+        function fecharModalFeedback() { document.getElementById('modalFeedback').classList.replace('flex', 'hidden'); }
+        function selecionarNotaFeedback(g, v) {
+            notasFb[g] = v;
+            document.querySelectorAll(`.fb-scale-btn[data-fb-grupo="${g}"]`).forEach(b => {
+                b.className = Number(b.dataset.fbValor) === v ? 'fb-scale-btn py-2 rounded-xl border-2 border-amp-vibrant bg-amp-light text-amp-dark font-extrabold text-xs' : 'fb-scale-btn py-2 rounded-xl border border-amp-border bg-slate-50 font-bold text-xs';
+            });
+        }
+        async function enviarFeedbackAluno(e) {
+            e.preventDefault();
+            if (!notasFb.formato || !notasFb.aprendizado) { mostrarToast('Selecione as notas de 1 a 5.'); return; }
+            const aluno = obterAlunoSessao();
+            await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
+                method: 'POST', mode: 'no-cors',
+                body: JSON.stringify({
+                    tipo: 'feedback', dataHora: new Date().toLocaleString('pt-BR'),
+                    nome: aluno ? aluno.nome : 'Anônimo', ra: aluno ? aluno.ra : '-', cursoAluno: aluno ? aluno.curso : '-',
+                    notaFormato: notasFb.formato, notaAprendizado: notasFb.aprendizado,
+                    areaAvaliada: document.getElementById('selectFeedbackCurso').value,
+                    disciplina: document.getElementById('inputFeedbackDisciplina').value || 'Geral',
+                    melhorias: document.getElementById('textareaFeedbackMelhorias').value
+                })
+            });
+            fecharModalFeedback();
+            mostrarToast('Avaliação registrada!');
+        }
+
+        function escaparHTML(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+        let toastTimer;
+        function mostrarToast(msg) {
+            const t = document.getElementById('toastNotificacao');
+            document.getElementById('toastTexto').textContent = msg;
+            t.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 3200);
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            obterClientId();
+            atualizarBadgeAlunoHeader();
+            preencherAutorChatSeIdentificado();
+            renderizarGridAtalhosLatex();
+            await carregarDadosDaPlanilha();
+            setInterval(carregarDadosDaPlanilha, 5000);
+        });
     </script>
 </body>
 </html>
