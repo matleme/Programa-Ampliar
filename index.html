@@ -1757,10 +1757,47 @@
         </div>
     </div>
 
+    <!-- TOAST DE NOTIFICAÇÃO SUTIL (CANTO INFERIOR DIREITO) -->
+    <div id="toastNotificacao" class="fixed bottom-5 right-5 z-[100] hidden items-center gap-3 px-4 py-3 rounded-2xl bg-[#041C32]/95 backdrop-blur-md text-white text-xs sm:text-sm font-medium shadow-2xl border border-sky-400/30 max-w-sm transition-all duration-300 translate-y-3 opacity-0">
+        <span id="toastBolinha" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+        <span id="toastMensagem" class="leading-snug"></span>
+    </div>
+
     <!-- =====================================================================
          JAVASCRIPT COMPLETO E INTEGRADO
     ====================================================================== -->
     <script>
+        let timerToast = null;
+        function mostrarToast(mensagem, tipo = "sucesso") {
+            const toast = document.getElementById("toastNotificacao");
+            const bolinha = document.getElementById("toastBolinha");
+            const texto = document.getElementById("toastMensagem");
+            if (!toast || !bolinha || !texto) return;
+
+            const cores = {
+                sucesso: "bg-emerald-400 shadow-[0_0_8px_#34d399]",
+                aviso: "bg-amber-400 shadow-[0_0_8px_#fbbf24]",
+                erro: "bg-rose-500 shadow-[0_0_8px_#f43f5e]"
+            };
+
+            bolinha.className = `w-2.5 h-2.5 rounded-full shrink-0 ${cores[tipo] || cores.sucesso}`;
+            texto.textContent = mensagem;
+
+            toast.classList.remove("hidden");
+            toast.classList.add("flex");
+            requestAnimationFrame(() => {
+                toast.classList.remove("translate-y-3", "opacity-0");
+            });
+
+            clearTimeout(timerToast);
+            timerToast = setTimeout(() => {
+                toast.classList.add("translate-y-3", "opacity-0");
+                setTimeout(() => {
+                    toast.classList.add("hidden");
+                    toast.classList.remove("flex");
+                }, 300);
+            }, 4000);
+        }
         // =====================================================================
         // 1. CONFIGURAÇÃO DA API GOOGLE APPS SCRIPT E ESTADO GLOBAL
         // =====================================================================
@@ -2444,15 +2481,15 @@
                     });
                     const res = await resp.json();
                     if (res.status === "ja_assinada") {
-                        alert("Sua presença neste encontro já foi registrada anteriormente para este RA.");
-                        fecharModalPresencaAluno();
+                        mostrarToast("Sua presença neste encontro já foi registrada anteriormente para este RA.", "aviso");
+                        alternarSecaoPopUpMonitoria("nenhum");
                         return;
                     }
                 }
-                alert("Presença confirmada e registrada com sucesso na planilha da monitoria!");
-                fecharModalPresencaAluno();
+                mostrarToast("Presença confirmada e registrada com sucesso na planilha da monitoria!", "sucesso");
+                alternarSecaoPopUpMonitoria("nenhum");
             } catch (err) {
-                alert("Não foi possível conectar ao servidor agora. Tente novamente em instantes.");
+                mostrarToast("Não foi possível conectar ao servidor agora. Tente novamente em instantes.", "erro");
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = textoOriginal;
@@ -2561,10 +2598,10 @@
                         body: JSON.stringify(payload)
                     });
                 }
-                alert("Avaliação diagnóstica enviada com sucesso! Suas respostas foram salvas para análise do monitor.");
-                fecharModalDiagnosticaAluno();
+                mostrarToast("Avaliação diagnóstica enviada com sucesso! Suas respostas foram salvas.", "sucesso");
+                alternarSecaoPopUpMonitoria("nenhum");
             } catch (err) {
-                alert("Erro de conexão ao salvar respostas. Tente novamente.");
+                mostrarToast("Erro de conexão ao salvar respostas. Tente novamente.", "erro");
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = orig;
@@ -2652,7 +2689,7 @@
                 estadoApp.questoesEditorTemp = JSON.parse(JSON.stringify(mon.questoes || []));
                 renderizarEditorQuestoesMonitor();
             } catch (err) {
-                alert("Não foi possível validar a senha agora. Verifique sua conexão e tente novamente.");
+                mostrarToast("Não foi possível validar a senha agora. Verifique sua conexão.", "erro");
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = origHtml;
@@ -2904,7 +2941,7 @@
                     });
                     const res = await resp.json();
                     if (res.status !== "ok") {
-                        alert("Não foi possível salvar na planilha: " + (res.mensagem || res.status || "erro de permissão"));
+                        mostrarToast("Não foi possível salvar na planilha: " + (res.mensagem || res.status || "erro de permissão"), "erro");
                         return;
                     }
                 }
@@ -2920,10 +2957,10 @@
                 if (statusEl) {
                     statusEl.innerHTML = `<span class="text-emerald-400 font-bold">✓ ${qtdQ} questão(ões) salva(s) com sucesso na planilha!</span>`;
                 }
-                alert("Avaliação diagnóstica salva com sucesso na planilha!");
+                mostrarToast("Avaliação diagnóstica salva com sucesso na planilha!", "sucesso");
                 await carregarDadosDaPlanilha();
             } catch (err) {
-                alert("Erro de conexão ao salvar as questões na planilha. Verifique sua internet e tente novamente.");
+                mostrarToast("Erro de conexão ao salvar as questões na planilha.", "erro");
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = orig;
@@ -3425,7 +3462,7 @@
             const file = e.target.files?.[0];
             if (!file) return;
             if (file.size > 5 * 1024 * 1024) {
-                alert("O arquivo PDF deve ter no máximo 5 MB.");
+                mostrarToast("O arquivo PDF deve ter no máximo 5 MB.", "aviso");
                 return;
             }
             const reader = new FileReader();
@@ -3484,7 +3521,7 @@
                         })
                     });
                 }
-                alert("Avaliação registrada com sucesso! Muito obrigado pela contribuição.");
+                mostrarToast("Avaliação registrada com sucesso! Obrigado pela contribuição.", "sucesso");
                 fecharModalFeedback();
             } finally {
                 btn.disabled = false;
