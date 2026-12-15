@@ -123,7 +123,7 @@
             );
         }
 
-        .gatilho-ampliar:hover .lente-lupa {
+        #telaAberturaAmpliar:hover .lente-lupa {
             box-shadow:
                 0 28px 65px -8px rgba(0, 10, 24, 0.88),
                 0 0 42px rgba(56, 189, 248, 0.45),
@@ -131,7 +131,7 @@
                 inset 2px 3px 10px rgba(255, 255, 255, 0.65);
         }
 
-        /* Transição de Aproximação (Zoom-Through) ao clicar/tocar */
+        /* Transição de Aproximação (Zoom-Through) ao clicar/tocar em qualquer lugar */
         #telaAberturaAmpliar {
             transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.75s;
         }
@@ -170,21 +170,28 @@
 <body class="bg-uni-bg text-slate-800 antialiased overflow-x-hidden">
 
     <!-- =====================================================================
-         TELA DE ABERTURA INTERATIVA: LUPA + LOGO VETORIAL + ELEMENTOS DAS ÁREAS
+         TELA DE ABERTURA INTERATIVA (100% CLICÁVEL EM QUALQUER ÁREA)
     ====================================================================== -->
-    <div id="telaAberturaAmpliar" class="fixed inset-0 z-50 tela-abertura-fundo flex flex-col items-center justify-center p-6 select-none overflow-hidden">
+    <div 
+        id="telaAberturaAmpliar" 
+        role="button"
+        tabindex="0"
+        onclick="executarTransicaoAmpliar()"
+        onkeydown="if(event.key==='Enter' || event.key===' ') executarTransicaoAmpliar()"
+        aria-label="Toque em qualquer lugar para AMPLIAR seus conhecimentos e entrar no portal"
+        class="group fixed inset-0 z-50 tela-abertura-fundo flex flex-col items-center justify-center p-6 select-none overflow-hidden cursor-pointer focus:outline-none"
+    >
         
         <!-- Halo luminoso central atrás da logo -->
         <div class="absolute w-[360px] h-[360px] sm:w-[520px] sm:h-[520px] rounded-full bg-sky-400/15 blur-3xl pointer-events-none"></div>
 
         <!-- CAMADA DE ELEMENTOS DAS ÁREAS DO PROGRAMA (Discretos no mesmo tom azul-ciano da lupa) -->
         <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-            <!-- 1. Matemática (Superior Esquerda) -->
+            <!-- 1. Matemática: Apenas o símbolo da Integral ∫ f(x)dx -->
             <div class="elemento-area-bg absolute top-[13%] left-[7%] sm:left-[12%] flex flex-col items-center" style="--rot: -8deg; --dur: 7.5s;">
-                <svg class="w-16 h-16 sm:w-24 sm:h-24" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                    <path d="M36 18 C28 18 26 26 26 36 V64 C26 74 24 82 16 82"/>
-                    <text x="40" y="55" fill="currentColor" stroke="none" font-family="serif" font-style="italic" font-size="22">f(x)dx</text>
-                    <path d="M18 88 H84 M22 88 V32" stroke-dasharray="3 3" stroke-width="1.5"/>
+                <svg class="w-16 h-16 sm:w-24 sm:h-24" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                    <path d="M36 16 C28 16 26 24 26 35 V65 C26 76 24 84 16 84"/>
+                    <text x="38" y="56" fill="currentColor" stroke="none" font-family="serif" font-style="italic" font-size="22">f(x)dx</text>
                 </svg>
             </div>
 
@@ -243,19 +250,13 @@
         </div>
 
         <!-- Selo Institucional no Topo -->
-        <div class="relative z-10 mb-auto mt-2 sm:mt-4 flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.08] border border-sky-300/25 backdrop-blur-md text-sky-100 text-xs font-medium tracking-wide shadow-md">
+        <div class="relative z-10 mb-auto mt-2 sm:mt-4 flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.08] border border-sky-300/25 backdrop-blur-md text-sky-100 text-xs font-medium tracking-wide shadow-md pointer-events-none">
             <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
             <span>UniCesumar • Programa Institucional de Monitoria</span>
         </div>
 
         <!-- CONJUNTO CENTRAL INTERATIVO (LUPA + LOGO VETORIAL) -->
-        <button 
-            type="button"
-            id="btnAmpliarEntrada"
-            onclick="executarTransicaoAmpliar()"
-            aria-label="Toque para AMPLIAR seus conhecimentos e entrar no portal"
-            class="gatilho-ampliar relative z-10 my-auto group flex flex-col items-center focus:outline-none cursor-pointer"
-        >
+        <div class="relative z-10 my-auto flex flex-col items-center pointer-events-none">
             <div class="conjunto-central relative flex items-center justify-center">
                 
                 <!-- 1. LOGO VETORIAL DO PROGRAMA AMPLIAR -->
@@ -311,12 +312,9 @@
 
                             <!-- Lâmpada Centralizada no Eixo (x=110) -->
                             <g class="lampada-ideia">
-                                <!-- Bulbo simétrico em x=110 -->
                                 <path d="M110 83 C100.5 83 93 90.5 93 100 C93 106 96.2 110.5 100.5 114.2 C102.5 116 103.5 118 103.5 120.5 H116.5 C116.5 118 117.5 116 119.5 114.2 C123.8 110.5 127 106 127 100 C127 90.5 119.5 83 110 83 Z" fill="#FFFFFF"/>
-                                <!-- Base da lâmpada -->
                                 <rect x="104.5" y="122.5" width="11" height="3.2" rx="1.6" fill="#7DD3FC"/>
                                 <rect x="106.5" y="127" width="7" height="2.8" rx="1.4" fill="#38BDF8"/>
-                                <!-- Filamento interno -->
                                 <path d="M106.5 105 L110 98 L113.5 105" stroke="#003B66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                                 <line x1="110" y1="105" x2="110" y2="115" stroke="#003B66" stroke-width="2" stroke-linecap="round"/>
                             </g>
@@ -339,20 +337,14 @@
                     </div>
                 </div>
 
-                <!-- 2. LENTE DA LUPA SOBREPOSTA (Com maior raio de deslocamento) -->
+                <!-- 2. LENTE DA LUPA SOBREPOSTA -->
                 <div id="lupaInterativa" class="pointer-events-none absolute z-20 flex items-center justify-center">
                     <div class="lente-lupa relative w-[230px] h-[230px] sm:w-[290px] sm:h-[290px] rounded-full border-[5px] sm:border-[6px] border-sky-200/85">
-                        
-                        <!-- Anel Interno de Precisão Óptica -->
                         <div class="absolute inset-1.5 rounded-full border border-sky-300/50"></div>
-
-                        <!-- Reflexo Curvo do Vidro -->
                         <div class="reflexo-vidro absolute inset-2 rounded-full"></div>
-
-                        <!-- Ponto de Brilho Especular -->
                         <div class="absolute top-6 left-8 w-8 h-3 -rotate-35 rounded-full bg-white/45 blur-[1px]"></div>
 
-                        <!-- Cabo da Lupa (Posicionamento compacto para não cobrir o texto inferior) -->
+                        <!-- Cabo da Lupa -->
                         <div class="absolute -bottom-[54px] -right-[54px] sm:-bottom-[66px] sm:-right-[66px] w-20 sm:w-24 h-4.5 sm:h-5 rotate-45 origin-top-left flex items-center">
                             <div class="w-3.5 h-3 bg-gradient-to-b from-slate-100 to-slate-400 rounded-l-sm shadow"></div>
                             <div class="flex-1 h-full rounded-r-full bg-gradient-to-r from-[#005A9C] via-[#003B66] to-[#00162B] border-y border-r border-sky-300/60 shadow-[0_10px_22px_rgba(0,0,0,0.75)] flex items-center justify-end pr-2">
@@ -373,13 +365,13 @@
                     </span>
                 </div>
                 <span class="text-[11px] text-sky-200/80 tracking-wider uppercase font-medium">
-                    Mova a lupa e clique para acessar as monitorias
+                    Clique em qualquer lugar da tela para acessar as monitorias
                 </span>
             </div>
-        </button>
+        </div>
 
         <!-- Espaçador inferior equilibrado -->
-        <div class="mt-auto h-4"></div>
+        <div class="mt-auto h-4 pointer-events-none"></div>
 
     </div>
 
@@ -440,14 +432,12 @@
         const conteudoPortal = document.getElementById('conteudoPrincipalPortal');
         let transicaoEmAndamento = false;
 
-        // Raio ampliado de movimento da lupa acompanhando o mouse em toda a área da logo
         telaAbertura.addEventListener('mousemove', (e) => {
             if (transicaoEmAndamento) return;
             const rect = telaAbertura.getBoundingClientRect();
             const relX = (e.clientX - rect.width / 2) / (rect.width / 2);
             const relY = (e.clientY - rect.height / 2) / (rect.height / 2);
 
-            // Raio ampliado: até 135px na horizontal e 85px na vertical
             const deslocamentoX = Math.max(-135, Math.min(135, relX * 190));
             const deslocamentoY = Math.max(-85, Math.min(85, relY * 120));
 
