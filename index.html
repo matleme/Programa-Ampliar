@@ -495,6 +495,15 @@
                     <button onclick="iniciarAcessoTrilha('quimica')" data-nav="quimica" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">
                         Química
                     </button>
+                    <button onclick="iniciarAcessoTrilha('tecnologia')" data-nav="tecnologia" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">
+                        Tecnologia
+                    </button>
+                    <button onclick="iniciarAcessoTrilha('saude')" data-nav="saude" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">
+                        Saúde
+                    </button>
+                    <button onclick="iniciarAcessoTrilha('fotografia')" data-nav="fotografia" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">
+                        Fotografia
+                    </button>
                 </nav>
 
                 <!-- Botão Rever Abertura + Badge do Aluno Identificado -->
@@ -552,9 +561,16 @@
                 <button onclick="iniciarAcessoTrilha('quimica')" data-nav-mobile="quimica" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all">
                     Química
                 </button>
+                <button onclick="iniciarAcessoTrilha('tecnologia')" data-nav-mobile="tecnologia" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all">
+                    Tecnologia
+                </button>
+                <button onclick="iniciarAcessoTrilha('saude')" data-nav-mobile="saude" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all">
+                    Saúde
+                </button>
+                <button onclick="iniciarAcessoTrilha('fotografia')" data-nav-mobile="fotografia" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all">
+                    Fotografia
+                </button>
             </nav>
-        </div>
-    </header>
 
     <!-- =====================================================================
          CONTEÚDO PRINCIPAL (SOBRE O FUNDO PAPEL QUADRICULADO BRANCO)
@@ -586,7 +602,7 @@
                         </div>
                         
                         <h1 class="font-display text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-white leading-tight">
-                            Expanda seus horizontes nas Ciências Exatas
+                            Expanda seus horizontes com o Programa Ampliar
                         </h1>
                         
                         <p class="text-sm sm:text-base text-sky-100/85 leading-relaxed max-w-lg">
@@ -641,10 +657,13 @@
                                 <span class="text-[11px] font-medium text-sky-200/85 mt-1">
                                     Conexões em Exatas
                                 </span>
-                                <div class="flex items-center gap-1.5 mt-2">
-                                    <span class="px-2 py-0.5 rounded bg-sky-400/20 text-sky-200 text-[8px] font-bold tracking-wider">MATEMÁTICA</span>
-                                    <span class="px-2 py-0.5 rounded bg-indigo-400/20 text-indigo-200 text-[8px] font-bold tracking-wider">FÍSICA</span>
-                                    <span class="px-2 py-0.5 rounded bg-emerald-400/20 text-emerald-200 text-[8px] font-bold tracking-wider">QUÍMICA</span>
+                                <div class="flex flex-wrap items-center gap-1 mt-2 max-w-[230px]">
+                                    <span class="px-1.5 py-0.5 rounded bg-sky-400/20 text-sky-200 text-[8px] font-bold tracking-wider">MATEMÁTICA</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-indigo-400/20 text-indigo-200 text-[8px] font-bold tracking-wider">FÍSICA</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-200 text-[8px] font-bold tracking-wider">QUÍMICA</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-purple-400/20 text-purple-200 text-[8px] font-bold tracking-wider">TECNOLOGIA</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-rose-400/20 text-rose-200 text-[8px] font-bold tracking-wider">SAÚDE</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 text-[8px] font-bold tracking-wider">FOTOGRAFIA</span>
                                 </div>
                             </div>
                         </div>
@@ -794,6 +813,102 @@
                         </div>
                     </button>
 
+                    <!-- CARD 4: TECNOLOGIA -->
+                    <button 
+                        onclick="iniciarAcessoTrilha('tecnologia')"
+                        class="group text-left relative overflow-hidden rounded-2xl bg-white hover:bg-gradient-to-br hover:from-[#2E1065] hover:to-[#7C3AED] border border-amp-border hover:border-purple-400 p-7 shadow-soft hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-purple-300 min-h-[205px] flex flex-col justify-between"
+                    >
+                        <div class="absolute right-0 bottom-0 text-purple-500/[0.07] group-hover:text-white/10 group-hover:scale-110 transition-all duration-500 pointer-events-none">
+                            <i class="ph-light ph-code text-[135px] -mr-4 -mb-4"></i>
+                        </div>
+                        
+                        <div class="relative z-10 flex items-center justify-between w-full">
+                            <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 group-hover:bg-white/15 group-hover:text-purple-200 flex items-center justify-center border border-purple-200/70 group-hover:border-white/20 transition-colors">
+                                <i class="ph-bold ph-code text-2xl"></i>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 group-hover:bg-white/15 group-hover:text-purple-100 transition-colors">
+                                Graduação
+                            </span>
+                        </div>
+
+                        <div class="relative z-10 space-y-2 pt-6">
+                            <h3 class="font-display text-2xl font-extrabold text-amp-dark group-hover:text-white tracking-tight transition-colors">
+                                Tecnologia
+                            </h3>
+                            <p class="text-xs text-slate-500 group-hover:text-purple-100/85 line-clamp-1 transition-colors">
+                                Inovação digital, sistemas e computação
+                            </p>
+                            <div class="pt-1 flex items-center text-xs sm:text-sm font-bold text-purple-600 group-hover:text-purple-200 transition-colors">
+                                <span>Explorar trilha</span>
+                                <i class="ph-bold ph-arrow-right ml-2 group-hover:translate-x-1.5 transition-transform"></i>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- CARD 5: SAÚDE -->
+                    <button 
+                        onclick="iniciarAcessoTrilha('saude')"
+                        class="group text-left relative overflow-hidden rounded-2xl bg-white hover:bg-gradient-to-br hover:from-[#881337] hover:to-[#E11D48] border border-amp-border hover:border-rose-400 p-7 shadow-soft hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-rose-300 min-h-[205px] flex flex-col justify-between"
+                    >
+                        <div class="absolute right-0 bottom-0 text-rose-500/[0.07] group-hover:text-white/10 group-hover:scale-110 transition-all duration-500 pointer-events-none">
+                            <i class="ph-light ph-heartbeat text-[135px] -mr-4 -mb-4"></i>
+                        </div>
+                        
+                        <div class="relative z-10 flex items-center justify-between w-full">
+                            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 group-hover:bg-white/15 group-hover:text-rose-200 flex items-center justify-center border border-rose-200/70 group-hover:border-white/20 transition-colors">
+                                <i class="ph-bold ph-heartbeat text-2xl"></i>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 group-hover:bg-white/15 group-hover:text-rose-100 transition-colors">
+                                Graduação
+                            </span>
+                        </div>
+
+                        <div class="relative z-10 space-y-2 pt-6">
+                            <h3 class="font-display text-2xl font-extrabold text-amp-dark group-hover:text-white tracking-tight transition-colors">
+                                Saúde
+                            </h3>
+                            <p class="text-xs text-slate-500 group-hover:text-rose-100/85 line-clamp-1 transition-colors">
+                                Cuidado integral, bem-estar e ciências biológicas
+                            </p>
+                            <div class="pt-1 flex items-center text-xs sm:text-sm font-bold text-rose-600 group-hover:text-rose-200 transition-colors">
+                                <span>Explorar trilha</span>
+                                <i class="ph-bold ph-arrow-right ml-2 group-hover:translate-x-1.5 transition-transform"></i>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- CARD 6: FOTOGRAFIA -->
+                    <button 
+                        onclick="iniciarAcessoTrilha('fotografia')"
+                        class="group text-left relative overflow-hidden rounded-2xl bg-white hover:bg-gradient-to-br hover:from-[#78350F] hover:to-[#D97706] border border-amp-border hover:border-amber-400 p-7 shadow-soft hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-amber-300 min-h-[205px] flex flex-col justify-between"
+                    >
+                        <div class="absolute right-0 bottom-0 text-amber-500/[0.07] group-hover:text-white/10 group-hover:scale-110 transition-all duration-500 pointer-events-none">
+                            <i class="ph-light ph-camera text-[135px] -mr-4 -mb-4"></i>
+                        </div>
+                        
+                        <div class="relative z-10 flex items-center justify-between w-full">
+                            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 group-hover:bg-white/15 group-hover:text-amber-200 flex items-center justify-center border border-amber-200/70 group-hover:border-white/20 transition-colors">
+                                <i class="ph-bold ph-camera text-2xl"></i>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 group-hover:bg-white/15 group-hover:text-amber-100 transition-colors">
+                                Graduação
+                            </span>
+                        </div>
+
+                        <div class="relative z-10 space-y-2 pt-6">
+                            <h3 class="font-display text-2xl font-extrabold text-amp-dark group-hover:text-white tracking-tight transition-colors">
+                                Fotografia
+                            </h3>
+                            <p class="text-xs text-slate-500 group-hover:text-amber-100/85 line-clamp-1 transition-colors">
+                                Linguagem visual, composição e iluminação
+                            </p>
+                            <div class="pt-1 flex items-center text-xs sm:text-sm font-bold text-amber-600 group-hover:text-amber-200 transition-colors">
+                                <span>Explorar trilha</span>
+                                <i class="ph-bold ph-arrow-right ml-2 group-hover:translate-x-1.5 transition-transform"></i>
+                            </div>
+                        </div>
+                    </button>
+
                 </div>
             </section>
         </div>
@@ -824,8 +939,8 @@
                     </div>
                 </div>
 
-                <!-- Alternador Rápido entre os 3 Cursos -->
-                <div class="flex items-center gap-1.5 bg-slate-100/80 p-1 rounded-xl self-start md:self-auto">
+                <!-- Alternador Rápido entre os Cursos -->
+                <div class="flex flex-wrap items-center gap-1.5 bg-slate-100/80 p-1 rounded-xl self-start md:self-auto">
                     <button onclick="iniciarAcessoTrilha('matematica')" data-switch="matematica" class="switch-curso-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
                         Matemática
                     </button>
@@ -834,6 +949,15 @@
                     </button>
                     <button onclick="iniciarAcessoTrilha('quimica')" data-switch="quimica" class="switch-curso-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
                         Química
+                    </button>
+                    <button onclick="iniciarAcessoTrilha('tecnologia')" data-switch="tecnologia" class="switch-curso-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+                        Tecnologia
+                    </button>
+                    <button onclick="iniciarAcessoTrilha('saude')" data-switch="saude" class="switch-curso-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+                        Saúde
+                    </button>
+                    <button onclick="iniciarAcessoTrilha('fotografia')" data-switch="fotografia" class="switch-curso-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+                        Fotografia
                     </button>
                 </div>
             </div>
@@ -919,6 +1043,15 @@
                     <button onclick="filtrarChatDisciplina('quimica')" data-chat-tab="quimica" class="chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 transition-all">
                         Química
                     </button>
+                    <button onclick="filtrarChatDisciplina('tecnologia')" data-chat-tab="tecnologia" class="chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 transition-all">
+                        Tecnologia
+                    </button>
+                    <button onclick="filtrarChatDisciplina('saude')" data-chat-tab="saude" class="chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 transition-all">
+                        Saúde
+                    </button>
+                    <button onclick="filtrarChatDisciplina('fotografia')" data-chat-tab="fotografia" class="chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 transition-all">
+                        Fotografia
+                    </button>
                 </div>
             </div>
 
@@ -986,6 +1119,9 @@
                                 <option value="matematica">Matemática</option>
                                 <option value="fisica">Física</option>
                                 <option value="quimica">Química</option>
+                                <option value="tecnologia">Tecnologia</option>
+                                <option value="saude">Saúde</option>
+                                <option value="fotografia">Fotografia</option>
                             </select>
                         </div>
 
@@ -1187,6 +1323,9 @@
                         <option value="Licenciatura em Matemática">Licenciatura em Matemática</option>
                         <option value="Licenciatura em Física">Licenciatura em Física</option>
                         <option value="Licenciatura em Química">Licenciatura em Química</option>
+                        <option value="Tecnologia">Tecnologia</option>
+                        <option value="Saúde">Saúde</option>
+                        <option value="Fotografia">Fotografia</option>
                     </select>
                 </div>
                 <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-amp-border">
@@ -1355,22 +1494,34 @@
                         <button type="button" id="btnChaveMidiaTodos" onclick="alterarChavePermissaoMidia('todos')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600">Liberado para Todos</button>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div class="bg-slate-50 p-4 rounded-xl border border-amp-border">
-                        <span class="text-[11px] font-bold uppercase text-slate-500">Total Geral</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-amp-border">
+                        <span class="text-[10px] font-bold uppercase text-slate-500">Total Geral</span>
                         <p id="statTotalAcessos" class="font-display text-2xl font-extrabold text-amp-dark mt-1">0</p>
                     </div>
-                    <div class="bg-sky-50/70 p-4 rounded-xl border border-sky-200">
-                        <span class="text-[11px] font-bold uppercase text-sky-700">Matemática</span>
+                    <div class="bg-sky-50/70 p-3.5 rounded-xl border border-sky-200">
+                        <span class="text-[10px] font-bold uppercase text-sky-700">Matemática</span>
                         <p id="statAcessosMat" class="font-display text-2xl font-extrabold text-sky-700 mt-1">0</p>
                     </div>
-                    <div class="bg-indigo-50/70 p-4 rounded-xl border border-indigo-200">
-                        <span class="text-[11px] font-bold uppercase text-indigo-700">Física</span>
+                    <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-200">
+                        <span class="text-[10px] font-bold uppercase text-indigo-700">Física</span>
                         <p id="statAcessosFis" class="font-display text-2xl font-extrabold text-indigo-700 mt-1">0</p>
                     </div>
-                    <div class="bg-teal-50/70 p-4 rounded-xl border border-teal-200">
-                        <span class="text-[11px] font-bold uppercase text-teal-700">Química</span>
+                    <div class="bg-teal-50/70 p-3.5 rounded-xl border border-teal-200">
+                        <span class="text-[10px] font-bold uppercase text-teal-700">Química</span>
                         <p id="statAcessosQui" class="font-display text-2xl font-extrabold text-teal-700 mt-1">0</p>
+                    </div>
+                    <div class="bg-purple-50/70 p-3.5 rounded-xl border border-purple-200">
+                        <span class="text-[10px] font-bold uppercase text-purple-700">Tecnologia</span>
+                        <p id="statAcessosTec" class="font-display text-2xl font-extrabold text-purple-700 mt-1">0</p>
+                    </div>
+                    <div class="bg-rose-50/70 p-3.5 rounded-xl border border-rose-200">
+                        <span class="text-[10px] font-bold uppercase text-rose-700">Saúde</span>
+                        <p id="statAcessosSau" class="font-display text-2xl font-extrabold text-rose-700 mt-1">0</p>
+                    </div>
+                    <div class="bg-amber-50/70 p-3.5 rounded-xl border border-amber-200">
+                        <span class="text-[10px] font-bold uppercase text-amber-700">Fotografia</span>
+                        <p id="statAcessosFot" class="font-display text-2xl font-extrabold text-amber-700 mt-1">0</p>
                     </div>
                 </div>
                 <div class="border border-amp-border rounded-xl overflow-hidden">
@@ -1435,6 +1586,9 @@
                             <option value="Matemática">Matemática</option>
                             <option value="Física">Física</option>
                             <option value="Química">Química</option>
+                            <option value="Tecnologia">Tecnologia</option>
+                            <option value="Saúde">Saúde</option>
+                            <option value="Fotografia">Fotografia</option>
                         </select>
                     </div>
                     <div>
@@ -1588,7 +1742,10 @@
         const NOMES_TRILHAS = {
             matematica: { label: 'Matemática', cursoPadrao: 'Licenciatura em Matemática', badgeClass: 'bg-sky-100 text-sky-800', gradienteCard: 'from-[#062846] via-[#0B4F7A] to-[#0284C7]' },
             fisica: { label: 'Física', cursoPadrao: 'Licenciatura em Física', badgeClass: 'bg-indigo-100 text-indigo-800', gradienteCard: 'from-[#1E1B4B] via-[#312E81] to-[#4338CA]' },
-            quimica: { label: 'Química', cursoPadrao: 'Licenciatura em Química', badgeClass: 'bg-teal-100 text-teal-800', gradienteCard: 'from-[#064E3B] via-[#0F766E] to-[#0D9488]' }
+            quimica: { label: 'Química', cursoPadrao: 'Licenciatura em Química', badgeClass: 'bg-teal-100 text-teal-800', gradienteCard: 'from-[#064E3B] via-[#0F766E] to-[#0D9488]' },
+            tecnologia: { label: 'Tecnologia', cursoPadrao: 'Tecnologia', badgeClass: 'bg-purple-100 text-purple-800', gradienteCard: 'from-[#2E1065] via-[#5B21B6] to-[#7C3AED]' },
+            saude: { label: 'Saúde', cursoPadrao: 'Saúde', badgeClass: 'bg-rose-100 text-rose-800', gradienteCard: 'from-[#881337] via-[#BE123C] to-[#E11D48]' },
+            fotografia: { label: 'Fotografia', cursoPadrao: 'Fotografia', badgeClass: 'bg-amber-100 text-amber-800', gradienteCard: 'from-[#78350F] via-[#B45309] to-[#D97706]' }
         };
 
         function inicializarRenderizacaoKatex() {
@@ -2367,6 +2524,9 @@
             document.getElementById('statAcessosMat').textContent = regs.filter(r => r.trilha === 'Matemática').length;
             document.getElementById('statAcessosFis').textContent = regs.filter(r => r.trilha === 'Física').length;
             document.getElementById('statAcessosQui').textContent = regs.filter(r => r.trilha === 'Química').length;
+            document.getElementById('statAcessosTec').textContent = regs.filter(r => r.trilha === 'Tecnologia').length;
+            document.getElementById('statAcessosSau').textContent = regs.filter(r => r.trilha === 'Saúde').length;
+            document.getElementById('statAcessosFot').textContent = regs.filter(r => r.trilha === 'Fotografia').length;
             document.getElementById('tabelaCorpoAcessos').innerHTML = regs.map(r => `<tr><td class="p-3">${escaparHTML(r.dataHora)}</td><td class="p-3 font-bold">${escaparHTML(r.nome)}</td><td class="p-3">${escaparHTML(r.ra)}</td><td class="p-3">${escaparHTML(r.curso)}</td><td class="p-3">${escaparHTML(r.trilha)}</td></tr>`).join('');
             document.getElementById('modalAnalytics').classList.replace('hidden', 'flex');
         }
