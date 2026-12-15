@@ -2953,7 +2953,8 @@
                         })
                     });
                     const res = await resp.json();
-                    if (res.status !== "ok") {
+                    const sucesso = res.status === "ok" || res.status === "questoes_salvas" || res.autorizado === true;
+                    if (!sucesso) {
                         mostrarToast("Não foi possível salvar na planilha: " + (res.mensagem || res.status || "erro de permissão"), "erro");
                         return;
                     }
@@ -2972,6 +2973,14 @@
                 }
                 mostrarToast("Avaliação diagnóstica salva com sucesso na planilha!", "sucesso");
                 await carregarDadosDaPlanilha();
+                const monAtualizada = estadoApp.monitorias.find(m => m.id === mon.id);
+                if (monAtualizada) {
+                    estadoApp.monitoriaAbertaAtual = monAtualizada;
+                    const qtdFinal = Array.isArray(monAtualizada.questoes) ? monAtualizada.questoes.length : qtdQ;
+                    document.getElementById("labelQtdQuestoesBtn").textContent = qtdFinal > 0
+                        ? `${qtdFinal} questão(ões) disponível(is)`
+                        : "Enviar dúvida / diagnóstico ao monitor";
+                }
             } catch (err) {
                 mostrarToast("Erro de conexão ao salvar as questões na planilha.", "erro");
             } finally {
