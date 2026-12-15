@@ -1710,7 +1710,7 @@
         // =====================================================================
         // 1. CONFIGURAÇÃO DA API GOOGLE APPS SCRIPT E ESTADO GLOBAL
         // =====================================================================
-        const URL_API_SHEETS = "COLE_AQUI_A_URL_DO_SEU_WEB_APP_APPS_SCRIPT";
+        const URL_API_SHEETS = "https://script.google.com/macros/s/AKfycbzRkZh9hXyr133iOnIvd0ucWREb1yElZ13hAxSRQWlWAPQJV4lZZtNMXNjwRJG34DxQ/exec";
 
         const NOMES_AREAS = {
             matematica: "Matemática",
@@ -1842,7 +1842,7 @@
             renderizarVideosTrilha();
             renderizarChat();
 
-            if (!URL_API_SHEETS || URL_API_SHEETS.includes("https://script.google.com/macros/s/AKfycbxm0x4Z_TdwvNwOTaMhRHBFIwHmzMCfzTn_NEfFqIJ3iyDljsgknS0j-N5KugZWGeB3_g/exec")) return;
+            if (!URL_API_SHEETS || URL_API_SHEETS.includes("COLE_AQUI")) return;
 
             try {
                 const resp = await fetch(URL_API_SHEETS);
