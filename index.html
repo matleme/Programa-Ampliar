@@ -1103,24 +1103,23 @@
          MODAIS DO SISTEMA (EM AZUL MAIS ESCURO #041C32 / #062846)
     ====================================================================== -->
 
-    <!-- MODAL NOVO: POP-UP DA MONITORIA (PÍLULAS YOUTUBE EMBUTIDAS + PRESENÇA + DIAGNÓSTICA + ÁREA DO MONITOR) -->
+    <!-- MODAL NOVO: POP-UP DA MONITORIA (CABEÇALHO ESCURO + CORPO MAIS CLARO E CONFORTÁVEL) -->
     <div id="modalMonitoria" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-4 bg-[#020E1B]/85 backdrop-blur-md overflow-y-auto">
-        <div class="bg-[#041C32] text-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-sky-400/25 my-auto max-h-[94dvh] flex flex-col">
+        <div class="bg-[#0B3558] text-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-sky-300/30 my-auto max-h-[94dvh] flex flex-col">
             
-            <!-- Cabeçalho Azul Profundo -->
-            <div class="bg-gradient-to-r from-[#021120] via-[#062846] to-[#083863] px-5 sm:px-7 py-5 border-b border-sky-400/20 flex items-start justify-between gap-4 shrink-0">
+            <!-- Cabeçalho Azul Profundo (Contraste Superior) -->
+            <div class="bg-gradient-to-r from-[#021120] via-[#041C32] to-[#062846] px-5 sm:px-7 py-5 border-b border-sky-300/20 flex items-start justify-between gap-4 shrink-0">
                 <div class="space-y-1.5 min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span id="monModalCicloBadge" class="px-2.5 py-0.5 rounded-md bg-cyan-400/20 border border-cyan-300/30 text-cyan-200 text-[11px] font-bold uppercase tracking-wider">2026/2</span>
                         <div id="monModalAreasBadges" class="flex flex-wrap items-center gap-1.5"></div>
-                        <span id="monModalStatusPresencaBadge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold items-center gap-1">
+                        <span id="monModalStatusPresencaBadge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 text-[11px] font-bold items-center gap-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Lista de Presença Aberta
                         </span>
                     </div>
                     <h3 id="monModalTitulo" class="font-display font-extrabold text-lg sm:text-2xl text-white leading-snug">
                         Título da Monitoria
                     </h3>
-                    <p class="text-xs sm:text-sm text-sky-200/90 flex items-center gap-2">
+                    <p class="text-xs sm:text-sm text-sky-200 flex items-center gap-2">
                         <i class="ph-fill ph-user-circle text-cyan-300 text-base"></i>
                         <span id="monModalMonitorNome">Monitor(a) Responsável</span>
                     </p>
@@ -1130,34 +1129,34 @@
                 </button>
             </div>
 
-            <!-- Corpo Rolável do Pop-up da Monitoria -->
-            <div class="p-5 sm:p-7 overflow-y-auto scrollbar-dark space-y-6 flex-1">
+            <!-- Corpo Rolável do Pop-up da Monitoria (Tom Azul Mais Claro e Luminoso) -->
+            <div class="p-5 sm:p-7 overflow-y-auto scrollbar-dark space-y-6 flex-1 bg-gradient-to-b from-[#0C395E] to-[#0E436E]">
                 
                 <!-- 1. Informações do Encontro e Link da Sala -->
-                <div class="rounded-2xl bg-[#062846]/90 border border-sky-400/20 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="rounded-2xl bg-[#134E7E]/90 border border-sky-300/30 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
                     <div class="space-y-1">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-200 flex items-center gap-1.5">
                             <i class="ph-bold ph-calendar-check text-sm"></i> Dias e Horários dos Encontros
                         </span>
                         <p id="monModalHorarios" class="text-sm sm:text-base font-semibold text-white">
                             Consulte o cronograma com o monitor
                         </p>
                     </div>
-                    <a id="monModalBtnSala" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#021120] font-display font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-lg transition-all shrink-0">
+                    <a id="monModalBtnSala" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-[#021120] font-display font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-lg transition-all shrink-0">
                         <i class="ph-bold ph-video-camera text-base"></i>
                         <span>Entrar na Sala ao Vivo</span>
                         <i class="ph-bold ph-arrow-up-right text-sm"></i>
                     </a>
                 </div>
 
-                <!-- 2. Ações Principais do Aluno (Presença Dinâmica + Avaliação Diagnóstica) -->
+                <!-- 2. Ações Principais do Aluno (Cada botão abre seu próprio Pop-up Dedicado) -->
                 <div id="monBlocoAcoesAluno" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <!-- Botão Assinar Lista de Presença (Aparece somente quando Presenca_Aberta == true) -->
+                    <!-- Botão Assinar Lista de Presença -->
                     <button 
                         type="button" 
                         id="btnAbrirFormPresencaMonitoria"
-                        onclick="alternarSecaoPopUpMonitoria('presenca')"
-                        class="hidden w-full p-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-[#021C14] font-display font-extrabold text-xs sm:text-sm items-center justify-between gap-3 shadow-lg transition-all cursor-pointer"
+                        onclick="abrirModalPresencaAluno()"
+                        class="hidden w-full p-4 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-[#021C14] font-display font-extrabold text-xs sm:text-sm items-center justify-between gap-3 shadow-lg transition-all cursor-pointer"
                     >
                         <div class="flex items-center gap-3 text-left">
                             <span class="w-10 h-10 rounded-xl bg-black/15 flex items-center justify-center shrink-0">
@@ -1168,15 +1167,15 @@
                                 <div id="labelEncontroPresencaBtn" class="text-[11px] font-semibold opacity-85 mt-0.5">Encontro em andamento</div>
                             </div>
                         </div>
-                        <i class="ph-bold ph-caret-right text-base shrink-0"></i>
+                        <i class="ph-bold ph-arrow-up-right text-base shrink-0"></i>
                     </button>
 
                     <!-- Botão Avaliação Diagnóstica -->
                     <button 
                         type="button" 
                         id="btnAbrirDiagnosticaMonitoria"
-                        onclick="alternarSecaoPopUpMonitoria('diagnostica')"
-                        class="w-full p-4 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-[#021120] font-display font-extrabold text-xs sm:text-sm flex items-center justify-between gap-3 shadow-lg transition-all cursor-pointer"
+                        onclick="abrirModalDiagnosticaAluno()"
+                        class="w-full p-4 rounded-2xl bg-cyan-300 hover:bg-cyan-200 text-[#021120] font-display font-extrabold text-xs sm:text-sm flex items-center justify-between gap-3 shadow-lg transition-all cursor-pointer"
                     >
                         <div class="flex items-center gap-3 text-left">
                             <span class="w-10 h-10 rounded-xl bg-black/15 flex items-center justify-center shrink-0">
@@ -1187,122 +1186,25 @@
                                 <div id="labelQtdQuestoesBtn" class="text-[11px] font-semibold opacity-85 mt-0.5">Responder questionário</div>
                             </div>
                         </div>
-                        <i class="ph-bold ph-caret-right text-base shrink-0"></i>
+                        <i class="ph-bold ph-arrow-up-right text-base shrink-0"></i>
                     </button>
                 </div>
 
-                <!-- 3. SUB-PAINEL: FORMULÁRIO DE LISTA DE PRESENÇA (SEM PRÉ-PREENCHIMENTO) -->
-                <div id="painelPresencaMonitoria" class="hidden rounded-2xl bg-[#062846] border border-emerald-400/40 p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                        <div class="flex items-center gap-2.5">
-                            <i class="ph-fill ph-clipboard-text text-emerald-400 text-xl"></i>
-                            <div>
-                                <h4 class="font-display font-bold text-sm sm:text-base text-white">Registro de Presença na Monitoria</h4>
-                                <p id="subtituloEncontroPresenca" class="text-xs text-emerald-300">Preencha seus dados abaixo para confirmar sua participação</p>
-                            </div>
-                        </div>
-                        <button type="button" onclick="alternarSecaoPopUpMonitoria('nenhum')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-sky-200">Fechar</button>
-                    </div>
-
-                    <form onsubmit="enviarAssinaturaPresenca(event)" class="space-y-3.5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                            <div class="space-y-1">
-                                <label for="inputPresencaNome" class="block text-xs font-bold text-sky-100">Nome Completo <span class="text-rose-400">*</span></label>
-                                <input type="text" id="inputPresencaNome" required minlength="3" autocomplete="off" placeholder="Digite seu nome completo" class="w-full text-sm bg-[#041C32] border border-sky-400/30 focus:border-emerald-400 text-white placeholder-sky-300/40 rounded-xl px-3.5 py-2.5 outline-none">
-                            </div>
-                            <div class="space-y-1">
-                                <label for="inputPresencaRa" class="block text-xs font-bold text-sky-100">RA (Registro Acadêmico) <span class="text-rose-400">*</span></label>
-                                <input type="text" id="inputPresencaRa" required inputmode="numeric" autocomplete="off" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')" pattern="[0-9\-]{4,15}" placeholder="Ex: 21045892-5" class="w-full text-sm bg-[#041C32] border border-sky-400/30 focus:border-emerald-400 text-white placeholder-sky-300/40 rounded-xl px-3.5 py-2.5 outline-none">
-                            </div>
-                        </div>
-                        <div class="space-y-1">
-                            <label for="selectPresencaCurso" class="block text-xs font-bold text-sky-100">Seu Curso <span class="text-rose-400">*</span></label>
-                            <select id="selectPresencaCurso" required class="w-full text-sm bg-[#041C32] border border-sky-400/30 focus:border-emerald-400 text-white rounded-xl px-3.5 py-2.5 outline-none">
-                                <option value="" disabled selected>Selecione o seu curso...</option>
-                                <option value="Licenciatura em Matemática">Licenciatura em Matemática</option>
-                                <option value="Licenciatura em Física">Licenciatura em Física</option>
-                                <option value="Licenciatura em Química">Licenciatura em Química</option>
-                                <option value="Tecnologia">Tecnologia</option>
-                                <option value="Saúde">Saúde</option>
-                                <option value="Fotografia">Fotografia</option>
-                                <option value="Outro Curso UniCesumar">Outro Curso UniCesumar</option>
-                            </select>
-                        </div>
-                        <div class="pt-2 flex items-center justify-end gap-2.5">
-                            <button type="button" onclick="alternarSecaoPopUpMonitoria('nenhum')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-sky-100">Cancelar</button>
-                            <button type="submit" id="btnSubmitPresenca" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#021C14] font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md">
-                                <i class="ph-bold ph-check-circle text-base"></i>
-                                <span>Confirmar Presença</span>
-                            </button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- 4. SUB-PAINEL: AVALIAÇÃO DIAGNÓSTICA DO ALUNO (SALVA TUDO NA PLANILHA SEM CORREÇÃO AUTOMÁTICA) -->
-                <div id="painelDiagnosticaAluno" class="hidden rounded-2xl bg-[#062846] border border-cyan-400/40 p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                        <div class="flex items-center gap-2.5">
-                            <i class="ph-fill ph-exam text-cyan-300 text-xl"></i>
-                            <div>
-                                <h4 class="font-display font-bold text-sm sm:text-base text-white">Avaliação Diagnóstica da Monitoria</h4>
-                                <p class="text-xs text-cyan-200/85">Suas respostas ajudam o monitor a preparar os próximos encontros</p>
-                            </div>
-                        </div>
-                        <button type="button" onclick="alternarSecaoPopUpMonitoria('nenhum')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-sky-200">Fechar</button>
-                    </div>
-
-                    <form id="formDiagnosticaAluno" onsubmit="enviarDiagnosticaMonitoria(event)" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#041C32]/90 p-3.5 rounded-xl border border-sky-400/20">
-                            <div class="space-y-1">
-                                <label for="inputDiagNome" class="block text-[11px] font-bold text-sky-200">Nome Completo <span class="text-rose-400">*</span></label>
-                                <input type="text" id="inputDiagNome" required minlength="3" autocomplete="off" placeholder="Seu nome completo" class="w-full text-xs sm:text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white placeholder-sky-300/40 rounded-lg px-3 py-2 outline-none">
-                            </div>
-                            <div class="space-y-1">
-                                <label for="inputDiagRa" class="block text-[11px] font-bold text-sky-200">RA <span class="text-rose-400">*</span></label>
-                                <input type="text" id="inputDiagRa" required inputmode="numeric" autocomplete="off" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')" pattern="[0-9\-]{4,15}" placeholder="Ex: 21045892-5" class="w-full text-xs sm:text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white placeholder-sky-300/40 rounded-lg px-3 py-2 outline-none">
-                            </div>
-                            <div class="space-y-1">
-                                <label for="selectDiagCurso" class="block text-[11px] font-bold text-sky-200">Seu Curso <span class="text-rose-400">*</span></label>
-                                <select id="selectDiagCurso" required class="w-full text-xs sm:text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white rounded-lg px-3 py-2 outline-none">
-                                    <option value="" disabled selected>Selecione...</option>
-                                    <option value="Licenciatura em Matemática">Licenciatura em Matemática</option>
-                                    <option value="Licenciatura em Física">Licenciatura em Física</option>
-                                    <option value="Licenciatura em Química">Licenciatura em Química</option>
-                                    <option value="Tecnologia">Tecnologia</option>
-                                    <option value="Saúde">Saúde</option>
-                                    <option value="Fotografia">Fotografia</option>
-                                    <option value="Outro Curso UniCesumar">Outro Curso UniCesumar</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div id="listaQuestoesDiagnosticaAluno" class="space-y-4"></div>
-
-                        <div class="pt-2 flex items-center justify-end gap-2.5">
-                            <button type="button" onclick="alternarSecaoPopUpMonitoria('nenhum')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-sky-100">Cancelar</button>
-                            <button type="submit" id="btnSubmitDiagnostica" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#021120] font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md">
-                                <i class="ph-bold ph-paper-plane-right text-base"></i>
-                                <span>Enviar Avaliação Diagnóstica</span>
-                            </button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- 5. PÍLULAS DE CONTEÚDO (PLAYER EMBUTIDO NO PRÓPRIO POP-UP) -->
+                <!-- 3. PÍLULAS DE CONTEÚDO (PLAYER EMBUTIDO NO PRÓPRIO POP-UP) -->
                 <div class="space-y-3.5">
                     <div class="flex items-center justify-between">
                         <h4 class="font-display font-bold text-sm sm:text-base text-white flex items-center gap-2">
-                            <i class="ph-fill ph-youtube-logo text-rose-500 text-xl"></i>
+                            <i class="ph-fill ph-youtube-logo text-rose-400 text-xl"></i>
                             <span>Pílulas de Conteúdo em Vídeo</span>
                         </h4>
-                        <span id="contadorPilulasMonitoria" class="text-xs text-sky-300 font-semibold">0 vídeos</span>
+                        <span id="contadorPilulasMonitoria" class="text-xs text-cyan-200 font-semibold">0 vídeos</span>
                     </div>
 
                     <!-- Player Interno da Pílula Selecionada -->
-                    <div id="containerPlayerPilulaInterno" class="hidden rounded-2xl overflow-hidden bg-[#020E1B] border border-cyan-400/35 shadow-xl">
-                        <div class="flex items-center justify-between px-4 py-2.5 bg-[#062846] border-b border-white/10">
+                    <div id="containerPlayerPilulaInterno" class="hidden rounded-2xl overflow-hidden bg-[#041C32] border border-cyan-300/40 shadow-xl">
+                        <div class="flex items-center justify-between px-4 py-2.5 bg-[#062846] border-b border-white/15">
                             <span id="tituloPilulaEmExecucao" class="text-xs sm:text-sm font-bold text-cyan-200 truncate pr-3">Assistindo pílula...</span>
-                            <button type="button" onclick="fecharPlayerPilulaInterno()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="fecharPlayerPilulaInterno()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs text-white flex items-center gap-1 shrink-0">
                                 <i class="ph-bold ph-x"></i> Fechar vídeo
                             </button>
                         </div>
@@ -1314,24 +1216,133 @@
                     <div id="gridPilulasMonitoria" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </div>
 
-                <!-- 6. BOTÃO DE ACESSO EXCLUSIVO DO MONITOR (ABRE NOVO POP-UP DEDICADO) -->
-                <div class="pt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex items-center gap-2 text-xs text-sky-300/85">
-                        <i class="ph-bold ph-shield-check text-cyan-400 text-base"></i>
+                <!-- 4. BOTÃO DE ACESSO EXCLUSIVO DO MONITOR -->
+                <div class="pt-4 border-t border-sky-200/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 text-xs text-sky-100">
+                        <i class="ph-bold ph-shield-check text-cyan-300 text-base"></i>
                         <span>Área Exclusiva do Monitor Responsável</span>
                     </div>
                     <button 
                         type="button" 
                         id="btnAlternarAcessoMonitor"
                         onclick="abrirModalGestaoMonitor()"
-                        class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-cyan-400/20 border border-cyan-300/30 text-xs font-bold text-cyan-200 hover:text-white inline-flex items-center gap-2 self-start sm:self-auto transition-all cursor-pointer"
+                        class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-cyan-400/25 border border-cyan-200/35 text-xs font-bold text-white inline-flex items-center gap-2 self-start sm:self-auto transition-all cursor-pointer"
                     >
-                        <i class="ph-bold ph-key"></i>
+                        <i class="ph-bold ph-key text-cyan-300"></i>
                         <span id="textoBtnAcessoMonitor">Gerenciar esta Monitoria</span>
-                        <i class="ph-bold ph-arrow-up-right text-xs"></i>
+                        <i class="ph-bold ph-arrow-up-right text-xs text-cyan-300"></i>
                     </button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- NOVO POP-UP DEDICADO 1: LISTA DE PRESENÇA DO ALUNO -->
+    <div id="modalPresencaAluno" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-5 bg-[#010913]/85 backdrop-blur-md overflow-y-auto">
+        <div class="bg-[#0B3558] text-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-emerald-400/40 my-auto">
+            <div class="bg-gradient-to-r from-[#021120] to-[#064E3B] px-5 sm:px-6 py-4 border-b border-emerald-400/30 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-400/20 border border-emerald-300/40 text-emerald-300 flex items-center justify-center shrink-0">
+                        <i class="ph-fill ph-clipboard-text text-xl"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h4 class="font-display font-bold text-base sm:text-lg text-white leading-tight">Lista de Presença</h4>
+                        <p id="subtituloEncontroPresenca" class="text-xs text-emerald-200 truncate">Confirme sua participação no encontro</p>
+                    </div>
+                </div>
+                <button type="button" onclick="fecharModalPresencaAluno()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <form onsubmit="enviarAssinaturaPresenca(event)" class="p-5 sm:p-6 space-y-4">
+                <div class="space-y-1">
+                    <label for="inputPresencaNome" class="block text-xs font-bold text-sky-100">Nome Completo <span class="text-rose-300">*</span></label>
+                    <input type="text" id="inputPresencaNome" required minlength="3" autocomplete="off" placeholder="Digite seu nome completo" class="w-full text-sm bg-[#041C32] border border-sky-300/35 focus:border-emerald-400 text-white placeholder-sky-200/45 rounded-xl px-3.5 py-2.5 outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="space-y-1">
+                        <label for="inputPresencaRa" class="block text-xs font-bold text-sky-100">RA (Registro Acadêmico) <span class="text-rose-300">*</span></label>
+                        <input type="text" id="inputPresencaRa" required inputmode="numeric" autocomplete="off" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')" pattern="[0-9\-]{4,15}" placeholder="Ex: 21045892-5" class="w-full text-sm bg-[#041C32] border border-sky-300/35 focus:border-emerald-400 text-white placeholder-sky-200/45 rounded-xl px-3.5 py-2.5 outline-none">
+                    </div>
+                    <div class="space-y-1">
+                        <label for="selectPresencaCurso" class="block text-xs font-bold text-sky-100">Seu Curso <span class="text-rose-300">*</span></label>
+                        <select id="selectPresencaCurso" required class="w-full text-sm bg-[#041C32] border border-sky-300/35 focus:border-emerald-400 text-white rounded-xl px-3.5 py-2.5 outline-none">
+                            <option value="" disabled selected>Selecione...</option>
+                            <option value="Licenciatura em Matemática">Licenciatura em Matemática</option>
+                            <option value="Licenciatura em Física">Licenciatura em Física</option>
+                            <option value="Licenciatura em Química">Licenciatura em Química</option>
+                            <option value="Tecnologia">Tecnologia</option>
+                            <option value="Saúde">Saúde</option>
+                            <option value="Fotografia">Fotografia</option>
+                            <option value="Outro Curso UniCesumar">Outro Curso UniCesumar</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="pt-2 flex items-center justify-end gap-2.5">
+                    <button type="button" onclick="fecharModalPresencaAluno()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold text-white">Cancelar</button>
+                    <button type="submit" id="btnSubmitPresenca" class="px-5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#021C14] font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg">
+                        <i class="ph-bold ph-check-circle text-base"></i>
+                        <span>Confirmar Presença</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- NOVO POP-UP DEDICADO 2: AVALIAÇÃO DIAGNÓSTICA DO ALUNO -->
+    <div id="modalDiagnosticaAluno" class="fixed inset-0 z-[60] hidden items-center justify-center p-2.5 sm:p-5 bg-[#010913]/85 backdrop-blur-md overflow-y-auto">
+        <div class="bg-[#0B3558] text-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-cyan-300/40 my-auto max-h-[92dvh] flex flex-col">
+            <div class="bg-gradient-to-r from-[#021120] via-[#041C32] to-[#0B4F7A] px-5 sm:px-6 py-4 border-b border-cyan-300/25 flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-400/20 border border-cyan-300/40 text-cyan-300 flex items-center justify-center shrink-0">
+                        <i class="ph-fill ph-exam text-xl"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h4 class="font-display font-bold text-base sm:text-lg text-white leading-tight">Avaliação Diagnóstica</h4>
+                        <p id="subtituloDiagnosticaModal" class="text-xs text-cyan-200 truncate">Suas respostas orientam os próximos encontros da monitoria</p>
+                    </div>
+                </div>
+                <button type="button" onclick="fecharModalDiagnosticaAluno()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <form id="formDiagnosticaAluno" onsubmit="enviarDiagnosticaMonitoria(event)" class="p-5 sm:p-6 overflow-y-auto scrollbar-dark space-y-4 flex-1">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#134E7E]/80 p-3.5 rounded-2xl border border-sky-300/25">
+                    <div class="space-y-1">
+                        <label for="inputDiagNome" class="block text-[11px] font-bold text-sky-100">Nome Completo <span class="text-rose-300">*</span></label>
+                        <input type="text" id="inputDiagNome" required minlength="3" autocomplete="off" placeholder="Seu nome completo" class="w-full text-xs sm:text-sm bg-[#041C32] border border-sky-300/35 focus:border-cyan-300 text-white placeholder-sky-200/45 rounded-xl px-3 py-2 outline-none">
+                    </div>
+                    <div class="space-y-1">
+                        <label for="inputDiagRa" class="block text-[11px] font-bold text-sky-100">RA <span class="text-rose-300">*</span></label>
+                        <input type="text" id="inputDiagRa" required inputmode="numeric" autocomplete="off" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')" pattern="[0-9\-]{4,15}" placeholder="Ex: 21045892-5" class="w-full text-xs sm:text-sm bg-[#041C32] border border-sky-300/35 focus:border-cyan-300 text-white placeholder-sky-200/45 rounded-xl px-3 py-2 outline-none">
+                    </div>
+                    <div class="space-y-1">
+                        <label for="selectDiagCurso" class="block text-[11px] font-bold text-sky-100">Seu Curso <span class="text-rose-300">*</span></label>
+                        <select id="selectDiagCurso" required class="w-full text-xs sm:text-sm bg-[#041C32] border border-sky-300/35 focus:border-cyan-300 text-white rounded-xl px-3 py-2 outline-none">
+                            <option value="" disabled selected>Selecione...</option>
+                            <option value="Licenciatura em Matemática">Licenciatura em Matemática</option>
+                            <option value="Licenciatura em Física">Licenciatura em Física</option>
+                            <option value="Licenciatura em Química">Licenciatura em Química</option>
+                            <option value="Tecnologia">Tecnologia</option>
+                            <option value="Saúde">Saúde</option>
+                            <option value="Fotografia">Fotografia</option>
+                            <option value="Outro Curso UniCesumar">Outro Curso UniCesumar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="listaQuestoesDiagnosticaAluno" class="space-y-4"></div>
+
+                <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-white/15">
+                    <button type="button" onclick="fecharModalDiagnosticaAluno()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold text-white">Cancelar</button>
+                    <button type="submit" id="btnSubmitDiagnostica" class="px-5 py-2.5 rounded-xl bg-cyan-300 hover:bg-cyan-200 text-[#021120] font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg">
+                        <i class="ph-bold ph-paper-plane-right text-base"></i>
+                        <span>Enviar Avaliação Diagnóstica</span>
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -2175,12 +2186,19 @@
             }
         }
 
+        function formatarCicloCurto(valor) {
+            const s = String(valor || "").trim();
+            if (!s || s.includes("GMT") || s.length > 15) return "";
+            return s;
+        }
+
         function criarCardMonitoriaHTML(m, ehAnterior) {
             const pilulas = parsePilulasMonitoria(m.pilulasRaw);
             const areasList = parseAreasMonitoria(m.areas).map(a => NOMES_AREAS[a] || a);
+            const cicloLimpo = formatarCicloCurto(m.anoModulo);
             const badgePresenca = m.presencaAberta
                 ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Presença Aberta</span>`
-                : `<span class="px-2 py-0.5 rounded-full bg-white/10 text-sky-200 text-[10px] font-semibold">${m.anoModulo}</span>`;
+                : (cicloLimpo ? `<span class="px-2 py-0.5 rounded-full bg-white/10 text-sky-200 text-[10px] font-semibold">${cicloLimpo}</span>` : "");
 
             return `
                 <button 
@@ -2246,18 +2264,18 @@
             estadoApp.monitorAutenticadoId = null;
             estadoApp.senhaMonitorAutenticada = null;
 
-            /// Reseta subpainéis
-            alternarSecaoPopUpMonitoria("nenhum");
+            // Reseta subpainéis e player
+            fecharModalPresencaAluno();
+            fecharModalDiagnosticaAluno();
             fecharPlayerPilulaInterno();
 
             // Preenche cabeçalho
-            document.getElementById("monModalCicloBadge").textContent = mon.anoModulo;
             document.getElementById("monModalTitulo").textContent = mon.titulo;
             document.getElementById("monModalMonitorNome").textContent = mon.monitor;
             document.getElementById("monModalHorarios").textContent = mon.diasHorarios || "Consulte o monitor no chat";
 
             const areasBadges = parseAreasMonitoria(mon.areas).map(a =>
-                `<span class="px-2 py-0.5 rounded-md bg-white/10 text-sky-200 text-[10px] font-bold uppercase">${NOMES_AREAS[a] || a}</span>`
+                `<span class="px-2.5 py-0.5 rounded-md bg-white/10 text-cyan-200 text-[10px] font-bold uppercase">${NOMES_AREAS[a] || a}</span>`
             ).join("");
             document.getElementById("monModalAreasBadges").innerHTML = areasBadges;
 
@@ -2277,26 +2295,26 @@
                 ? `${qtdQ} questão(ões) disponível(is)`
                 : "Enviar dúvida / diagnóstico ao monitor";
 
-            // Renderiza Pílulas do YouTube (abre dentro do próprio modal)
+            // Renderiza Pílulas do YouTube
             const pilulas = parsePilulasMonitoria(mon.pilulasRaw);
             document.getElementById("contadorPilulasMonitoria").textContent = `${pilulas.length} vídeo(s)`;
             const gridPilulas = document.getElementById("gridPilulasMonitoria");
             if (pilulas.length === 0) {
-                gridPilulas.innerHTML = `<p class="col-span-full text-xs text-sky-300/70 bg-[#062846]/60 p-4 rounded-xl border border-white/10">Nenhuma pílula gravada publicada ainda nesta monitoria.</p>`;
+                gridPilulas.innerHTML = `<p class="col-span-full text-xs text-sky-100/80 bg-[#134E7E]/70 p-4 rounded-xl border border-sky-300/20">Nenhuma pílula gravada publicada ainda nesta monitoria.</p>`;
             } else {
                 gridPilulas.innerHTML = pilulas.map((p, idx) => `
                     <button 
                         type="button"
                         onclick="reproduzirPilulaNoPopup('${p.youtubeId}', '${p.titulo.replace(/'/g, "\\'")}')"
-                        class="group text-left p-3.5 rounded-xl bg-[#062846] hover:bg-[#0B4F7A] border border-sky-400/20 hover:border-cyan-300/60 transition-all flex items-center gap-3 cursor-pointer"
+                        class="group text-left p-3.5 rounded-xl bg-[#134E7E]/90 hover:bg-[#185F99] border border-sky-300/25 hover:border-cyan-300/70 transition-all flex items-center gap-3 cursor-pointer shadow-sm"
                     >
-                        <div class="w-12 h-12 rounded-xl bg-rose-500/20 border border-rose-400/30 text-rose-400 group-hover:bg-rose-500 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-rose-500/25 border border-rose-400/40 text-rose-300 group-hover:bg-rose-500 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                             <i class="ph-fill ph-play text-xl"></i>
                         </div>
                         <div class="min-w-0 flex-1">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Pílula #${idx + 1}</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-200">Pílula #${idx + 1}</span>
                             <h5 class="text-xs sm:text-sm font-bold text-white truncate">${p.titulo}</h5>
-                            <span class="text-[11px] text-sky-300/80">Assistir aqui no portal</span>
+                            <span class="text-[11px] text-sky-100/80">Assistir aqui no portal</span>
                         </div>
                     </button>
                 `).join("");
@@ -2309,6 +2327,8 @@
 
         function fecharModalMonitoria() {
             fecharPlayerPilulaInterno();
+            fecharModalPresencaAluno();
+            fecharModalDiagnosticaAluno();
             const modal = document.getElementById("modalMonitoria");
             modal.classList.add("hidden");
             modal.classList.remove("flex");
@@ -2346,36 +2366,52 @@
                 badgeStatus.classList.add("inline-flex");
                 const tema = mon.encontroTema || "Encontro em andamento";
                 labelEncontro.textContent = tema;
-                subtituloEncontro.textContent = `Encontro: ${tema}`;
+                if (subtituloEncontro) subtituloEncontro.textContent = tema;
             } else {
                 btnPresenca.classList.add("hidden");
                 btnPresenca.classList.remove("flex");
                 badgeStatus.classList.add("hidden");
                 badgeStatus.classList.remove("inline-flex");
-                document.getElementById("painelPresencaMonitoria").classList.add("hidden");
+                fecharModalPresencaAluno();
             }
         }
 
-        function alternarSecaoPopUpMonitoria(secao) {
-            const painelPres = document.getElementById("painelPresencaMonitoria");
-            const painelDiag = document.getElementById("painelDiagnosticaAluno");
-            painelPres.classList.add("hidden");
-            painelDiag.classList.add("hidden");
+        function abrirModalPresencaAluno() {
+            const mon = estadoApp.monitoriaAbertaAtual;
+            if (!mon) return;
+            document.getElementById("inputPresencaNome").value = "";
+            document.getElementById("inputPresencaRa").value = "";
+            document.getElementById("selectPresencaCurso").value = "";
+            const modal = document.getElementById("modalPresencaAluno");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
 
-            if (secao === "presenca") {
-                // Limpa explicitamente os campos (sem pré-preenchimento)
-                document.getElementById("inputPresencaNome").value = "";
-                document.getElementById("inputPresencaRa").value = "";
-                document.getElementById("selectPresencaCurso").value = "";
-                painelPres.classList.remove("hidden");
-            } else if (secao === "diagnostica") {
-                // Limpa campos de identificação e monta as questões
-                document.getElementById("inputDiagNome").value = "";
-                document.getElementById("inputDiagRa").value = "";
-                document.getElementById("selectDiagCurso").value = "";
-                renderizarFormularioDiagnosticaAluno();
-                painelDiag.classList.remove("hidden");
-            }
+        function fecharModalPresencaAluno() {
+            const modal = document.getElementById("modalPresencaAluno");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function abrirModalDiagnosticaAluno() {
+            const mon = estadoApp.monitoriaAbertaAtual;
+            if (!mon) return;
+            document.getElementById("inputDiagNome").value = "";
+            document.getElementById("inputDiagRa").value = "";
+            document.getElementById("selectDiagCurso").value = "";
+            document.getElementById("subtituloDiagnosticaModal").textContent = mon.titulo;
+            renderizarFormularioDiagnosticaAluno();
+            const modal = document.getElementById("modalDiagnosticaAluno");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function fecharModalDiagnosticaAluno() {
+            const modal = document.getElementById("modalDiagnosticaAluno");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
         }
 
         async function enviarAssinaturaPresenca(e) {
@@ -2409,12 +2445,12 @@
                     const res = await resp.json();
                     if (res.status === "ja_assinada") {
                         alert("Sua presença neste encontro já foi registrada anteriormente para este RA.");
-                        alternarSecaoPopUpMonitoria("nenhum");
+                        fecharModalPresencaAluno();
                         return;
                     }
                 }
                 alert("Presença confirmada e registrada com sucesso na planilha da monitoria!");
-                alternarSecaoPopUpMonitoria("nenhum");
+                fecharModalPresencaAluno();
             } catch (err) {
                 alert("Não foi possível conectar ao servidor agora. Tente novamente em instantes.");
             } finally {
@@ -2469,9 +2505,9 @@
                 }
 
                 return `
-                    <div class="bg-[#041C32]/90 p-4 rounded-2xl border border-sky-400/20 space-y-2.5">
+                    <div class="bg-[#134E7E]/85 p-4 rounded-2xl border border-sky-300/25 space-y-2.5">
                         <div class="text-xs sm:text-sm font-semibold text-white leading-relaxed">
-                            <span class="text-cyan-300 font-extrabold mr-1">Questão ${index + 1}:</span> ${q.enunciado}
+                            <span class="text-cyan-200 font-extrabold mr-1">Questão ${index + 1}:</span> ${q.enunciado}
                         </div>
                         ${campoRespostaHTML}
                     </div>
@@ -2526,7 +2562,7 @@
                     });
                 }
                 alert("Avaliação diagnóstica enviada com sucesso! Suas respostas foram salvas para análise do monitor.");
-                alternarSecaoPopUpMonitoria("nenhum");
+                fecharModalDiagnosticaAluno();
             } catch (err) {
                 alert("Erro de conexão ao salvar respostas. Tente novamente.");
             } finally {
