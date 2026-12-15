@@ -1314,95 +1314,138 @@
                     <div id="gridPilulasMonitoria" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </div>
 
-                <!-- 6. ÁREA RESTRITA DO MONITOR DA MONITORIA (ISOLADA POR SENHA INDIVIDUAL) -->
-                <div class="pt-4 border-t border-white/15 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="flex items-center gap-2 text-xs text-sky-300/85">
-                            <i class="ph-bold ph-shield-check text-cyan-400 text-base"></i>
-                            <span>Área Exclusiva do Monitor Responsável</span>
+                <!-- 6. BOTÃO DE ACESSO EXCLUSIVO DO MONITOR (ABRE NOVO POP-UP DEDICADO) -->
+                <div class="pt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 text-xs text-sky-300/85">
+                        <i class="ph-bold ph-shield-check text-cyan-400 text-base"></i>
+                        <span>Área Exclusiva do Monitor Responsável</span>
+                    </div>
+                    <button 
+                        type="button" 
+                        id="btnAlternarAcessoMonitor"
+                        onclick="abrirModalGestaoMonitor()"
+                        class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-cyan-400/20 border border-cyan-300/30 text-xs font-bold text-cyan-200 hover:text-white inline-flex items-center gap-2 self-start sm:self-auto transition-all cursor-pointer"
+                    >
+                        <i class="ph-bold ph-key"></i>
+                        <span id="textoBtnAcessoMonitor">Gerenciar esta Monitoria</span>
+                        <i class="ph-bold ph-arrow-up-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOVO MODAL EXCLUSIVO DO MONITOR (POP-UP DEDICADO COM MELHOR UX) -->
+    <div id="modalGestaoMonitor" class="fixed inset-0 z-[60] hidden items-center justify-center p-2.5 sm:p-5 bg-[#010913]/90 backdrop-blur-md overflow-y-auto">
+        <div class="bg-[#041C32] text-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-cyan-400/35 my-auto max-h-[94dvh] flex flex-col">
+            
+            <!-- Cabeçalho do Pop-up Exclusivo do Monitor -->
+            <div class="bg-gradient-to-r from-[#021120] via-[#062846] to-[#0B4F7A] px-5 sm:px-7 py-5 border-b border-cyan-400/25 flex items-center justify-between gap-4 shrink-0">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-cyan-400/20 border border-cyan-300/40 text-cyan-300 flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-chalkboard-teacher text-2xl"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-cyan-300 block">Painel Exclusivo do Monitor</span>
+                        <h3 id="tituloModalGestaoMonitor" class="font-display font-extrabold text-base sm:text-xl text-white truncate">
+                            Gerenciar Monitoria
+                        </h3>
+                    </div>
+                </div>
+                <button type="button" onclick="fecharModalGestaoMonitor()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors shrink-0">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Corpo Rolável do Pop-up do Monitor -->
+            <div class="p-5 sm:p-7 overflow-y-auto scrollbar-dark space-y-6 flex-1">
+                
+                <!-- Etapa 1: Login do Monitor -->
+                <form id="formLoginMonitorIndividual" onsubmit="autenticarMonitorIndividual(event)" class="rounded-2xl bg-[#062846] border border-sky-400/30 p-5 sm:p-6 space-y-4 max-w-md mx-auto my-4">
+                    <div class="text-center space-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-400/15 border border-cyan-300/30 text-cyan-300 flex items-center justify-center mx-auto mb-2">
+                            <i class="ph-bold ph-lock-key text-2xl"></i>
                         </div>
-                        <button 
-                            type="button" 
-                            id="btnAlternarAcessoMonitor"
-                            onclick="alternarPainelLoginMonitor()"
-                            class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-cyan-200 inline-flex items-center gap-2 self-start sm:self-auto"
-                        >
-                            <i class="ph-bold ph-key"></i>
-                            <span id="textoBtnAcessoMonitor">Gerenciar esta Monitoria</span>
+                        <h4 class="font-display font-bold text-base sm:text-lg text-white">Autenticação do Monitor</h4>
+                        <p class="text-xs text-sky-200/80">Digite a senha exclusiva cadastrada para esta monitoria para liberar a lista de presença e o editor de questões.</p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="inputSenhaMonitorIndividual" class="block text-xs font-bold text-sky-100">Senha da Monitoria</label>
+                        <input type="password" id="inputSenhaMonitorIndividual" required placeholder="Digite sua senha..." class="w-full text-sm bg-[#041C32] border border-sky-400/35 focus:border-cyan-300 text-white rounded-xl px-4 py-3 outline-none">
+                        <p id="erroLoginMonitorIndividual" class="hidden text-xs text-rose-400 font-semibold pt-1">Senha incorreta para esta monitoria.</p>
+                    </div>
+                    <div class="flex items-center justify-end gap-2.5 pt-1">
+                        <button type="button" onclick="fecharModalGestaoMonitor()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-sky-100">Cancelar</button>
+                        <button type="submit" id="btnEntrarMonitorIndividual" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#021120] font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg">
+                            <i class="ph-bold ph-lock-open"></i>
+                            <span>Acessar Painel</span>
                         </button>
                     </div>
+                </form>
 
-                    <!-- Login da Senha do Monitor -->
-                    <form id="formLoginMonitorIndividual" onsubmit="autenticarMonitorIndividual(event)" class="hidden rounded-2xl bg-[#021120] border border-sky-400/25 p-4 flex-col sm:flex-row items-stretch sm:items-end gap-3">
-                        <div class="flex-1 space-y-1">
-                            <label for="inputSenhaMonitorIndividual" class="block text-xs font-bold text-sky-200">Senha do Monitor desta disciplina</label>
-                            <input type="password" id="inputSenhaMonitorIndividual" required placeholder="Digite a senha exclusiva da monitoria" class="w-full text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white rounded-xl px-3.5 py-2 outline-none">
-                            <p id="erroLoginMonitorIndividual" class="hidden text-xs text-rose-400 font-semibold pt-1">Senha incorreta para esta monitoria.</p>
+                <!-- Etapa 2: Painel Completo do Monitor Autenticado -->
+                <div id="painelGestaoMonitorAutenticado" class="hidden space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-[#021120] px-4 py-3 rounded-xl border border-cyan-400/25">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="text-xs font-extrabold text-cyan-200 uppercase tracking-wide">Sessão do Monitor Ativa</span>
                         </div>
-                        <button type="submit" id="btnEntrarMonitorIndividual" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#021120] font-display font-extrabold text-xs sm:text-sm shrink-0">
-                            Desbloquear Painel
-                        </button>
-                    </form>
+                        <button type="button" onclick="sairModoMonitorIndividual()" class="text-xs text-rose-300 hover:text-rose-200 font-semibold underline">Bloquear e sair</button>
+                    </div>
 
-                    <!-- Painel de Gestão do Monitor Autenticado -->
-                    <div id="painelGestaoMonitorAutenticado" class="hidden rounded-2xl bg-[#021120] border border-cyan-400/35 p-5 space-y-6">
-                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-                            <div class="flex items-center gap-2">
-                                <span class="px-2.5 py-1 rounded-lg bg-cyan-400/20 text-cyan-200 text-xs font-extrabold">MODO MONITOR ATIVO</span>
-                                <span class="text-xs text-sky-300">Alterações sincronizadas diretamente com a planilha</span>
+                    <!-- Bloco A: Controle da Lista de Presença -->
+                    <div class="rounded-2xl bg-[#062846] border border-sky-400/25 p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h4 class="font-display font-bold text-base text-white flex items-center gap-2">
+                                    <i class="ph-bold ph-clipboard-text text-emerald-400 text-lg"></i>
+                                    <span>1. Controle da Lista de Presença</span>
+                                </h4>
+                                <p class="text-xs text-sky-200/80 mt-0.5">Ative durante o encontro ao vivo para liberar a assinatura dos estudantes.</p>
                             </div>
-                            <button type="button" onclick="sairModoMonitorIndividual()" class="text-xs text-rose-300 hover:text-rose-200 underline">Bloquear painel</button>
+                            <button 
+                                type="button" 
+                                id="btnTogglePresencaMonitor"
+                                onclick="monitorAlternarPresenca()"
+                                class="px-4 py-2.5 rounded-xl font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 transition-all shrink-0 shadow-md"
+                            >
+                                <i class="ph-bold ph-power"></i>
+                                <span id="labelEstadoPresencaMonitor">Abrir Lista de Presença</span>
+                            </button>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label for="inputEncontroTemaMonitor" class="block text-xs font-bold text-sky-200">Identificação / Tema do Encontro de Hoje (opcional)</label>
+                            <input type="text" id="inputEncontroTemaMonitor" placeholder="Ex: Encontro 03 - Resolução de Listas de Limites" class="w-full text-xs sm:text-sm bg-[#041C32] border border-sky-400/30 focus:border-emerald-400 text-white rounded-xl px-3.5 py-2.5 outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Bloco B: Editor Completo de Questões da Avaliação Diagnóstica -->
+                    <div class="rounded-2xl bg-[#062846] border border-sky-400/25 p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+                            <div>
+                                <h4 class="font-display font-bold text-base text-white flex items-center gap-2">
+                                    <i class="ph-bold ph-exam text-cyan-300 text-lg"></i>
+                                    <span>2. Questões da Avaliação Diagnóstica</span>
+                                </h4>
+                                <p class="text-xs text-sky-200/80 mt-0.5">
+                                    Aceita fórmulas em LaTeX entre cifrões (ex: <code class="bg-black/30 px-1.5 py-0.5 rounded text-cyan-200">$\int_0^1 x^2 dx$</code>).
+                                </p>
+                            </div>
+                            <button type="button" onclick="adicionarQuestaoEditorMonitor()" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#021120] font-display font-extrabold text-xs inline-flex items-center gap-1.5 self-start sm:self-auto shadow-md shrink-0">
+                                <i class="ph-bold ph-plus-circle text-base"></i> Adicionar Questão
+                            </button>
                         </div>
 
-                        <!-- Controle 1: Abrir / Fechar Lista de Presença -->
-                        <div class="rounded-xl bg-[#062846] border border-sky-400/20 p-4 space-y-3">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div>
-                                    <h5 class="font-display font-bold text-sm text-white flex items-center gap-2">
-                                        <i class="ph-bold ph-clipboard-text text-emerald-400"></i>
-                                        <span>Controle da Lista de Presença</span>
-                                    </h5>
-                                    <p class="text-xs text-sky-200/80 mt-0.5">Quando ativada, o botão "Assinar Lista de Presença" aparece para os alunos.</p>
-                                </div>
-                                <button 
-                                    type="button" 
-                                    id="btnTogglePresencaMonitor"
-                                    onclick="monitorAlternarPresenca()"
-                                    class="px-4 py-2.5 rounded-xl font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 transition-all shrink-0"
-                                >
-                                    <i class="ph-bold ph-power"></i>
-                                    <span id="labelEstadoPresencaMonitor">Ativar Lista de Presença</span>
-                                </button>
-                            </div>
-                            <div class="space-y-1">
-                                <label for="inputEncontroTemaMonitor" class="block text-[11px] font-bold text-sky-200">Identificação / Tema do Encontro de Hoje (opcional)</label>
-                                <input type="text" id="inputEncontroTemaMonitor" placeholder="Ex: Encontro 03 - Resolução de Listas de Limites" class="w-full text-xs sm:text-sm bg-[#041C32] border border-sky-400/30 focus:border-emerald-400 text-white rounded-xl px-3.5 py-2 outline-none">
-                            </div>
-                        </div>
+                        <div id="listaEditorQuestoesMonitor" class="space-y-4"></div>
 
-                        <!-- Controle 2: Editor de Questões da Avaliação Diagnóstica -->
-                        <div class="rounded-xl bg-[#062846] border border-sky-400/20 p-4 space-y-4">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                <div>
-                                    <h5 class="font-display font-bold text-sm text-white flex items-center gap-2">
-                                        <i class="ph-bold ph-exam text-cyan-300"></i>
-                                        <span>Questões da Avaliação Diagnóstica</span>
-                                    </h5>
-                                    <p class="text-xs text-sky-200/80 mt-0.5">Suporta LaTeX (<code class="bg-black/30 px-1 rounded">$x^2 + 1$</code>). Todas as respostas dos alunos são salvas na planilha.</p>
-                                </div>
-                                <button type="button" onclick="adicionarQuestaoEditorMonitor()" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#021120] font-bold text-xs inline-flex items-center gap-1.5 self-start sm:self-auto">
-                                    <i class="ph-bold ph-plus"></i> Nova Questão
-                                </button>
-                            </div>
-
-                            <div id="listaEditorQuestoesMonitor" class="space-y-3"></div>
-
-                            <div class="flex justify-end pt-2">
-                                <button type="button" id="btnSalvarQuestoesMonitor" onclick="salvarQuestoesMonitorServidor()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#021C14] font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md">
-                                    <i class="ph-bold ph-floppy-disk text-base"></i>
-                                    <span>Salvar Avaliação Diagnóstica</span>
-                                </button>
-                            </div>
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-white/10">
+                            <span id="statusSalvamentoQuestoesMonitor" class="text-xs text-sky-300/80">
+                                Clique em salvar para gravar as questões na planilha.
+                            </span>
+                            <button type="button" id="btnSalvarQuestoesMonitor" onclick="salvarQuestoesMonitorServidor()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#021C14] font-display font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-lg">
+                                <i class="ph-bold ph-floppy-disk text-base"></i>
+                                <span>Salvar Avaliação Diagnóstica</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -2203,13 +2246,9 @@
             estadoApp.monitorAutenticadoId = null;
             estadoApp.senhaMonitorAutenticada = null;
 
-            // Reseta subpainéis
+            /// Reseta subpainéis
             alternarSecaoPopUpMonitoria("nenhum");
             fecharPlayerPilulaInterno();
-            document.getElementById("formLoginMonitorIndividual").classList.add("hidden");
-            document.getElementById("painelGestaoMonitorAutenticado").classList.add("hidden");
-            document.getElementById("inputSenhaMonitorIndividual").value = "";
-            document.getElementById("erroLoginMonitorIndividual").classList.add("hidden");
 
             // Preenche cabeçalho
             document.getElementById("monModalCicloBadge").textContent = mon.anoModulo;
@@ -2497,13 +2536,38 @@
         }
 
         // =====================================================================
-        // 6. ÁREA RESTRITA DO MONITOR (ISOLADA POR MONITORIA)
+        // 6. POP-UP EXCLUSIVO DO MONITOR (ISOLADO POR SENHA INDIVIDUAL)
         // =====================================================================
-        function alternarPainelLoginMonitor() {
-            if (estadoApp.monitorAutenticadoId === estadoApp.monitoriaAbertaAtual?.id) return;
-            const form = document.getElementById("formLoginMonitorIndividual");
-            form.classList.toggle("hidden");
-            form.classList.toggle("flex");
+        function abrirModalGestaoMonitor() {
+            const mon = estadoApp.monitoriaAbertaAtual;
+            if (!mon) return;
+
+            document.getElementById("tituloModalGestaoMonitor").textContent = mon.titulo;
+            document.getElementById("erroLoginMonitorIndividual").classList.add("hidden");
+
+            const jaAutenticado = estadoApp.monitorAutenticadoId === mon.id && estadoApp.senhaMonitorAutenticada;
+            if (jaAutenticado) {
+                document.getElementById("formLoginMonitorIndividual").classList.add("hidden");
+                document.getElementById("painelGestaoMonitorAutenticado").classList.remove("hidden");
+                atualizarBotaoEstadoPresencaMonitor();
+                document.getElementById("inputEncontroTemaMonitor").value = mon.encontroTema || "";
+                estadoApp.questoesEditorTemp = JSON.parse(JSON.stringify(mon.questoes || []));
+                renderizarEditorQuestoesMonitor();
+            } else {
+                document.getElementById("inputSenhaMonitorIndividual").value = "";
+                document.getElementById("formLoginMonitorIndividual").classList.remove("hidden");
+                document.getElementById("painelGestaoMonitorAutenticado").classList.add("hidden");
+            }
+
+            const modal = document.getElementById("modalGestaoMonitor");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function fecharModalGestaoMonitor() {
+            const modal = document.getElementById("modalGestaoMonitor");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
         }
 
         async function autenticarMonitorIndividual(e) {
@@ -2514,9 +2578,10 @@
             const senha = document.getElementById("inputSenhaMonitorIndividual").value.trim();
             const erroEl = document.getElementById("erroLoginMonitorIndividual");
             const btn = document.getElementById("btnEntrarMonitorIndividual");
+            const origHtml = btn.innerHTML;
             erroEl.classList.add("hidden");
             btn.disabled = true;
-            btn.textContent = "Verificando...";
+            btn.innerHTML = `<span>Verificando...</span>`;
 
             try {
                 let autorizado = false;
@@ -2532,7 +2597,7 @@
                     const res = await resp.json();
                     autorizado = Boolean(res.autorizado);
                 } else {
-                    autorizado = senha.length >= 4; // Fallback local
+                    autorizado = senha.length >= 4;
                 }
 
                 if (!autorizado) {
@@ -2544,16 +2609,17 @@
                 estadoApp.senhaMonitorAutenticada = senha;
 
                 document.getElementById("formLoginMonitorIndividual").classList.add("hidden");
-                document.getElementById("formLoginMonitorIndividual").classList.remove("flex");
                 document.getElementById("painelGestaoMonitorAutenticado").classList.remove("hidden");
 
                 atualizarBotaoEstadoPresencaMonitor();
                 document.getElementById("inputEncontroTemaMonitor").value = mon.encontroTema || "";
                 estadoApp.questoesEditorTemp = JSON.parse(JSON.stringify(mon.questoes || []));
                 renderizarEditorQuestoesMonitor();
+            } catch (err) {
+                alert("Não foi possível validar a senha agora. Verifique sua conexão e tente novamente.");
             } finally {
                 btn.disabled = false;
-                btn.textContent = "Desbloquear Painel";
+                btn.innerHTML = origHtml;
             }
         }
 
@@ -2561,7 +2627,9 @@
             estadoApp.monitorAutenticadoId = null;
             estadoApp.senhaMonitorAutenticada = null;
             document.getElementById("painelGestaoMonitorAutenticado").classList.add("hidden");
+            document.getElementById("formLoginMonitorIndividual").classList.remove("hidden");
             document.getElementById("inputSenhaMonitorIndividual").value = "";
+            fecharModalGestaoMonitor();
         }
 
         function atualizarBotaoEstadoPresencaMonitor() {
@@ -2571,10 +2639,10 @@
             if (!mon || !btn) return;
 
             if (mon.presencaAberta) {
-                btn.className = "px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 transition-all shrink-0";
+                btn.className = "px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 transition-all shrink-0 shadow-md";
                 label.textContent = "Encerrar Lista de Presença";
             } else {
-                btn.className = "px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#021C14] font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 transition-all shrink-0";
+                btn.className = "px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#021C14] font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 transition-all shrink-0 shadow-md";
                 label.textContent = "Abrir Lista de Presença";
             }
         }
@@ -2622,9 +2690,29 @@
         }
 
         function atualizarCampoQuestaoEditor(idx, campo, valor) {
-            if (!estadoApp.questoesEditorTemp[idx]) return;
-            estadoApp.questoesEditorTemp[idx][campo] = valor;
-            if (campo === "tipo") renderizarEditorQuestoesMonitor();
+            const q = estadoApp.questoesEditorTemp[idx];
+            if (!q) return;
+            q[campo] = valor;
+
+            if (campo === "tipo") {
+                if (valor === "verdadeiro_falso") {
+                    q.opcoes = ["Verdadeiro", "Falso"];
+                } else if (valor === "multipla_escolha" && (!Array.isArray(q.opcoes) || q.opcoes.length < 2 || (q.opcoes[0] === "Verdadeiro" && q.opcoes[1] === "Falso"))) {
+                    q.opcoes = ["Alternativa A", "Alternativa B", "Alternativa C", "Alternativa D"];
+                } else if (valor === "numerica" || valor === "dissertativa") {
+                    q.opcoes = [];
+                }
+                renderizarEditorQuestoesMonitor();
+                return;
+            }
+
+            if (campo === "enunciado") {
+                const prevEl = document.getElementById(`previewEnunciadoMonitor_${idx}`);
+                if (prevEl) {
+                    prevEl.textContent = valor || "Pré-visualização do enunciado aparecerá aqui...";
+                    renderizarKatexElemento(prevEl);
+                }
+            }
         }
 
         function atualizarOpcoesQuestaoEditor(idx, textoLinhas) {
@@ -2635,38 +2723,115 @@
                 .filter(Boolean);
         }
 
+        function inserirLatexEditorMonitor(idx, snippet) {
+            const ta = document.getElementById(`textareaEnunciadoMonitor_${idx}`);
+            if (!ta) return;
+            const pos = ta.selectionStart || ta.value.length;
+            ta.value = ta.value.slice(0, pos) + snippet + ta.value.slice(pos);
+            ta.focus();
+            atualizarCampoQuestaoEditor(idx, "enunciado", ta.value);
+        }
+
         function renderizarEditorQuestoesMonitor() {
             const container = document.getElementById("listaEditorQuestoesMonitor");
+            if (!container) return;
+
             if (estadoApp.questoesEditorTemp.length === 0) {
-                container.innerHTML = `<p class="text-xs text-sky-300/75 italic">Nenhuma questão cadastrada. Clique em "+ Nova Questão" acima.</p>`;
+                container.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-[#041C32]/80 border border-dashed border-sky-400/30 text-center space-y-2">
+                        <p class="text-xs sm:text-sm text-sky-200 font-semibold">Nenhuma questão cadastrada nesta avaliação diagnóstica.</p>
+                        <p class="text-xs text-sky-300/70">Clique em <strong>"+ Adicionar Questão"</strong> acima para criar perguntas de Múltipla Escolha, Verdadeiro/Falso, Numérica ou Dissertativa.</p>
+                    </div>
+                `;
                 return;
             }
 
-            container.innerHTML = estadoApp.questoesEditorTemp.map((q, idx) => `
-                <div class="p-3.5 rounded-xl bg-[#041C32] border border-sky-400/25 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold text-cyan-300">Questão #${idx + 1}</span>
-                        <div class="flex items-center gap-2">
-                            <select onchange="atualizarCampoQuestaoEditor(${idx}, 'tipo', this.value)" class="text-xs bg-[#062846] border border-sky-400/30 text-white rounded-lg px-2.5 py-1 outline-none">
-                                <option value="multipla_escolha" ${q.tipo === "multipla_escolha" ? "selected" : ""}>Múltipla Escolha</option>
-                                <option value="verdadeiro_falso" ${q.tipo === "verdadeiro_falso" ? "selected" : ""}>Verdadeiro / Falso</option>
-                                <option value="numerica" ${q.tipo === "numerica" ? "selected" : ""}>Numérica / Expressão</option>
-                                <option value="dissertativa" ${q.tipo === "dissertativa" ? "selected" : ""}>Dissertativa</option>
-                            </select>
-                            <button type="button" onclick="removerQuestaoEditorMonitor(${idx})" class="p-1 text-rose-400 hover:bg-rose-500/20 rounded-lg" title="Excluir questão">
-                                <i class="ph-bold ph-trash"></i>
-                            </button>
+            container.innerHTML = estadoApp.questoesEditorTemp.map((q, idx) => {
+                let blocoConfigTipo = "";
+
+                if (q.tipo === "multipla_escolha") {
+                    blocoConfigTipo = `
+                        <div class="space-y-1.5 bg-[#062846]/70 p-3 rounded-xl border border-sky-400/20">
+                            <label class="block text-[11px] font-bold text-cyan-200">Alternativas de Múltipla Escolha (digite uma por linha):</label>
+                            <textarea rows="4" oninput="atualizarOpcoesQuestaoEditor(${idx}, this.value)" placeholder="Alternativa A&#10;Alternativa B&#10;Alternativa C&#10;Alternativa D" class="w-full text-xs sm:text-sm bg-[#041C32] border border-sky-400/30 focus:border-cyan-300 text-white rounded-xl p-2.5 outline-none">${(q.opcoes || []).join("\n")}</textarea>
                         </div>
+                    `;
+                } else if (q.tipo === "verdadeiro_falso") {
+                    blocoConfigTipo = `
+                        <div class="bg-[#062846]/70 p-3 rounded-xl border border-emerald-400/25 space-y-2">
+                            <div class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-300">
+                                <i class="ph-bold ph-check-circle"></i>
+                                <span>Opções automáticas exibidas ao estudante:</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-[#041C32] border border-emerald-400/30 text-xs font-bold text-emerald-200">
+                                    <span class="w-3.5 h-3.5 rounded-full border-2 border-emerald-400 inline-block"></span>
+                                    <span>Verdadeiro</span>
+                                </div>
+                                <div class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-[#041C32] border border-rose-400/30 text-xs font-bold text-rose-200">
+                                    <span class="w-3.5 h-3.5 rounded-full border-2 border-rose-400 inline-block"></span>
+                                    <span>Falso</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else if (q.tipo === "numerica") {
+                    blocoConfigTipo = `
+                        <div class="bg-[#062846]/70 p-3 rounded-xl border border-sky-400/20 text-[11px] text-sky-200 flex items-center gap-2">
+                            <i class="ph-bold ph-calculator text-cyan-300 text-sm"></i>
+                            <span>O estudante verá um campo de resposta curta para digitar o valor numérico ou expressão algébrica.</span>
+                        </div>
+                    `;
+                } else {
+                    blocoConfigTipo = `
+                        <div class="bg-[#062846]/70 p-3 rounded-xl border border-sky-400/20 text-[11px] text-sky-200 flex items-center gap-2">
+                            <i class="ph-bold ph-article text-cyan-300 text-sm"></i>
+                            <span>O estudante verá uma caixa de texto aberta para redigir sua justificativa ou dúvida.</span>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="p-4 rounded-2xl bg-[#041C32] border border-sky-400/30 space-y-3 shadow-md">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-cyan-400/15 text-cyan-300 text-xs font-extrabold">Questão #${idx + 1}</span>
+                            <div class="flex items-center gap-2">
+                                <select onchange="atualizarCampoQuestaoEditor(${idx}, 'tipo', this.value)" class="text-xs font-bold bg-[#062846] border border-sky-400/35 text-white rounded-xl px-3 py-1.5 outline-none">
+                                    <option value="multipla_escolha" ${q.tipo === "multipla_escolha" ? "selected" : ""}>Múltipla Escolha</option>
+                                    <option value="verdadeiro_falso" ${q.tipo === "verdadeiro_falso" ? "selected" : ""}>Verdadeiro / Falso</option>
+                                    <option value="numerica" ${q.tipo === "numerica" ? "selected" : ""}>Numérica / Expressão</option>
+                                    <option value="dissertativa" ${q.tipo === "dissertativa" ? "selected" : ""}>Dissertativa</option>
+                                </select>
+                                <button type="button" onclick="removerQuestaoEditorMonitor(${idx})" class="p-1.5 text-rose-400 hover:bg-rose-500/20 rounded-xl transition-colors" title="Excluir questão">
+                                    <i class="ph-bold ph-trash text-base"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Barra rápida de símbolos LaTeX para o monitor -->
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-[10px] font-bold uppercase text-sky-300/75 mr-1">Inserir LaTeX:</span>
+                            <button type="button" onclick="inserirLatexEditorMonitor(${idx}, '$\\\\frac{a}{b}$')" class="px-2 py-0.5 rounded bg-[#062846] hover:bg-sky-500/30 border border-sky-400/25 text-[11px] font-mono text-cyan-200">Fração</button>
+                            <button type="button" onclick="inserirLatexEditorMonitor(${idx}, '$\\\\sqrt{x}$')" class="px-2 py-0.5 rounded bg-[#062846] hover:bg-sky-500/30 border border-sky-400/25 text-[11px] font-mono text-cyan-200">Raiz</button>
+                            <button type="button" onclick="inserirLatexEditorMonitor(${idx}, '$x^{2}$')" class="px-2 py-0.5 rounded bg-[#062846] hover:bg-sky-500/30 border border-sky-400/25 text-[11px] font-mono text-cyan-200">Potência</button>
+                            <button type="button" onclick="inserirLatexEditorMonitor(${idx}, '$\\\\lim_{x \\\\to 0}$')" class="px-2 py-0.5 rounded bg-[#062846] hover:bg-sky-500/30 border border-sky-400/25 text-[11px] font-mono text-cyan-200">Limite</button>
+                            <button type="button" onclick="inserirLatexEditorMonitor(${idx}, '$\\\\int_{a}^{b} f(x)dx$')" class="px-2 py-0.5 rounded bg-[#062846] hover:bg-sky-500/30 border border-sky-400/25 text-[11px] font-mono text-cyan-200">Integral</button>
+                        </div>
+
+                        <textarea id="textareaEnunciadoMonitor_${idx}" rows="2" oninput="atualizarCampoQuestaoEditor(${idx}, 'enunciado', this.value)" placeholder="Digite o enunciado da questão (use $...$ para fórmulas matemáticas)..." class="w-full text-xs sm:text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white rounded-xl p-3 outline-none">${q.enunciado || ""}</textarea>
+
+                        <!-- Pré-visualização em tempo real do enunciado -->
+                        <div class="px-3 py-2 rounded-xl bg-[#021120] border border-white/10 text-xs text-sky-100/90">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300 block mb-0.5">Pré-visualização para o aluno:</span>
+                            <div id="previewEnunciadoMonitor_${idx}">${q.enunciado || "Pré-visualização do enunciado aparecerá aqui..."}</div>
+                        </div>
+
+                        ${blocoConfigTipo}
                     </div>
-                    <textarea rows="2" oninput="atualizarCampoQuestaoEditor(${idx}, 'enunciado', this.value)" placeholder="Enunciado da questão (aceita LaTeX entre $...$)..." class="w-full text-xs sm:text-sm bg-[#062846] border border-sky-400/30 text-white rounded-xl p-2.5 outline-none">${q.enunciado || ""}</textarea>
-                    ${q.tipo === "multipla_escolha" ? `
-                        <div class="space-y-1">
-                            <label class="block text-[11px] text-sky-300">Alternativas (uma por linha):</label>
-                            <textarea rows="3" oninput="atualizarOpcoesQuestaoEditor(${idx}, this.value)" class="w-full text-xs bg-[#062846] border border-sky-400/30 text-white rounded-xl p-2 outline-none">${(q.opcoes || []).join("\n")}</textarea>
-                        </div>
-                    ` : ""}
-                </div>
-            `).join("");
+                `;
+            }).join("");
+
+            renderizarKatexElemento(container);
         }
 
         async function salvarQuestoesMonitorServidor() {
@@ -2674,21 +2839,25 @@
             if (!mon || estadoApp.monitorAutenticadoId !== mon.id) return;
 
             const btn = document.getElementById("btnSalvarQuestoesMonitor");
+            const statusEl = document.getElementById("statusSalvamentoQuestoesMonitor");
             const orig = btn.innerHTML;
             btn.disabled = true;
-            btn.innerHTML = `<span>Salvando...</span>`;
+            btn.innerHTML = `<span>Salvando na planilha...</span>`;
 
-            const validas = estadoApp.questoesEditorTemp.filter(q => q.enunciado && q.enunciado.trim() !== "");
-            mon.questoes = validas;
-
-            const qtdQ = validas.length;
-            document.getElementById("labelQtdQuestoesBtn").textContent = qtdQ > 0
-                ? `${qtdQ} questão(ões) disponível(is)`
-                : "Enviar dúvida / diagnóstico ao monitor";
+            const validas = estadoApp.questoesEditorTemp
+                .filter(q => q.enunciado && q.enunciado.trim() !== "")
+                .map(q => ({
+                    id: q.id || ("q_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+                    tipo: q.tipo || "dissertativa",
+                    enunciado: q.enunciado.trim(),
+                    opcoes: q.tipo === "verdadeiro_falso"
+                        ? ["Verdadeiro", "Falso"]
+                        : (q.tipo === "multipla_escolha" ? (q.opcoes || []) : [])
+                }));
 
             try {
                 if (URL_API_SHEETS && !URL_API_SHEETS.includes("COLE_AQUI")) {
-                    await fetch(URL_API_SHEETS, {
+                    const resp = await fetch(URL_API_SHEETS, {
                         method: "POST",
                         body: JSON.stringify({
                             tipo: "salvar_questoes_monitoria",
@@ -2697,8 +2866,28 @@
                             questoes: validas
                         })
                     });
+                    const res = await resp.json();
+                    if (res.status !== "ok") {
+                        alert("Não foi possível salvar na planilha: " + (res.mensagem || res.status || "erro de permissão"));
+                        return;
+                    }
                 }
-                alert("Avaliação diagnóstica salva com sucesso!");
+
+                // Atualiza estado local e sincroniza
+                mon.questoes = validas;
+                estadoApp.questoesEditorTemp = JSON.parse(JSON.stringify(validas));
+                const qtdQ = validas.length;
+                document.getElementById("labelQtdQuestoesBtn").textContent = qtdQ > 0
+                    ? `${qtdQ} questão(ões) disponível(is)`
+                    : "Enviar dúvida / diagnóstico ao monitor";
+
+                if (statusEl) {
+                    statusEl.innerHTML = `<span class="text-emerald-400 font-bold">✓ ${qtdQ} questão(ões) salva(s) com sucesso na planilha!</span>`;
+                }
+                alert("Avaliação diagnóstica salva com sucesso na planilha!");
+                await carregarDadosDaPlanilha();
+            } catch (err) {
+                alert("Erro de conexão ao salvar as questões na planilha. Verifique sua internet e tente novamente.");
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = orig;
