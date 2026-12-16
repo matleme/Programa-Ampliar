@@ -812,7 +812,7 @@
                                     Monitorias Acadêmicas
                                 </h2>
                                 <span id="badgeCicloAtualMonitorias" class="px-2.5 py-0.5 rounded-full bg-sky-100 text-amp-medium text-[11px] font-bold">
-                                    Ciclo 2026/2
+                                    Ciclo 2026/54
                                 </span>
                             </div>
                             <p class="text-xs text-slate-500">
@@ -1725,9 +1725,9 @@
                         <input type="checkbox" id="toggleMonitoriasAnterioresAdmin" onchange="salvarConfigMonitoriasAdmin()" class="w-5 h-5 accent-cyan-400 cursor-pointer">
                     </div>
                     <div class="space-y-1 pt-2 border-t border-white/10">
-                        <label for="inputCicloAtualAdmin" class="block text-xs font-bold text-cyan-200">Ciclo / Módulo Atual Vigente (Ex: 2026/2)</label>
+                        <label for="inputCicloAtualAdmin" class="block text-xs font-bold text-cyan-200">Ciclo / Módulo Atual Vigente (Ex: 2026/51, 2026/52, 2026/53, 2026/54)</label>
                         <div class="flex gap-2">
-                            <input type="text" id="inputCicloAtualAdmin" placeholder="2026/2" class="flex-1 text-sm bg-[#041C32] border border-sky-400/30 text-white rounded-xl px-3 py-2 outline-none">
+                            <input type="text" id="inputCicloAtualAdmin" placeholder="2026/54" class="flex-1 text-sm bg-[#041C32] border border-sky-400/30 text-white rounded-xl px-3 py-2 outline-none">
                             <button type="button" onclick="salvarConfigMonitoriasAdmin()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#021120] font-bold text-xs">Salvar</button>
                         </div>
                     </div>
@@ -1822,7 +1822,7 @@
                 permissaoMidia: "equipe",
                 whatsappAtivo: "ligado",
                 exibirMonitoriasAnteriores: "ligado",
-                cicloAtual: "2026/2"
+                cicloAtual: "2026/54"
             },
             aulas: [
                 {
@@ -1830,7 +1830,7 @@
                     area: "matematica",
                     disciplina: "CÁLCULO E MODELAGEM",
                     titulo: "Taxas de Variação e Aplicações no Cotidiano",
-                    modulo: "2026/2",
+                    modulo: "2026/54",
                     descricao: "Como derivadas modelam fenômenos físicos, econômicos e biológicos.",
                     duracao: "42 min",
                     professor: "Prof. Matheus Leme",
@@ -1842,7 +1842,7 @@
                     area: "fisica",
                     disciplina: "MECÂNICA E ENERGIA",
                     titulo: "Conservação de Energia em Sistemas Reais",
-                    modulo: "2026/2",
+                    modulo: "2026/54",
                     descricao: "Análise experimental e matemática de sistemas conservativos e dissipativos.",
                     duracao: "38 min",
                     professor: "Profª. Larissa",
@@ -1854,7 +1854,7 @@
                 {
                     id: "MON_CALCULO_1",
                     areas: "matematica, fisica",
-                    anoModulo: "2026/2",
+                    anoModulo: "2026/54",
                     titulo: "Monitoria de Cálculo Diferencial e Integral I",
                     monitor: "Monitor Lucas Almeida",
                     diasHorarios: "Terças e Quintas, das 19h00 às 20h30",
@@ -2196,7 +2196,7 @@
             const gridAnteriores = document.getElementById("gridMonitoriasAnteriores");
             if (!area || !gridAtuais) return;
 
-            const cicloVigente = normalizarCiclo(estadoApp.config.cicloAtual || "2026/2").toLowerCase();
+            const cicloVigente = normalizarCiclo(estadoApp.config.cicloAtual || "2026/54").toLowerCase();
 
             // Filtra monitorias que pertencem à área atual (suporta múltiplas áreas separadas por vírgula)
             const daArea = estadoApp.monitorias.filter(m => parseAreasMonitoria(m.areas).includes(area));
@@ -3635,7 +3635,7 @@
                 document.getElementById("formLoginAdmin").classList.add("hidden");
                 document.getElementById("painelControlesAdmin").classList.remove("hidden");
                 document.getElementById("toggleMonitoriasAnterioresAdmin").checked = estadoApp.config.exibirMonitoriasAnteriores !== "desligado";
-                document.getElementById("inputCicloAtualAdmin").value = estadoApp.config.cicloAtual || "2026/2";
+                document.getElementById("inputCicloAtualAdmin").value = normalizarCiclo(estadoApp.config.cicloAtual) || "2026/54";
                 document.getElementById("toggleWhatsappAdmin").checked = estadoApp.config.whatsappAtivo !== "desligado";
                 document.getElementById("selectPermissaoMidiaAdmin").value = estadoApp.config.permissaoMidia || "equipe";
                 renderizarChat();
@@ -3646,7 +3646,7 @@
 
         async function salvarConfigMonitoriasAdmin() {
             const ativo = document.getElementById("toggleMonitoriasAnterioresAdmin").checked;
-            const cicloAtual = document.getElementById("inputCicloAtualAdmin").value.trim() || "2026/2";
+            const cicloAtual = document.getElementById("inputCicloAtualAdmin").value.trim() || "2026/54";
             estadoApp.config.exibirMonitoriasAnteriores = ativo ? "ligado" : "desligado";
             estadoApp.config.cicloAtual = cicloAtual;
             aplicarConfiguracoesGlobais();
