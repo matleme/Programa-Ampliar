@@ -2503,8 +2503,9 @@
                         return;
                     }
                 }
-                mostrarToast("Presença confirmada e registrada com sucesso na planilha da monitoria!", "sucesso");
-                alternarSecaoPopUpMonitoria("nenhum");
+                mostrarToast("Presença confirmada com sucesso!", "sucesso");
+                document.getElementById("formPresencaAluno").reset();
+                fecharModalPresencaAluno();
             } catch (err) {
                 mostrarToast("Não foi possível conectar ao servidor agora. Tente novamente em instantes.", "erro");
             } finally {
@@ -3822,31 +3823,22 @@
         // =====================================================================
         function abrirModalFeedback() {
             const m = document.getElementById("modalFeedback");
-            // Reseta seleção dos cartões de nota
-            document.getElementById("fbNotaFormato").value = "";
-            document.getElementById("fbNotaAprendizado").value = "";
-            document.querySelectorAll(".fb-card-nota").forEach(card => {
-                card.className = "fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer";
-                card.querySelector("span:first-child").className = "font-display font-extrabold text-base sm:text-lg text-white";
-                card.querySelector("span:last-child").className = "text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5";
-            });
+            if (!m) return;
 
-            // Preenche automaticamente se o aluno já estiver identificado
-            const chkAnonimo = document.getElementById("fbAnonimo");
             if (estadoApp.aluno) {
-                chkAnonimo.checked = false;
                 document.getElementById("fbNome").value = estadoApp.aluno.nome || "";
                 document.getElementById("fbRa").value = estadoApp.aluno.ra || "";
             } else {
-                chkAnonimo.checked = false;
                 document.getElementById("fbNome").value = "";
                 document.getElementById("fbRa").value = "";
             }
-            alternarModoAnonimoFeedback();
 
             if (estadoApp.cursoAtual && NOMES_AREAS[estadoApp.cursoAtual]) {
                 document.getElementById("fbCursoAluno").value = NOMES_AREAS[estadoApp.cursoAtual];
             }
+
+            document.getElementById("fbNotaGeral").value = "5";
+            document.getElementById("fbSugestoes").value = "";
 
             m.classList.remove("hidden");
             m.classList.add("flex");
@@ -3854,67 +3846,14 @@
 
         function fecharModalFeedback() {
             const m = document.getElementById("modalFeedback");
+            if (!m) return;
             m.classList.add("hidden");
             m.classList.remove("flex");
         }
 
-        function alternarModoAnonimoFeedback() {
-            const anonimo = document.getElementById("fbAnonimo").checked;
-            const campos = document.getElementById("fbCamposIdentificacao");
-            const inputNome = document.getElementById("fbNome");
-            const inputRa = document.getElementById("fbRa");
-            const textoId = document.getElementById("fbTextoIdentidade");
-            const iconeId = document.getElementById("fbIconeIdentidade");
-
-            if (anonimo) {
-                campos.classList.add("hidden");
-                inputNome.required = false;
-                inputRa.required = false;
-                iconeId.className = "ph-bold ph-detective text-lg";
-                textoId.innerHTML = `Enviando como <strong class="text-cyan-300">Estudante (Anônimo)</strong>`;
-            } else {
-                campos.classList.remove("hidden");
-                inputNome.required = true;
-                inputRa.required = true;
-                iconeId.className = "ph-bold ph-user-circle text-lg";
-                const nomeAtual = inputNome.value.trim();
-                textoId.innerHTML = nomeAtual
-                    ? `Enviando como <strong class="text-white">${escaparHTMLChat(nomeAtual)}</strong>`
-                    : `Enviando com <strong class="text-white">Identificação</strong>`;
-            }
-        }
-
-        function selecionarNotaFeedback(grupo, valor) {
-            const inputHidden = document.getElementById(`fbNota${grupo}`);
-            const container = document.getElementById(`grupoNota${grupo}`);
-            if (!inputHidden || !container) return;
-
-            inputHidden.value = String(valor);
-            container.querySelectorAll(".fb-card-nota").forEach(btn => {
-                const selecionado = Number(btn.dataset.nota) === Number(valor);
-                if (selecionado) {
-                    btn.className = "fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-cyan-400 border-2 border-cyan-200 text-center shadow-lg scale-[1.03] transition-all cursor-pointer";
-                    btn.querySelector("span:first-child").className = "font-display font-extrabold text-base sm:text-lg text-[#021120]";
-                    btn.querySelector("span:last-child").className = "text-[10px] sm:text-[11px] font-bold text-[#021120]/85 leading-tight mt-0.5";
-                } else {
-                    btn.className = "fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer";
-                    btn.querySelector("span:first-child").className = "font-display font-extrabold text-base sm:text-lg text-white";
-                    btn.querySelector("span:last-child").className = "text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5";
-                }
-            });
-        }
-
         async function enviarFeedbackPrograma(e) {
             e.preventDefault();
-            const notaFormato = document.getElementById("fbNotaFormato").value;
-            const notaAprendizado = document.getElementById("fbNotaAprendizado").value;
 
-            if (!notaFormato || !notaAprendizado) {
-                mostrarToast("Por favor, selecione uma nota de 1 a 5 nas perguntas 1 e 2.", "aviso");
-                return;
-            }
-
-            const anonimo = document.getElementById("fbAnonimo").checked;
             const btn = document.getElementById("btnEnviarFeedback");
             const htmlOriginal = btn.innerHTML;
             btn.disabled = true;
@@ -3927,18 +3866,15 @@
                         body: JSON.stringify({
                             tipo: "feedback",
                             dataHora: new Date().toLocaleString("pt-BR"),
-                            nome: anonimo ? "Anônimo" : document.getElementById("fbNome").value.trim(),
-                            ra: anonimo ? "Anônimo" : document.getElementById("fbRa").value.trim(),
+                            nome: document.getElementById("fbNome").value.trim(),
+                            ra: document.getElementById("fbRa").value.trim(),
                             cursoAluno: document.getElementById("fbCursoAluno").value,
-                            notaFormato,
-                            notaAprendizado,
-                            areaAvaliada: document.getElementById("fbDisciplinaEspecifica").value.trim() || "Geral",
+                            notaGeral: document.getElementById("fbNotaGeral").value,
                             melhorias: document.getElementById("fbSugestoes").value.trim()
                         })
                     });
                 }
                 mostrarToast("Avaliação registrada com sucesso! Obrigado pela contribuição.", "sucesso");
-                document.getElementById("fbDisciplinaEspecifica").value = "";
                 document.getElementById("fbSugestoes").value = "";
                 fecharModalFeedback();
             } catch (err) {
