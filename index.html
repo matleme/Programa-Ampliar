@@ -518,10 +518,10 @@
                             <span> Programa de Monitorias • UniCesumar</span>
                         </div>
                         <h1 class="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold tracking-tight text-amp-dark leading-[1.15]">
-                            Bem-vindo(a) ao <span class="text-transparent bg-clip-text bg-gradient-to-r from-amp-medium to-amp-vibrant">Programa Ampliar</span>
+                            Bem-vindo(a) ao<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-amp-medium to-amp-vibrant">Programa Ampliar</span>
                         </h1>
                         <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-lg">
-                            Selecione seu curso ou área de interesse para ampliar seus conhecimentos <br> Aproveite o CHAT para tirar dúvidas e conversar com seus colegas e monitores
+                            Selecione seu curso ou área de interesse para ampliar seus conhecimentos. Aproveite o CHAT para tirar dúvidas e conversar com seus colegas e monitores.
                         </p>
                     </div>
 
@@ -1107,12 +1107,12 @@
          MODAIS DO SISTEMA (EM AZUL MAIS ESCURO #041C32 / #062846)
     ====================================================================== -->
 
-    <!-- MODAL NOVO: POP-UP DA MONITORIA (CABEÇALHO ESCURO + CORPO MAIS CLARO E CONFORTÁVEL) -->
-    <div id="modalMonitoria" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-4 bg-[#020E1B]/85 backdrop-blur-md overflow-y-auto">
-        <div class="bg-[#0B3558] text-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-sky-300/30 my-auto max-h-[94dvh] flex flex-col">
+    <!-- MODAL NOVO: POP-UP DA MONITORIA (CABEÇALHO ESCURO + CORPO CLARO OFF-WHITE UX) -->
+    <div id="modalMonitoria" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-4 bg-[#020E1B]/75 backdrop-blur-md overflow-y-auto">
+        <div class="bg-[#F8FAFC] text-slate-800 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-200/90 my-auto max-h-[94dvh] flex flex-col">
             
-            <!-- Cabeçalho Azul Profundo (Contraste Superior) -->
-            <div class="bg-gradient-to-r from-[#021120] via-[#041C32] to-[#062846] px-5 sm:px-7 py-5 border-b border-sky-300/20 flex items-start justify-between gap-4 shrink-0">
+            <!-- Cabeçalho Azul Profundo (Identidade Institucional) -->
+            <div class="bg-gradient-to-r from-[#021120] via-[#041C32] to-[#062846] px-5 sm:px-7 py-5 border-b border-sky-900/30 flex items-start justify-between gap-4 shrink-0">
                 <div class="space-y-1.5 min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
                         <div id="monModalAreasBadges" class="flex flex-wrap items-center gap-1.5"></div>
@@ -1133,45 +1133,45 @@
                 </button>
             </div>
 
-            <!-- Corpo Rolável do Pop-up da Monitoria (Tom Azul Mais Claro e Luminoso) -->
-            <div class="p-5 sm:p-7 overflow-y-auto scrollbar-dark space-y-6 flex-1 bg-gradient-to-b from-[#0C395E] to-[#0E436E]">
+            <!-- Corpo Rolável do Pop-up da Monitoria (Tom Claro Off-White para Máxima Legibilidade) -->
+            <div class="p-5 sm:p-7 overflow-y-auto scrollbar-amp space-y-6 flex-1 bg-[#F8FAFC]">
                 
                 <!-- 1. Informações do Encontro e Link da Sala -->
-                <div class="rounded-2xl bg-[#134E7E]/90 border border-sky-300/30 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+                <div class="rounded-2xl bg-white border border-sky-200/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-soft">
                     <div class="space-y-1">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-200 flex items-center gap-1.5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amp-vibrant flex items-center gap-1.5">
                             <i class="ph-bold ph-calendar-check text-sm"></i> Dias e Horários dos Encontros
                         </span>
-                        <p id="monModalHorarios" class="text-sm sm:text-base font-semibold text-white">
+                        <p id="monModalHorarios" class="text-sm sm:text-base font-bold text-amp-dark">
                             Consulte o cronograma com o monitor
                         </p>
                     </div>
-                    <a id="monModalBtnSala" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-[#021120] font-display font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-lg transition-all shrink-0">
+                    <a id="monModalBtnSala" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-amp-vibrant hover:bg-sky-600 text-white font-display font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all shrink-0">
                         <i class="ph-bold ph-video-camera text-base"></i>
                         <span>Entrar na Sala ao Vivo</span>
                         <i class="ph-bold ph-arrow-up-right text-sm"></i>
                     </a>
                 </div>
 
-                <!-- 2. Ações Principais do Aluno (Cada botão abre seu próprio Pop-up Dedicado) -->
+                <!-- 2. Ações Principais do Aluno -->
                 <div id="monBlocoAcoesAluno" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <!-- Botão Assinar Lista de Presença -->
                     <button 
                         type="button" 
                         id="btnAbrirFormPresencaMonitoria"
                         onclick="abrirModalPresencaAluno()"
-                        class="hidden w-full p-4 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-[#021C14] font-display font-extrabold text-xs sm:text-sm items-center justify-between gap-3 shadow-lg transition-all cursor-pointer"
+                        class="hidden w-full p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-300 text-emerald-950 font-display font-extrabold text-xs sm:text-sm items-center justify-between gap-3 shadow-2xs transition-all cursor-pointer"
                     >
                         <div class="flex items-center gap-3 text-left">
-                            <span class="w-10 h-10 rounded-xl bg-black/15 flex items-center justify-center shrink-0">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-2xs">
                                 <i class="ph-bold ph-check-square-offset text-xl"></i>
                             </span>
                             <div>
-                                <div class="leading-tight">Assinar Lista de Presença</div>
-                                <div id="labelEncontroPresencaBtn" class="text-[11px] font-semibold opacity-85 mt-0.5">Encontro em andamento</div>
+                                <div class="leading-tight text-emerald-950">Assinar Lista de Presença</div>
+                                <div id="labelEncontroPresencaBtn" class="text-[11px] font-semibold text-emerald-700 mt-0.5">Encontro em andamento</div>
                             </div>
                         </div>
-                        <i class="ph-bold ph-arrow-up-right text-base shrink-0"></i>
+                        <i class="ph-bold ph-arrow-up-right text-base text-emerald-700 shrink-0"></i>
                     </button>
 
                     <!-- Botão Avaliação Diagnóstica -->
@@ -1179,34 +1179,34 @@
                         type="button" 
                         id="btnAbrirDiagnosticaMonitoria"
                         onclick="abrirModalDiagnosticaAluno()"
-                        class="w-full p-4 rounded-2xl bg-cyan-300 hover:bg-cyan-200 text-[#021120] font-display font-extrabold text-xs sm:text-sm flex items-center justify-between gap-3 shadow-lg transition-all cursor-pointer"
+                        class="w-full p-4 rounded-2xl bg-sky-50 hover:bg-sky-100/80 border border-sky-200 hover:border-amp-vibrant text-amp-dark font-display font-extrabold text-xs sm:text-sm flex items-center justify-between gap-3 shadow-2xs transition-all cursor-pointer"
                     >
                         <div class="flex items-center gap-3 text-left">
-                            <span class="w-10 h-10 rounded-xl bg-black/15 flex items-center justify-center shrink-0">
+                            <span class="w-10 h-10 rounded-xl bg-amp-vibrant text-white flex items-center justify-center shrink-0 shadow-2xs">
                                 <i class="ph-bold ph-exam text-xl"></i>
                             </span>
                             <div>
-                                <div class="leading-tight">Avaliação Diagnóstica</div>
-                                <div id="labelQtdQuestoesBtn" class="text-[11px] font-semibold opacity-85 mt-0.5">Responder questionário</div>
+                                <div class="leading-tight text-amp-dark">Avaliação Diagnóstica</div>
+                                <div id="labelQtdQuestoesBtn" class="text-[11px] font-semibold text-amp-medium mt-0.5">Responder questionário</div>
                             </div>
                         </div>
-                        <i class="ph-bold ph-arrow-up-right text-base shrink-0"></i>
+                        <i class="ph-bold ph-arrow-up-right text-base text-amp-vibrant shrink-0"></i>
                     </button>
                 </div>
 
                 <!-- 3. PÍLULAS DE CONTEÚDO (PLAYER EMBUTIDO NO PRÓPRIO POP-UP) -->
                 <div class="space-y-3.5">
                     <div class="flex items-center justify-between">
-                        <h4 class="font-display font-bold text-sm sm:text-base text-white flex items-center gap-2">
-                            <i class="ph-fill ph-youtube-logo text-rose-400 text-xl"></i>
+                        <h4 class="font-display font-bold text-sm sm:text-base text-amp-dark flex items-center gap-2">
+                            <i class="ph-fill ph-youtube-logo text-rose-500 text-xl"></i>
                             <span>Pílulas de Conteúdo em Vídeo</span>
                         </h4>
-                        <span id="contadorPilulasMonitoria" class="text-xs text-cyan-200 font-semibold">0 vídeos</span>
+                        <span id="contadorPilulasMonitoria" class="text-xs text-amp-medium bg-sky-100/80 px-2.5 py-0.5 rounded-full font-bold">0 vídeos</span>
                     </div>
 
                     <!-- Player Interno da Pílula Selecionada -->
-                    <div id="containerPlayerPilulaInterno" class="hidden rounded-2xl overflow-hidden bg-[#041C32] border border-cyan-300/40 shadow-xl">
-                        <div class="flex items-center justify-between px-4 py-2.5 bg-[#062846] border-b border-white/15">
+                    <div id="containerPlayerPilulaInterno" class="hidden rounded-2xl overflow-hidden bg-white border border-sky-200 shadow-lg">
+                        <div class="flex items-center justify-between px-4 py-2.5 bg-amp-dark border-b border-slate-200">
                             <span id="tituloPilulaEmExecucao" class="text-xs sm:text-sm font-bold text-cyan-200 truncate pr-3">Assistindo pílula...</span>
                             <button type="button" onclick="fecharPlayerPilulaInterno()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs text-white flex items-center gap-1 shrink-0">
                                 <i class="ph-bold ph-x"></i> Fechar vídeo
@@ -1221,30 +1221,30 @@
                 </div>
 
                 <!-- 4. BOTÃO DE ACESSO EXCLUSIVO DO MONITOR -->
-                <div class="pt-4 border-t border-sky-200/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex items-center gap-2 text-xs text-sky-100">
-                        <i class="ph-bold ph-shield-check text-cyan-300 text-base"></i>
+                <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 text-xs text-slate-600 font-medium">
+                        <i class="ph-bold ph-shield-check text-amp-vibrant text-base"></i>
                         <span>Área Exclusiva do Monitor Responsável</span>
                     </div>
                     <button 
                         type="button" 
                         id="btnAlternarAcessoMonitor"
                         onclick="abrirModalGestaoMonitor()"
-                        class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-cyan-400/25 border border-cyan-200/35 text-xs font-bold text-white inline-flex items-center gap-2 self-start sm:self-auto transition-all cursor-pointer"
+                        class="px-4 py-2.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-300 hover:border-amp-vibrant text-xs font-bold text-amp-dark inline-flex items-center gap-2 self-start sm:self-auto shadow-2xs transition-all cursor-pointer"
                     >
-                        <i class="ph-bold ph-key text-cyan-300"></i>
+                        <i class="ph-bold ph-key text-amp-vibrant"></i>
                         <span id="textoBtnAcessoMonitor">Gerenciar esta Monitoria</span>
-                        <i class="ph-bold ph-arrow-up-right text-xs text-cyan-300"></i>
+                        <i class="ph-bold ph-arrow-up-right text-xs text-amp-vibrant"></i>
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- NOVO POP-UP DEDICADO 1: LISTA DE PRESENÇA DO ALUNO -->
-    <div id="modalPresencaAluno" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-5 bg-[#010913]/85 backdrop-blur-md overflow-y-auto">
-        <div class="bg-[#0B3558] text-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-emerald-400/40 my-auto">
-            <div class="bg-gradient-to-r from-[#021120] to-[#064E3B] px-5 sm:px-6 py-4 border-b border-emerald-400/30 flex items-center justify-between gap-3">
+    <!-- POP-UP DEDICADO 1: LISTA DE PRESENÇA DO ALUNO (CORPO CLARO UX) -->
+    <div id="modalPresencaAluno" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-5 bg-[#010913]/80 backdrop-blur-md overflow-y-auto">
+        <div class="bg-[#F8FAFC] text-slate-800 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 my-auto">
+            <div class="bg-gradient-to-r from-[#021120] to-[#064E3B] px-5 sm:px-6 py-4 border-b border-emerald-900/30 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
                     <div class="w-10 h-10 rounded-xl bg-emerald-400/20 border border-emerald-300/40 text-emerald-300 flex items-center justify-center shrink-0">
                         <i class="ph-fill ph-clipboard-text text-xl"></i>
@@ -1259,19 +1259,19 @@
                 </button>
             </div>
 
-            <form onsubmit="enviarAssinaturaPresenca(event)" class="p-5 sm:p-6 space-y-4">
+            <form onsubmit="enviarAssinaturaPresenca(event)" class="p-5 sm:p-6 space-y-4 bg-[#F8FAFC]">
                 <div class="space-y-1">
-                    <label for="inputPresencaNome" class="block text-xs font-bold text-sky-100">Nome Completo <span class="text-rose-300">*</span></label>
-                    <input type="text" id="inputPresencaNome" required minlength="3" autocomplete="off" placeholder="Digite seu nome completo" class="w-full text-sm bg-[#041C32] border border-sky-300/35 focus:border-emerald-400 text-white placeholder-sky-200/45 rounded-xl px-3.5 py-2.5 outline-none">
+                    <label for="inputPresencaNome" class="block text-xs font-bold text-slate-700">Nome Completo <span class="text-rose-500">*</span></label>
+                    <input type="text" id="inputPresencaNome" required minlength="3" autocomplete="off" placeholder="Digite seu nome completo" class="w-full text-sm bg-white border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-800 placeholder-slate-400 rounded-xl px-3.5 py-2.5 outline-none">
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div class="space-y-1">
-                        <label for="inputPresencaRa" class="block text-xs font-bold text-sky-100">RA (Registro Acadêmico) <span class="text-rose-300">*</span></label>
-                        <input type="text" id="inputPresencaRa" required inputmode="numeric" autocomplete="off" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')" pattern="[0-9\-]{4,15}" placeholder="Ex: 21045892-5" class="w-full text-sm bg-[#041C32] border border-sky-300/35 focus:border-emerald-400 text-white placeholder-sky-200/45 rounded-xl px-3.5 py-2.5 outline-none">
+                        <label for="inputPresencaRa" class="block text-xs font-bold text-slate-700">RA (Registro Acadêmico) <span class="text-rose-500">*</span></label>
+                        <input type="text" id="inputPresencaRa" required inputmode="numeric" autocomplete="off" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')" pattern="[0-9\-]{4,15}" placeholder="Ex: 21045892-5" class="w-full text-sm bg-white border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-800 placeholder-slate-400 rounded-xl px-3.5 py-2.5 outline-none">
                     </div>
                     <div class="space-y-1">
-                        <label for="selectPresencaCurso" class="block text-xs font-bold text-sky-100">Seu Curso <span class="text-rose-300">*</span></label>
-                        <select id="selectPresencaCurso" required class="w-full text-sm bg-[#041C32] border border-sky-300/35 focus:border-emerald-400 text-white rounded-xl px-3.5 py-2.5 outline-none">
+                        <label for="selectPresencaCurso" class="block text-xs font-bold text-slate-700">Seu Curso <span class="text-rose-500">*</span></label>
+                        <select id="selectPresencaCurso" required class="w-full text-sm bg-white border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-800 rounded-xl px-3.5 py-2.5 outline-none">
                             <option value="" disabled selected>Selecione...</option>
                             <option value="Licenciatura em Matemática">Licenciatura em Matemática</option>
                             <option value="Licenciatura em Física">Licenciatura em Física</option>
@@ -1284,8 +1284,8 @@
                     </div>
                 </div>
                 <div class="pt-2 flex items-center justify-end gap-2.5">
-                    <button type="button" onclick="fecharModalPresencaAluno()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold text-white">Cancelar</button>
-                    <button type="submit" id="btnSubmitPresenca" class="px-5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#021C14] font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg">
+                    <button type="button" onclick="fecharModalPresencaAluno()" class="px-4 py-2.5 rounded-xl bg-slate-200/80 hover:bg-slate-200 text-xs font-bold text-slate-700">Cancelar</button>
+                    <button type="submit" id="btnSubmitPresenca" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md">
                         <i class="ph-bold ph-check-circle text-base"></i>
                         <span>Confirmar Presença</span>
                     </button>
@@ -1294,10 +1294,10 @@
         </div>
     </div>
 
-    <!-- NOVO POP-UP DEDICADO 2: AVALIAÇÃO DIAGNÓSTICA DO ALUNO -->
-    <div id="modalDiagnosticaAluno" class="fixed inset-0 z-[60] hidden items-center justify-center p-2.5 sm:p-5 bg-[#010913]/85 backdrop-blur-md overflow-y-auto">
-        <div class="bg-[#0B3558] text-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-cyan-300/40 my-auto max-h-[92dvh] flex flex-col">
-            <div class="bg-gradient-to-r from-[#021120] via-[#041C32] to-[#0B4F7A] px-5 sm:px-6 py-4 border-b border-cyan-300/25 flex items-center justify-between gap-3 shrink-0">
+    <!-- POP-UP DEDICADO 2: AVALIAÇÃO DIAGNÓSTICA DO ALUNO (CORPO CLARO UX) -->
+    <div id="modalDiagnosticaAluno" class="fixed inset-0 z-[60] hidden items-center justify-center p-2.5 sm:p-5 bg-[#010913]/80 backdrop-blur-md overflow-y-auto">
+        <div class="bg-[#F8FAFC] text-slate-800 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto max-h-[92dvh] flex flex-col">
+            <div class="bg-gradient-to-r from-[#021120] via-[#041C32] to-[#0B4F7A] px-5 sm:px-6 py-4 border-b border-sky-900/30 flex items-center justify-between gap-3 shrink-0">
                 <div class="flex items-center gap-3 min-w-0">
                     <div class="w-10 h-10 rounded-xl bg-cyan-400/20 border border-cyan-300/40 text-cyan-300 flex items-center justify-center shrink-0">
                         <i class="ph-fill ph-exam text-xl"></i>
@@ -1312,19 +1312,19 @@
                 </button>
             </div>
 
-            <form id="formDiagnosticaAluno" onsubmit="enviarDiagnosticaMonitoria(event)" class="p-5 sm:p-6 overflow-y-auto scrollbar-dark space-y-4 flex-1">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#134E7E]/80 p-3.5 rounded-2xl border border-sky-300/25">
+            <form id="formDiagnosticaAluno" onsubmit="enviarDiagnosticaMonitoria(event)" class="p-5 sm:p-6 overflow-y-auto scrollbar-amp space-y-4 flex-1 bg-[#F8FAFC]">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white p-3.5 rounded-2xl border border-sky-200/80 shadow-2xs">
                     <div class="space-y-1">
-                        <label for="inputDiagNome" class="block text-[11px] font-bold text-sky-100">Nome Completo <span class="text-rose-300">*</span></label>
-                        <input type="text" id="inputDiagNome" required minlength="3" autocomplete="off" placeholder="Seu nome completo" class="w-full text-xs sm:text-sm bg-[#041C32] border border-sky-300/35 focus:border-cyan-300 text-white placeholder-sky-200/45 rounded-xl px-3 py-2 outline-none">
+                        <label for="inputDiagNome" class="block text-[11px] font-bold text-slate-700">Nome Completo <span class="text-rose-500">*</span></label>
+                        <input type="text" id="inputDiagNome" required minlength="3" autocomplete="off" placeholder="Seu nome completo" class="w-full text-xs sm:text-sm bg-slate-50 focus:bg-white border border-slate-300 focus:border-amp-vibrant text-slate-800 placeholder-slate-400 rounded-xl px-3 py-2 outline-none">
                     </div>
                     <div class="space-y-1">
-                        <label for="inputDiagRa" class="block text-[11px] font-bold text-sky-100">RA <span class="text-rose-300">*</span></label>
-                        <input type="text" id="inputDiagRa" required inputmode="numeric" autocomplete="off" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')" pattern="[0-9\-]{4,15}" placeholder="Ex: 21045892-5" class="w-full text-xs sm:text-sm bg-[#041C32] border border-sky-300/35 focus:border-cyan-300 text-white placeholder-sky-200/45 rounded-xl px-3 py-2 outline-none">
+                        <label for="inputDiagRa" class="block text-[11px] font-bold text-slate-700">RA <span class="text-rose-500">*</span></label>
+                        <input type="text" id="inputDiagRa" required inputmode="numeric" autocomplete="off" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')" pattern="[0-9\-]{4,15}" placeholder="Ex: 21045892-5" class="w-full text-xs sm:text-sm bg-slate-50 focus:bg-white border border-slate-300 focus:border-amp-vibrant text-slate-800 placeholder-slate-400 rounded-xl px-3 py-2 outline-none">
                     </div>
                     <div class="space-y-1">
-                        <label for="selectDiagCurso" class="block text-[11px] font-bold text-sky-100">Seu Curso <span class="text-rose-300">*</span></label>
-                        <select id="selectDiagCurso" required class="w-full text-xs sm:text-sm bg-[#041C32] border border-sky-300/35 focus:border-cyan-300 text-white rounded-xl px-3 py-2 outline-none">
+                        <label for="selectDiagCurso" class="block text-[11px] font-bold text-slate-700">Seu Curso <span class="text-rose-500">*</span></label>
+                        <select id="selectDiagCurso" required class="w-full text-xs sm:text-sm bg-slate-50 focus:bg-white border border-slate-300 focus:border-amp-vibrant text-slate-800 rounded-xl px-3 py-2 outline-none">
                             <option value="" disabled selected>Selecione...</option>
                             <option value="Licenciatura em Matemática">Licenciatura em Matemática</option>
                             <option value="Licenciatura em Física">Licenciatura em Física</option>
@@ -1339,9 +1339,9 @@
 
                 <div id="listaQuestoesDiagnosticaAluno" class="space-y-4"></div>
 
-                <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-white/15">
-                    <button type="button" onclick="fecharModalDiagnosticaAluno()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold text-white">Cancelar</button>
-                    <button type="submit" id="btnSubmitDiagnostica" class="px-5 py-2.5 rounded-xl bg-cyan-300 hover:bg-cyan-200 text-[#021120] font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg">
+                <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-slate-200">
+                    <button type="button" onclick="fecharModalDiagnosticaAluno()" class="px-4 py-2.5 rounded-xl bg-slate-200/80 hover:bg-slate-200 text-xs font-bold text-slate-700">Cancelar</button>
+                    <button type="submit" id="btnSubmitDiagnostica" class="px-5 py-2.5 rounded-xl bg-amp-vibrant hover:bg-sky-600 text-white font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md">
                         <i class="ph-bold ph-paper-plane-right text-base"></i>
                         <span>Enviar Avaliação Diagnóstica</span>
                     </button>
@@ -1350,12 +1350,12 @@
         </div>
     </div>
 
-    <!-- NOVO MODAL EXCLUSIVO DO MONITOR (POP-UP DEDICADO COM MELHOR UX) -->
-    <div id="modalGestaoMonitor" class="fixed inset-0 z-[60] hidden items-center justify-center p-2.5 sm:p-5 bg-[#010913]/90 backdrop-blur-md overflow-y-auto">
-        <div class="bg-[#041C32] text-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-cyan-400/35 my-auto max-h-[94dvh] flex flex-col">
+    <!-- MODAL EXCLUSIVO DO MONITOR (CORPO CLARO UX) -->
+    <div id="modalGestaoMonitor" class="fixed inset-0 z-[60] hidden items-center justify-center p-2.5 sm:p-5 bg-[#010913]/85 backdrop-blur-md overflow-y-auto">
+        <div class="bg-[#F8FAFC] text-slate-800 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto max-h-[94dvh] flex flex-col">
             
             <!-- Cabeçalho do Pop-up Exclusivo do Monitor -->
-            <div class="bg-gradient-to-r from-[#021120] via-[#062846] to-[#0B4F7A] px-5 sm:px-7 py-5 border-b border-cyan-400/25 flex items-center justify-between gap-4 shrink-0">
+            <div class="bg-gradient-to-r from-[#021120] via-[#062846] to-[#0B4F7A] px-5 sm:px-7 py-5 border-b border-sky-900/30 flex items-center justify-between gap-4 shrink-0">
                 <div class="flex items-center gap-3.5 min-w-0">
                     <div class="w-11 h-11 rounded-2xl bg-cyan-400/20 border border-cyan-300/40 text-cyan-300 flex items-center justify-center shrink-0">
                         <i class="ph-bold ph-chalkboard-teacher text-2xl"></i>
@@ -1373,25 +1373,25 @@
             </div>
 
             <!-- Corpo Rolável do Pop-up do Monitor -->
-            <div class="p-5 sm:p-7 overflow-y-auto scrollbar-dark space-y-6 flex-1">
+            <div class="p-5 sm:p-7 overflow-y-auto scrollbar-amp space-y-6 flex-1 bg-[#F8FAFC]">
                 
                 <!-- Etapa 1: Login do Monitor -->
-                <form id="formLoginMonitorIndividual" onsubmit="autenticarMonitorIndividual(event)" class="rounded-2xl bg-[#062846] border border-sky-400/30 p-5 sm:p-6 space-y-4 max-w-md mx-auto my-4">
+                <form id="formLoginMonitorIndividual" onsubmit="autenticarMonitorIndividual(event)" class="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 space-y-4 max-w-md mx-auto my-4 shadow-soft">
                     <div class="text-center space-y-1">
-                        <div class="w-12 h-12 rounded-2xl bg-cyan-400/15 border border-cyan-300/30 text-cyan-300 flex items-center justify-center mx-auto mb-2">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-200 text-amp-vibrant flex items-center justify-center mx-auto mb-2">
                             <i class="ph-bold ph-lock-key text-2xl"></i>
                         </div>
-                        <h4 class="font-display font-bold text-base sm:text-lg text-white">Autenticação do Monitor</h4>
-                        <p class="text-xs text-sky-200/80">Digite a senha exclusiva cadastrada para esta monitoria para liberar a lista de presença e o editor de questões.</p>
+                        <h4 class="font-display font-bold text-base sm:text-lg text-amp-dark">Autenticação do Monitor</h4>
+                        <p class="text-xs text-slate-500">Digite a senha exclusiva cadastrada para esta monitoria para liberar a lista de presença e o editor de questões.</p>
                     </div>
                     <div class="space-y-1.5">
-                        <label for="inputSenhaMonitorIndividual" class="block text-xs font-bold text-sky-100">Senha da Monitoria</label>
-                        <input type="password" id="inputSenhaMonitorIndividual" required placeholder="Digite sua senha..." class="w-full text-sm bg-[#041C32] border border-sky-400/35 focus:border-cyan-300 text-white rounded-xl px-4 py-3 outline-none">
-                        <p id="erroLoginMonitorIndividual" class="hidden text-xs text-rose-400 font-semibold pt-1">Senha incorreta para esta monitoria.</p>
+                        <label for="inputSenhaMonitorIndividual" class="block text-xs font-bold text-slate-700">Senha da Monitoria</label>
+                        <input type="password" id="inputSenhaMonitorIndividual" required placeholder="Digite sua senha..." class="w-full text-sm bg-slate-50 focus:bg-white border border-slate-300 focus:border-amp-vibrant text-slate-800 rounded-xl px-4 py-3 outline-none">
+                        <p id="erroLoginMonitorIndividual" class="hidden text-xs text-rose-600 font-semibold pt-1">Senha incorreta para esta monitoria.</p>
                     </div>
                     <div class="flex items-center justify-end gap-2.5 pt-1">
-                        <button type="button" onclick="fecharModalGestaoMonitor()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-sky-100">Cancelar</button>
-                        <button type="submit" id="btnEntrarMonitorIndividual" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#021120] font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg">
+                        <button type="button" onclick="fecharModalGestaoMonitor()" class="px-4 py-2.5 rounded-xl bg-slate-200/80 hover:bg-slate-200 text-xs font-bold text-slate-700">Cancelar</button>
+                        <button type="submit" id="btnEntrarMonitorIndividual" class="px-5 py-2.5 rounded-xl bg-amp-vibrant hover:bg-sky-600 text-white font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md">
                             <i class="ph-bold ph-lock-open"></i>
                             <span>Acessar Painel</span>
                         </button>
@@ -1400,23 +1400,23 @@
 
                 <!-- Etapa 2: Painel Completo do Monitor Autenticado -->
                 <div id="painelGestaoMonitorAutenticado" class="hidden space-y-6">
-                    <div class="flex flex-wrap items-center justify-between gap-2 bg-[#021120] px-4 py-3 rounded-xl border border-cyan-400/25">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 px-4 py-3 rounded-xl border border-emerald-200">
                         <div class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span class="text-xs font-extrabold text-cyan-200 uppercase tracking-wide">Sessão do Monitor Ativa</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="text-xs font-extrabold text-emerald-900 uppercase tracking-wide">Sessão do Monitor Ativa</span>
                         </div>
-                        <button type="button" onclick="sairModoMonitorIndividual()" class="text-xs text-rose-300 hover:text-rose-200 font-semibold underline">Bloquear e sair</button>
+                        <button type="button" onclick="sairModoMonitorIndividual()" class="text-xs text-rose-600 hover:text-rose-700 font-bold underline">Bloquear e sair</button>
                     </div>
 
                     <!-- Bloco A: Controle da Lista de Presença -->
-                    <div class="rounded-2xl bg-[#062846] border border-sky-400/25 p-5 space-y-4">
+                    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-4 shadow-2xs">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
-                                <h4 class="font-display font-bold text-base text-white flex items-center gap-2">
-                                    <i class="ph-bold ph-clipboard-text text-emerald-400 text-lg"></i>
+                                <h4 class="font-display font-bold text-base text-amp-dark flex items-center gap-2">
+                                    <i class="ph-bold ph-clipboard-text text-emerald-600 text-lg"></i>
                                     <span>1. Controle da Lista de Presença</span>
                                 </h4>
-                                <p class="text-xs text-sky-200/80 mt-0.5">Ative durante o encontro ao vivo para liberar a assinatura dos estudantes.</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Ative durante o encontro ao vivo para liberar a assinatura dos estudantes.</p>
                             </div>
                             <button 
                                 type="button" 
@@ -1429,35 +1429,35 @@
                             </button>
                         </div>
                         <div class="space-y-1.5">
-                            <label for="inputEncontroTemaMonitor" class="block text-xs font-bold text-sky-200">Identificação / Tema do Encontro de Hoje (opcional)</label>
-                            <input type="text" id="inputEncontroTemaMonitor" placeholder="Ex: Encontro 03 - Resolução de Listas de Limites" class="w-full text-xs sm:text-sm bg-[#041C32] border border-sky-400/30 focus:border-emerald-400 text-white rounded-xl px-3.5 py-2.5 outline-none">
+                            <label for="inputEncontroTemaMonitor" class="block text-xs font-bold text-slate-700">Identificação / Tema do Encontro de Hoje (opcional)</label>
+                            <input type="text" id="inputEncontroTemaMonitor" placeholder="Ex: Encontro 03 - Resolução de Listas de Limites" class="w-full text-xs sm:text-sm bg-slate-50 focus:bg-white border border-slate-300 focus:border-emerald-500 text-slate-800 rounded-xl px-3.5 py-2.5 outline-none">
                         </div>
                     </div>
 
                     <!-- Bloco B: Editor Completo de Questões da Avaliação Diagnóstica -->
-                    <div class="rounded-2xl bg-[#062846] border border-sky-400/25 p-5 space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+                    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-4 shadow-2xs">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3.5">
                             <div>
-                                <h4 class="font-display font-bold text-base text-white flex items-center gap-2">
-                                    <i class="ph-bold ph-exam text-cyan-300 text-lg"></i>
+                                <h4 class="font-display font-bold text-base text-amp-dark flex items-center gap-2">
+                                    <i class="ph-bold ph-exam text-amp-vibrant text-lg"></i>
                                     <span>2. Questões da Avaliação Diagnóstica</span>
                                 </h4>
-                                <p class="text-xs text-sky-200/80 mt-0.5">
-                                    Aceita fórmulas em LaTeX entre cifrões (ex: <code class="bg-black/30 px-1.5 py-0.5 rounded text-cyan-200">$\int_0^1 x^2 dx$</code>).
+                                <p class="text-xs text-slate-500 mt-0.5">
+                                    Aceita fórmulas em LaTeX entre cifrões (ex: <code class="bg-sky-50 border border-sky-200 px-1.5 py-0.5 rounded text-amp-medium">$\int_0^1 x^2 dx$</code>).
                                 </p>
                             </div>
-                            <button type="button" onclick="adicionarQuestaoEditorMonitor()" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#021120] font-display font-extrabold text-xs inline-flex items-center gap-1.5 self-start sm:self-auto shadow-md shrink-0">
+                            <button type="button" onclick="adicionarQuestaoEditorMonitor()" class="px-4 py-2.5 rounded-xl bg-amp-vibrant hover:bg-sky-600 text-white font-display font-extrabold text-xs inline-flex items-center gap-1.5 self-start sm:self-auto shadow-md shrink-0">
                                 <i class="ph-bold ph-plus-circle text-base"></i> Adicionar Questão
                             </button>
                         </div>
 
                         <div id="listaEditorQuestoesMonitor" class="space-y-4"></div>
 
-                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-white/10">
-                            <span id="statusSalvamentoQuestoesMonitor" class="text-xs text-sky-300/80">
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-200">
+                            <span id="statusSalvamentoQuestoesMonitor" class="text-xs text-slate-500">
                                 Clique em salvar para gravar as questões na planilha.
                             </span>
-                            <button type="button" id="btnSalvarQuestoesMonitor" onclick="salvarQuestoesMonitorServidor()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#021C14] font-display font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-lg">
+                            <button type="button" id="btnSalvarQuestoesMonitor" onclick="salvarQuestoesMonitorServidor()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-md">
                                 <i class="ph-bold ph-floppy-disk text-base"></i>
                                 <span>Salvar Avaliação Diagnóstica</span>
                             </button>
@@ -1468,10 +1468,10 @@
         </div>
     </div>
 
-    <!-- MODAL DE IDENTIFICAÇÃO DO ESTUDANTE (AZUL ESCURO) -->
-    <div id="modalIdentificacao" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#020E1B]/80 backdrop-blur-sm">
-        <div class="bg-[#041C32] text-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-sky-400/25">
-            <div class="bg-gradient-to-r from-[#021120] to-[#083863] p-6 border-b border-sky-400/20 flex items-center justify-between">
+    <!-- MODAL DE IDENTIFICAÇÃO DO ESTUDANTE (CORPO CLARO UX) -->
+    <div id="modalIdentificacao" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#020E1B]/75 backdrop-blur-sm">
+        <div class="bg-[#F8FAFC] text-slate-800 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-gradient-to-r from-[#021120] to-[#083863] p-6 border-b border-sky-900/30 flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-cyan-400/15 border border-cyan-300/30 text-cyan-300 flex items-center justify-center">
                         <i class="ph-bold ph-identification-card text-xl"></i>
@@ -1486,18 +1486,18 @@
                 </button>
             </div>
 
-            <form onsubmit="confirmarIdentificacaoAluno(event)" class="p-6 space-y-4">
+            <form onsubmit="confirmarIdentificacaoAluno(event)" class="p-6 space-y-4 bg-[#F8FAFC]">
                 <div class="space-y-1">
-                    <label for="inputAlunoNome" class="block text-xs font-bold text-sky-100">Nome Completo <span class="text-rose-400">*</span></label>
-                    <input type="text" id="inputAlunoNome" required minlength="3" placeholder="Ex: Matheus Henrique" class="w-full text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white placeholder-sky-300/40 rounded-xl px-3.5 py-2.5 outline-none">
+                    <label for="inputAlunoNome" class="block text-xs font-bold text-slate-700">Nome Completo <span class="text-rose-500">*</span></label>
+                    <input type="text" id="inputAlunoNome" required minlength="3" placeholder="Ex: Matheus Henrique" class="w-full text-sm bg-white border border-slate-300 focus:border-amp-vibrant focus:ring-2 focus:ring-sky-500/20 text-slate-800 placeholder-slate-400 rounded-xl px-3.5 py-2.5 outline-none">
                 </div>
                 <div class="space-y-1">
-                    <label for="inputAlunoRa" class="block text-xs font-bold text-sky-100">RA (Registro Acadêmico) <span class="text-rose-400">*</span></label>
-                    <input type="text" id="inputAlunoRa" required inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')" pattern="[0-9\-]{4,15}" placeholder="Ex: 21045892-5" class="w-full text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white placeholder-sky-300/40 rounded-xl px-3.5 py-2.5 outline-none">
+                    <label for="inputAlunoRa" class="block text-xs font-bold text-slate-700">RA (Registro Acadêmico) <span class="text-rose-500">*</span></label>
+                    <input type="text" id="inputAlunoRa" required inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')" pattern="[0-9\-]{4,15}" placeholder="Ex: 21045892-5" class="w-full text-sm bg-white border border-slate-300 focus:border-amp-vibrant focus:ring-2 focus:ring-sky-500/20 text-slate-800 placeholder-slate-400 rounded-xl px-3.5 py-2.5 outline-none">
                 </div>
                 <div class="space-y-1">
-                    <label for="selectAlunoCurso" class="block text-xs font-bold text-sky-100">Curso Matriculado <span class="text-rose-400">*</span></label>
-                    <select id="selectAlunoCurso" required class="w-full text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white rounded-xl px-3.5 py-2.5 outline-none">
+                    <label for="selectAlunoCurso" class="block text-xs font-bold text-slate-700">Curso Matriculado <span class="text-rose-500">*</span></label>
+                    <select id="selectAlunoCurso" required class="w-full text-sm bg-white border border-slate-300 focus:border-amp-vibrant focus:ring-2 focus:ring-sky-500/20 text-slate-800 rounded-xl px-3.5 py-2.5 outline-none">
                         <option value="" disabled selected>Selecione seu curso...</option>
                         <option value="Licenciatura em Matemática">Licenciatura em Matemática</option>
                         <option value="Licenciatura em Física">Licenciatura em Física</option>
@@ -1509,8 +1509,8 @@
                     </select>
                 </div>
                 <div class="pt-2 flex items-center justify-end gap-2.5">
-                    <button type="button" onclick="fecharModalIdentificacao()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-sky-100">Cancelar</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#021120] font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg">
+                    <button type="button" onclick="fecharModalIdentificacao()" class="px-4 py-2.5 rounded-xl bg-slate-200/80 hover:bg-slate-200 text-xs font-bold text-slate-700">Cancelar</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-amp-vibrant hover:bg-sky-600 text-white font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md">
                         <span>Acessar Conteúdos</span>
                         <i class="ph-bold ph-arrow-right"></i>
                     </button>
@@ -1519,10 +1519,10 @@
         </div>
     </div>
 
-    <!-- MODAL PLAYER DE VIDEOAULA (AZUL ESCURO) -->
-    <div id="modalPlayer" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-4 bg-[#020E1B]/85 backdrop-blur-md overflow-y-auto">
-        <div class="bg-[#041C32] text-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-sky-400/25 my-auto max-h-[94dvh] flex flex-col">
-            <div class="bg-gradient-to-r from-[#021120] to-[#062846] px-5 py-4 border-b border-sky-400/20 flex items-center justify-between gap-4 shrink-0">
+    <!-- MODAL PLAYER DE VIDEOAULA (CORPO CLARO UX) -->
+    <div id="modalPlayer" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-4 bg-[#020E1B]/80 backdrop-blur-md overflow-y-auto">
+        <div class="bg-[#F8FAFC] text-slate-800 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto max-h-[94dvh] flex flex-col">
+            <div class="bg-gradient-to-r from-[#021120] to-[#062846] px-5 py-4 border-b border-sky-900/30 flex items-center justify-between gap-4 shrink-0">
                 <div class="min-w-0">
                     <div class="flex items-center gap-2 mb-1">
                         <span id="modalDisciplina" class="px-2.5 py-0.5 rounded-md bg-cyan-400/20 text-cyan-200 text-[10px] font-bold uppercase tracking-wider">DISCIPLINA</span>
@@ -1535,18 +1535,18 @@
                 </button>
             </div>
 
-            <div class="overflow-y-auto scrollbar-dark p-5 space-y-5 flex-1">
-                <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-sky-400/20 shadow-xl">
+            <div class="overflow-y-auto scrollbar-amp p-5 space-y-5 flex-1 bg-[#F8FAFC]">
+                <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-slate-200 shadow-lg">
                     <iframe id="youtubeIframe" class="w-full h-full" src="" title="Videoaula Programa Ampliar" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
 
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#062846] p-4 rounded-2xl border border-sky-400/20">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
                     <div class="space-y-1">
-                        <p id="modalProfessor" class="text-xs font-bold text-cyan-300">Professor(a)</p>
-                        <p id="modalDescricao" class="text-xs sm:text-sm text-sky-100/90">Descrição da atividade.</p>
+                        <p id="modalProfessor" class="text-xs font-bold text-amp-vibrant">Professor(a)</p>
+                        <p id="modalDescricao" class="text-xs sm:text-sm text-slate-600">Descrição da atividade.</p>
                     </div>
                     <div class="flex items-center gap-2.5 shrink-0">
-                        <a id="modalBtnPdf" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#021120] font-bold text-xs items-center gap-1.5">
+                        <a id="modalBtnPdf" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2.5 rounded-xl bg-amp-vibrant hover:bg-sky-600 text-white font-bold text-xs items-center gap-1.5 shadow-2xs">
                             <i class="ph-bold ph-file-pdf text-base"></i> Material PDF
                         </a>
                     </div>
@@ -1554,145 +1554,63 @@
 
                 <!-- Avaliação por Estrelas + Bloco de Notas -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="bg-[#062846] p-4 rounded-2xl border border-sky-400/20 space-y-2">
-                        <span class="text-xs font-bold text-sky-200 block">Avalie esta atividade:</span>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-2 shadow-2xs">
+                        <span class="text-xs font-bold text-amp-dark block">Avalie esta atividade:</span>
                         <div id="containerEstrelasAula" class="flex items-center gap-1.5">
-                            <button type="button" onclick="avaliarAulaAtual(1)" data-star="1" class="star-btn text-2xl text-slate-400 hover:text-amber-400 transition-colors"><i class="ph-fill ph-star"></i></button>
-                            <button type="button" onclick="avaliarAulaAtual(2)" data-star="2" class="star-btn text-2xl text-slate-400 hover:text-amber-400 transition-colors"><i class="ph-fill ph-star"></i></button>
-                            <button type="button" onclick="avaliarAulaAtual(3)" data-star="3" class="star-btn text-2xl text-slate-400 hover:text-amber-400 transition-colors"><i class="ph-fill ph-star"></i></button>
-                            <button type="button" onclick="avaliarAulaAtual(4)" data-star="4" class="star-btn text-2xl text-slate-400 hover:text-amber-400 transition-colors"><i class="ph-fill ph-star"></i></button>
-                            <button type="button" onclick="avaliarAulaAtual(5)" data-star="5" class="star-btn text-2xl text-slate-400 hover:text-amber-400 transition-colors"><i class="ph-fill ph-star"></i></button>
+                            <button type="button" onclick="avaliarAulaAtual(1)" data-star="1" class="star-btn text-2xl text-slate-300 hover:text-amber-400 transition-colors"><i class="ph-fill ph-star"></i></button>
+                            <button type="button" onclick="avaliarAulaAtual(2)" data-star="2" class="star-btn text-2xl text-slate-300 hover:text-amber-400 transition-colors"><i class="ph-fill ph-star"></i></button>
+                            <button type="button" onclick="avaliarAulaAtual(3)" data-star="3" class="star-btn text-2xl text-slate-300 hover:text-amber-400 transition-colors"><i class="ph-fill ph-star"></i></button>
+                            <button type="button" onclick="avaliarAulaAtual(4)" data-star="4" class="star-btn text-2xl text-slate-300 hover:text-amber-400 transition-colors"><i class="ph-fill ph-star"></i></button>
+                            <button type="button" onclick="avaliarAulaAtual(5)" data-star="5" class="star-btn text-2xl text-slate-300 hover:text-amber-400 transition-colors"><i class="ph-fill ph-star"></i></button>
                         </div>
-                        <p id="statusAvaliacaoAula" class="text-[11px] text-sky-300/80">Clique nas estrelas para registrar sua nota.</p>
+                        <p id="statusAvaliacaoAula" class="text-[11px] text-slate-500">Clique nas estrelas para registrar sua nota.</p>
                     </div>
 
-                    <div class="bg-[#062846] p-4 rounded-2xl border border-sky-400/20 space-y-2">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-2 shadow-2xs">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-sky-200">Suas anotações desta aula (salvas no navegador):</span>
-                            <span id="statusNotaSalva" class="text-[10px] text-emerald-400 opacity-0 transition-opacity font-bold">Salvo!</span>
+                            <span class="text-xs font-bold text-amp-dark">Suas anotações desta aula (salvas no navegador):</span>
+                            <span id="statusNotaSalva" class="text-[10px] text-emerald-600 opacity-0 transition-opacity font-bold">Salvo!</span>
                         </div>
-                        <textarea id="areaAnotacoesAula" rows="2" oninput="salvarAnotacaoAula()" placeholder="Escreva fórmulas, insights ou lembretes..." class="w-full text-xs bg-[#041C32] border border-sky-400/30 focus:border-cyan-300 text-white rounded-xl p-2.5 outline-none resize-none"></textarea>
+                        <textarea id="areaAnotacoesAula" rows="2" oninput="salvarAnotacaoAula()" placeholder="Escreva fórmulas, insights ou lembretes..." class="w-full text-xs bg-slate-50 focus:bg-white border border-slate-300 focus:border-amp-vibrant text-slate-800 rounded-xl p-2.5 outline-none resize-none"></textarea>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL DE FEEDBACK GERAL (ESTILO CARTÕES DE NOTA + OPÇÃO ANÔNIMA + CORES ORIGINAIS) -->
-    <div id="modalFeedback" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-[#020E1B]/80 backdrop-blur-sm overflow-y-auto">
-        <div class="bg-[#041C32] text-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-sky-400/25 my-auto max-h-[94dvh] flex flex-col">
-            <div class="bg-gradient-to-r from-[#021120] to-[#083863] p-5 sm:p-6 border-b border-sky-400/20 flex items-center justify-between shrink-0">
+    <!-- MODAL DE FEEDBACK GERAL (CORPO CLARO UX) -->
+    <div id="modalFeedback" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#020E1B]/75 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-[#F8FAFC] text-slate-800 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 my-auto">
+            <div class="bg-gradient-to-r from-[#021120] to-[#083863] p-6 border-b border-sky-900/30 flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-400/15 border border-cyan-300/25 text-cyan-300 flex items-center justify-center shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-400/15 text-cyan-300 flex items-center justify-center">
                         <i class="ph-fill ph-chat-teardrop-text text-xl"></i>
                     </div>
                     <div>
-                        <h3 class="font-display font-bold text-base sm:text-lg text-white">Avalie sua experiência no Programa Ampliar</h3>
-                        <p class="text-xs text-sky-200/85">Sua opinião ajudará a aprimorar nossas trilhas e monitorias</p>
+                        <h3 class="font-display font-bold text-lg text-white">Avalie o Programa Ampliar</h3>
+                        <p class="text-xs text-sky-200/85">Sua opinião fortalece nossas trilhas e monitorias</p>
                     </div>
                 </div>
-                <button type="button" onclick="fecharModalFeedback()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0">
+                <button type="button" onclick="fecharModalFeedback()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
                     <i class="ph-bold ph-x"></i>
                 </button>
             </div>
 
-            <form onsubmit="enviarFeedbackPrograma(event)" class="p-5 sm:p-6 space-y-5 overflow-y-auto scrollbar-dark">
-                <!-- Bloco de Identificação / Envio Anônimo -->
-                <div class="rounded-2xl bg-[#062846] border border-sky-400/25 p-3.5 space-y-3">
-                    <div class="flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <div class="w-8 h-8 rounded-full bg-cyan-400/15 text-cyan-300 flex items-center justify-center shrink-0">
-                                <i id="fbIconeIdentidade" class="ph-bold ph-user-circle text-lg"></i>
-                            </div>
-                            <span id="fbTextoIdentidade" class="text-xs sm:text-sm text-sky-100 truncate">
-                                Enviando com <strong class="text-white">Identificação</strong>
-                            </span>
-                        </div>
-                        <label class="inline-flex items-center gap-2 cursor-pointer select-none shrink-0 bg-[#041C32] px-3 py-1.5 rounded-xl border border-sky-400/30 hover:border-cyan-300/60 transition-colors">
-                            <input type="checkbox" id="fbAnonimo" onchange="alternarModoAnonimoFeedback()" class="w-4 h-4 accent-cyan-400 cursor-pointer">
-                            <span class="text-xs font-bold text-cyan-200">Anônimo</span>
-                        </label>
-                    </div>
-
-                    <div id="fbCamposIdentificacao" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-white/10">
-                        <div class="space-y-1">
-                            <label for="fbNome" class="block text-[11px] font-bold text-sky-200">Seu Nome <span class="text-rose-400">*</span></label>
-                            <input type="text" id="fbNome" required placeholder="Nome completo" class="w-full text-xs sm:text-sm bg-[#041C32] border border-sky-400/30 focus:border-cyan-300 text-white placeholder-sky-300/40 rounded-xl px-3 py-2 outline-none">
-                        </div>
-                        <div class="space-y-1">
-                            <label for="fbRa" class="block text-[11px] font-bold text-sky-200">RA <span class="text-rose-400">*</span></label>
-                            <input type="text" id="fbRa" required inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')" placeholder="Ex: 21045892-5" class="w-full text-xs sm:text-sm bg-[#041C32] border border-sky-400/30 focus:border-cyan-300 text-white placeholder-sky-300/40 rounded-xl px-3 py-2 outline-none">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pergunta 1: Cartões de 1 a 5 -->
-                <div class="space-y-2">
-                    <label class="block text-xs sm:text-sm font-bold text-sky-100">
-                        1. O quanto você gostou do formato da plataforma? <span class="text-rose-400">*</span>
-                    </label>
-                    <input type="hidden" id="fbNotaFormato" required>
-                    <div id="grupoNotaFormato" class="grid grid-cols-5 gap-2">
-                        <button type="button" onclick="selecionarNotaFeedback('Formato', 1)" data-nota="1" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
-                            <span class="font-display font-extrabold text-base sm:text-lg text-white">1</span>
-                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Não gostei</span>
-                        </button>
-                        <button type="button" onclick="selecionarNotaFeedback('Formato', 2)" data-nota="2" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
-                            <span class="font-display font-extrabold text-base sm:text-lg text-white">2</span>
-                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Regular</span>
-                        </button>
-                        <button type="button" onclick="selecionarNotaFeedback('Formato', 3)" data-nota="3" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
-                            <span class="font-display font-extrabold text-base sm:text-lg text-white">3</span>
-                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Bom</span>
-                        </button>
-                        <button type="button" onclick="selecionarNotaFeedback('Formato', 4)" data-nota="4" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
-                            <span class="font-display font-extrabold text-base sm:text-lg text-white">4</span>
-                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Muito bom</span>
-                        </button>
-                        <button type="button" onclick="selecionarNotaFeedback('Formato', 5)" data-nota="5" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
-                            <span class="font-display font-extrabold text-base sm:text-lg text-white">5</span>
-                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Excelente</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Pergunta 2: Cartões de 1 a 5 -->
-                <div class="space-y-2">
-                    <label class="block text-xs sm:text-sm font-bold text-sky-100">
-                        2. O material e as monitorias contribuíram para o seu aprendizado? <span class="text-rose-400">*</span>
-                    </label>
-                    <input type="hidden" id="fbNotaAprendizado" required>
-                    <div id="grupoNotaAprendizado" class="grid grid-cols-5 gap-2">
-                        <button type="button" onclick="selecionarNotaFeedback('Aprendizado', 1)" data-nota="1" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
-                            <span class="font-display font-extrabold text-base sm:text-lg text-white">1</span>
-                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Pouco</span>
-                        </button>
-                        <button type="button" onclick="selecionarNotaFeedback('Aprendizado', 2)" data-nota="2" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
-                            <span class="font-display font-extrabold text-base sm:text-lg text-white">2</span>
-                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Razoável</span>
-                        </button>
-                        <button type="button" onclick="selecionarNotaFeedback('Aprendizado', 3)" data-nota="3" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
-                            <span class="font-display font-extrabold text-base sm:text-lg text-white">3</span>
-                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Ajudou</span>
-                        </button>
-                        <button type="button" onclick="selecionarNotaFeedback('Aprendizado', 4)" data-nota="4" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
-                            <span class="font-display font-extrabold text-base sm:text-lg text-white">4</span>
-                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Bastante</span>
-                        </button>
-                        <button type="button" onclick="selecionarNotaFeedback('Aprendizado', 5)" data-nota="5" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
-                            <span class="font-display font-extrabold text-base sm:text-lg text-white">5</span>
-                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Essencial</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Pergunta 3: Área / Curso e Disciplina Específica -->
+            <form onsubmit="enviarFeedbackPrograma(event)" class="p-6 space-y-4 bg-[#F8FAFC]">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="space-y-1">
-                        <label for="fbCursoAluno" class="block text-xs font-bold text-sky-100">
-                            3. Área / Curso <span class="text-rose-400">*</span>
-                        </label>
-                        <select id="fbCursoAluno" required class="w-full text-xs sm:text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white rounded-xl px-3.5 py-2.5 outline-none">
+                        <label for="fbNome" class="block text-xs font-bold text-slate-700">Seu Nome</label>
+                        <input type="text" id="fbNome" required placeholder="Nome completo" class="w-full text-sm bg-white border border-slate-300 focus:border-amp-vibrant text-slate-800 rounded-xl px-3.5 py-2 outline-none">
+                    </div>
+                    <div class="space-y-1">
+                        <label for="fbRa" class="block text-xs font-bold text-slate-700">RA</label>
+                        <input type="text" id="fbRa" required placeholder="Ex: 21045892-5" class="w-full text-sm bg-white border border-slate-300 focus:border-amp-vibrant text-slate-800 rounded-xl px-3.5 py-2 outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="space-y-1">
+                        <label for="fbCursoAluno" class="block text-xs font-bold text-slate-700">Seu Curso</label>
+                        <select id="fbCursoAluno" required class="w-full text-sm bg-white border border-slate-300 text-slate-800 rounded-xl px-3 py-2 outline-none">
                             <option value="Matemática">Matemática</option>
                             <option value="Física">Física</option>
                             <option value="Química">Química</option>
@@ -1703,36 +1621,32 @@
                         </select>
                     </div>
                     <div class="space-y-1">
-                        <label for="fbDisciplinaEspecifica" class="block text-xs font-bold text-sky-100">
-                            Disciplina específica <span class="text-sky-300/65 font-normal">(opcional)</span>
-                        </label>
-                        <input type="text" id="fbDisciplinaEspecifica" placeholder="Ex: Cálculo I, Estatística..." class="w-full text-xs sm:text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white placeholder-sky-300/40 rounded-xl px-3.5 py-2.5 outline-none">
+                        <label for="fbNotaGeral" class="block text-xs font-bold text-slate-700">Satisfação Geral (1 a 5)</label>
+                        <select id="fbNotaGeral" required class="w-full text-sm bg-white border border-slate-300 text-slate-800 rounded-xl px-3 py-2 outline-none">
+                            <option value="5">5 - Excelente</option>
+                            <option value="4">4 - Muito Bom</option>
+                            <option value="3">3 - Bom</option>
+                            <option value="2">2 - Regular</option>
+                            <option value="1">1 - Precisa Melhorar</option>
+                        </select>
                     </div>
                 </div>
-
-                <!-- Pergunta 4: Sugestões de melhoria -->
                 <div class="space-y-1">
-                    <label for="fbSugestoes" class="block text-xs font-bold text-sky-100">
-                        4. Sugestões de melhoria <span class="text-sky-300/65 font-normal">(opcional)</span>
-                    </label>
-                    <textarea id="fbSugestoes" rows="3" placeholder="Conte o que podemos melhorar na plataforma ou sugestões para as próximas monitorias e trilhas." class="w-full text-xs sm:text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white placeholder-sky-300/40 rounded-xl p-3 outline-none resize-none"></textarea>
+                    <label for="fbSugestoes" class="block text-xs font-bold text-slate-700">Sugestões de temas, monitorias ou melhorias</label>
+                    <textarea id="fbSugestoes" rows="3" required placeholder="Conte o que você gostaria de ver nas próximas edições..." class="w-full text-sm bg-white border border-slate-300 focus:border-amp-vibrant text-slate-800 rounded-xl p-3 outline-none resize-none"></textarea>
                 </div>
-
-                <div class="pt-2 border-t border-white/10 flex justify-end gap-2.5">
-                    <button type="button" onclick="fecharModalFeedback()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-sky-100">Cancelar</button>
-                    <button type="submit" id="btnEnviarFeedback" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#021120] font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg">
-                        <i class="ph-bold ph-paper-plane-right text-base"></i>
-                        <span>Enviar Avaliação</span>
-                    </button>
+                <div class="pt-2 flex justify-end gap-2.5">
+                    <button type="button" onclick="fecharModalFeedback()" class="px-4 py-2.5 rounded-xl bg-slate-200/80 hover:bg-slate-200 text-xs font-bold text-slate-700">Cancelar</button>
+                    <button type="submit" id="btnEnviarFeedback" class="px-5 py-2.5 rounded-xl bg-amp-vibrant hover:bg-sky-600 text-white font-display font-extrabold text-xs sm:text-sm shadow-md">Enviar Avaliação</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- MODAL GRUPOS DE WHATSAPP (AZUL ESCURO) -->
-    <div id="modalWhatsapp" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#020E1B]/80 backdrop-blur-sm">
-        <div class="bg-[#041C32] text-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-sky-400/25">
-            <div class="bg-gradient-to-r from-[#021120] to-[#064E3B] p-5 border-b border-white/10 flex items-center justify-between">
+    <!-- MODAL GRUPOS DE WHATSAPP (CORPO CLARO UX) -->
+    <div id="modalWhatsapp" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#020E1B]/75 backdrop-blur-sm">
+        <div class="bg-[#F8FAFC] text-slate-800 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-gradient-to-r from-[#021120] to-[#064E3B] p-5 border-b border-emerald-900/30 flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
                         <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
@@ -1746,47 +1660,47 @@
                     <i class="ph-bold ph-x"></i>
                 </button>
             </div>
-            <div class="p-5 space-y-2.5">
-                <a href="https://chat.whatsapp.com/EM9Tb6uNmgY9PqPAIZ7Xjz" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-[#062846] hover:bg-[#0B4F7A] border border-sky-400/20 transition-colors">
-                    <span class="text-sm font-bold text-white">Grupo Matemática</span>
-                    <i class="ph-bold ph-arrow-up-right text-emerald-400"></i>
+            <div class="p-5 space-y-2.5 bg-[#F8FAFC]">
+                <a href="https://chat.whatsapp.com/EM9Tb6uNmgY9PqPAIZ7Xjz" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-white hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-400 transition-colors shadow-2xs">
+                    <span class="text-sm font-bold text-amp-dark">Grupo Matemática</span>
+                    <i class="ph-bold ph-arrow-up-right text-emerald-600"></i>
                 </a>
-                <a href="https://chat.whatsapp.com/FLoMZwm69Nh8pG5eSPe3r9" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-[#062846] hover:bg-[#0B4F7A] border border-sky-400/20 transition-colors">
-                    <span class="text-sm font-bold text-white">Grupo Física</span>
-                    <i class="ph-bold ph-arrow-up-right text-emerald-400"></i>
+                <a href="https://chat.whatsapp.com/FLoMZwm69Nh8pG5eSPe3r9" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-white hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-400 transition-colors shadow-2xs">
+                    <span class="text-sm font-bold text-amp-dark">Grupo Física</span>
+                    <i class="ph-bold ph-arrow-up-right text-emerald-600"></i>
                 </a>
-                <a href="https://chat.whatsapp.com/Gr559vXTserKMiv9tJH6ch" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-[#062846] hover:bg-[#0B4F7A] border border-sky-400/20 transition-colors">
-                    <span class="text-sm font-bold text-white">Grupo Química</span>
-                    <i class="ph-bold ph-arrow-up-right text-emerald-400"></i>
+                <a href="https://chat.whatsapp.com/Gr559vXTserKMiv9tJH6ch" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-white hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-400 transition-colors shadow-2xs">
+                    <span class="text-sm font-bold text-amp-dark">Grupo Química</span>
+                    <i class="ph-bold ph-arrow-up-right text-emerald-600"></i>
                 </a>
             </div>
         </div>
     </div>
 
-    <!-- MODAL LOGIN EQUIPE DOCENTE (AZUL ESCURO) -->
-    <div id="modalLoginEquipe" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#020E1B]/80 backdrop-blur-sm">
-        <div class="bg-[#041C32] text-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-sky-400/25">
-            <div class="bg-gradient-to-r from-[#021120] to-[#083863] p-5 border-b border-sky-400/20 flex items-center justify-between">
+    <!-- MODAL LOGIN EQUIPE DOCENTE (CORPO CLARO UX) -->
+    <div id="modalLoginEquipe" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#020E1B]/75 backdrop-blur-sm">
+        <div class="bg-[#F8FAFC] text-slate-800 rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-gradient-to-r from-[#021120] to-[#083863] p-5 border-b border-sky-900/30 flex items-center justify-between">
                 <h3 class="font-display font-bold text-base text-white flex items-center gap-2">
                     <i class="ph-bold ph-chalkboard-teacher text-cyan-300"></i> Acesso de Professores
                 </h3>
                 <button type="button" onclick="fecharModalLoginEquipe()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"><i class="ph-bold ph-x"></i></button>
             </div>
-            <form onsubmit="autenticarEquipeDocente(event)" class="p-5 space-y-4">
+            <form onsubmit="autenticarEquipeDocente(event)" class="p-5 space-y-4 bg-[#F8FAFC]">
                 <div class="space-y-1">
-                    <label for="inputSenhaEquipe" class="block text-xs font-bold text-sky-100">Chave Institucional do Docente</label>
-                    <input type="password" id="inputSenhaEquipe" required placeholder="Digite sua chave..." class="w-full text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white rounded-xl px-3.5 py-2.5 outline-none">
-                    <p id="erroLoginEquipe" class="hidden text-xs text-rose-400 font-semibold pt-1">Chave inválida.</p>
+                    <label for="inputSenhaEquipe" class="block text-xs font-bold text-slate-700">Chave Institucional do Docente</label>
+                    <input type="password" id="inputSenhaEquipe" required placeholder="Digite sua chave..." class="w-full text-sm bg-white border border-slate-300 focus:border-amp-vibrant text-slate-800 rounded-xl px-3.5 py-2.5 outline-none">
+                    <p id="erroLoginEquipe" class="hidden text-xs text-rose-600 font-semibold pt-1">Chave inválida.</p>
                 </div>
-                <button type="submit" id="btnConfirmarLoginEquipe" class="w-full py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#021120] font-display font-extrabold text-sm">Entrar como Docente</button>
+                <button type="submit" id="btnConfirmarLoginEquipe" class="w-full py-2.5 rounded-xl bg-amp-vibrant hover:bg-sky-600 text-white font-display font-extrabold text-sm shadow-md">Entrar como Docente</button>
             </form>
         </div>
     </div>
 
-    <!-- MODAL LOGIN E PAINEL DA COORDENAÇÃO (AZUL ESCURO + CHAVES DE CONTROLE) -->
-    <div id="modalAdmin" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#020E1B]/85 backdrop-blur-md overflow-y-auto">
-        <div class="bg-[#041C32] text-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-sky-400/25 my-auto">
-            <div class="bg-gradient-to-r from-[#021120] to-[#083863] p-5 border-b border-sky-400/20 flex items-center justify-between">
+    <!-- MODAL LOGIN E PAINEL DA COORDENAÇÃO (CORPO CLARO UX) -->
+    <div id="modalAdmin" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#020E1B]/80 backdrop-blur-md overflow-y-auto">
+        <div class="bg-[#F8FAFC] text-slate-800 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 my-auto">
+            <div class="bg-gradient-to-r from-[#021120] to-[#083863] p-5 border-b border-sky-900/30 flex items-center justify-between">
                 <h3 class="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2">
                     <i class="ph-bold ph-shield-star text-cyan-300"></i> Painel da Coordenação
                 </h3>
@@ -1794,51 +1708,51 @@
             </div>
 
             <!-- Tela de Login Admin -->
-            <form id="formLoginAdmin" onsubmit="autenticarAdminServidor(event)" class="p-6 space-y-4">
+            <form id="formLoginAdmin" onsubmit="autenticarAdminServidor(event)" class="p-6 space-y-4 bg-[#F8FAFC]">
                 <div class="space-y-1">
-                    <label for="inputSenhaAdmin" class="block text-xs font-bold text-sky-100">Senha Mestre da Coordenação</label>
-                    <input type="password" id="inputSenhaAdmin" required placeholder="Digite a senha institucional..." class="w-full text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white rounded-xl px-3.5 py-2.5 outline-none">
-                    <p id="erroLoginAdmin" class="hidden text-xs text-rose-400 font-semibold pt-1">Senha incorreta.</p>
+                    <label for="inputSenhaAdmin" class="block text-xs font-bold text-slate-700">Senha Mestre da Coordenação</label>
+                    <input type="password" id="inputSenhaAdmin" required placeholder="Digite a senha institucional..." class="w-full text-sm bg-white border border-slate-300 focus:border-amp-vibrant text-slate-800 rounded-xl px-3.5 py-2.5 outline-none">
+                    <p id="erroLoginAdmin" class="hidden text-xs text-rose-600 font-semibold pt-1">Senha incorreta.</p>
                 </div>
-                <button type="submit" id="btnEntrarAdmin" class="w-full py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#021120] font-display font-extrabold text-sm">Acessar Controles</button>
+                <button type="submit" id="btnEntrarAdmin" class="w-full py-2.5 rounded-xl bg-amp-vibrant hover:bg-sky-600 text-white font-display font-extrabold text-sm shadow-md">Acessar Controles</button>
             </form>
 
             <!-- Controles da Coordenação (Após Autenticação) -->
-            <div id="painelControlesAdmin" class="hidden p-6 space-y-5">
+            <div id="painelControlesAdmin" class="hidden p-6 space-y-4 bg-[#F8FAFC]">
                 <!-- Controle 1: Ciclo Atual + Exibir Monitorias Anteriores -->
-                <div class="rounded-2xl bg-[#062846] border border-sky-400/20 p-4 space-y-3">
+                <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-3 shadow-2xs">
                     <div class="flex items-center justify-between gap-3">
                         <div>
-                            <h4 class="font-display font-bold text-sm text-white">Monitorias de Módulos e Anos Anteriores</h4>
-                            <p class="text-xs text-sky-200/80">Exibe ou oculta o card especial do acervo nas páginas dos cursos.</p>
+                            <h4 class="font-display font-bold text-sm text-amp-dark">Monitorias de Módulos e Anos Anteriores</h4>
+                            <p class="text-xs text-slate-500">Exibe ou oculta o card especial do acervo nas páginas dos cursos.</p>
                         </div>
-                        <input type="checkbox" id="toggleMonitoriasAnterioresAdmin" onchange="salvarConfigMonitoriasAdmin()" class="w-5 h-5 accent-cyan-400 cursor-pointer">
+                        <input type="checkbox" id="toggleMonitoriasAnterioresAdmin" onchange="salvarConfigMonitoriasAdmin()" class="w-5 h-5 accent-sky-600 cursor-pointer">
                     </div>
-                    <div class="space-y-1 pt-2 border-t border-white/10">
-                        <label for="inputCicloAtualAdmin" class="block text-xs font-bold text-cyan-200">Ciclo / Módulo Atual Vigente (Ex: 2026/51, 2026/52, 2026/53, 2026/54)</label>
+                    <div class="space-y-1 pt-2 border-t border-slate-200">
+                        <label for="inputCicloAtualAdmin" class="block text-xs font-bold text-amp-medium">Ciclo / Módulo Atual Vigente (Ex: 2026/51, 2026/52, 2026/53, 2026/54)</label>
                         <div class="flex gap-2">
-                            <input type="text" id="inputCicloAtualAdmin" placeholder="2026/54" class="flex-1 text-sm bg-[#041C32] border border-sky-400/30 text-white rounded-xl px-3 py-2 outline-none">
-                            <button type="button" onclick="salvarConfigMonitoriasAdmin()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#021120] font-bold text-xs">Salvar</button>
+                            <input type="text" id="inputCicloAtualAdmin" placeholder="2026/54" class="flex-1 text-sm bg-slate-50 focus:bg-white border border-slate-300 text-slate-800 rounded-xl px-3 py-2 outline-none">
+                            <button type="button" onclick="salvarConfigMonitoriasAdmin()" class="px-4 py-2 rounded-xl bg-amp-vibrant hover:bg-sky-600 text-white font-bold text-xs">Salvar</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Controle 2: Botão WhatsApp -->
-                <div class="rounded-2xl bg-[#062846] border border-sky-400/20 p-4 flex items-center justify-between gap-3">
+                <div class="rounded-2xl bg-white border border-slate-200 p-4 flex items-center justify-between gap-3 shadow-2xs">
                     <div>
-                        <h4 class="font-display font-bold text-sm text-white">Botão Grupos de WhatsApp</h4>
-                        <p class="text-xs text-sky-200/80">Exibir atalho dos grupos na página inicial.</p>
+                        <h4 class="font-display font-bold text-sm text-amp-dark">Botão Grupos de WhatsApp</h4>
+                        <p class="text-xs text-slate-500">Exibir atalho dos grupos na página inicial.</p>
                     </div>
-                    <input type="checkbox" id="toggleWhatsappAdmin" onchange="salvarConfigWhatsappAdmin()" class="w-5 h-5 accent-emerald-400 cursor-pointer">
+                    <input type="checkbox" id="toggleWhatsappAdmin" onchange="salvarConfigWhatsappAdmin()" class="w-5 h-5 accent-emerald-600 cursor-pointer">
                 </div>
 
                 <!-- Controle 3: Permissão de PDF no Chat -->
-                <div class="rounded-2xl bg-[#062846] border border-sky-400/20 p-4 flex items-center justify-between gap-3">
+                <div class="rounded-2xl bg-white border border-slate-200 p-4 flex items-center justify-between gap-3 shadow-2xs">
                     <div>
-                        <h4 class="font-display font-bold text-sm text-white">Anexos PDF no Chat</h4>
-                        <p class="text-xs text-sky-200/80">Permitir que todos os alunos anexem PDFs (ou apenas equipe).</p>
+                        <h4 class="font-display font-bold text-sm text-amp-dark">Anexos PDF no Chat</h4>
+                        <p class="text-xs text-slate-500">Permitir que todos os alunos anexem PDFs (ou apenas equipe).</p>
                     </div>
-                    <select id="selectPermissaoMidiaAdmin" onchange="salvarConfigMidiaAdmin()" class="text-xs bg-[#041C32] border border-sky-400/30 text-white rounded-xl px-3 py-2 outline-none font-bold">
+                    <select id="selectPermissaoMidiaAdmin" onchange="salvarConfigMidiaAdmin()" class="text-xs bg-slate-50 border border-slate-300 text-slate-800 rounded-xl px-3 py-2 outline-none font-bold">
                         <option value="equipe">Apenas Equipe</option>
                         <option value="todos">Todos os Alunos</option>
                     </select>
@@ -2440,21 +2354,21 @@
             document.getElementById("contadorPilulasMonitoria").textContent = `${pilulas.length} vídeo(s)`;
             const gridPilulas = document.getElementById("gridPilulasMonitoria");
             if (pilulas.length === 0) {
-                gridPilulas.innerHTML = `<p class="col-span-full text-xs text-sky-100/80 bg-[#134E7E]/70 p-4 rounded-xl border border-sky-300/20">Nenhuma pílula gravada publicada ainda nesta monitoria.</p>`;
+                gridPilulas.innerHTML = `<p class="col-span-full text-xs text-slate-500 bg-white p-4 rounded-xl border border-slate-200">Nenhuma pílula gravada publicada ainda nesta monitoria.</p>`;
             } else {
                 gridPilulas.innerHTML = pilulas.map((p, idx) => `
                     <button 
                         type="button"
                         onclick="reproduzirPilulaNoPopup('${p.youtubeId}', '${p.titulo.replace(/'/g, "\\'")}')"
-                        class="group text-left p-3.5 rounded-xl bg-[#134E7E]/90 hover:bg-[#185F99] border border-sky-300/25 hover:border-cyan-300/70 transition-all flex items-center gap-3 cursor-pointer shadow-sm"
+                        class="group text-left p-3.5 rounded-2xl bg-white hover:bg-sky-50/70 border border-slate-200 hover:border-amp-vibrant transition-all flex items-center gap-3 cursor-pointer shadow-2xs hover:shadow-soft"
                     >
-                        <div class="w-12 h-12 rounded-xl bg-rose-500/25 border border-rose-400/40 text-rose-300 group-hover:bg-rose-500 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 group-hover:bg-rose-500 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                             <i class="ph-fill ph-play text-xl"></i>
                         </div>
                         <div class="min-w-0 flex-1">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-200">Pílula #${idx + 1}</span>
-                            <h5 class="text-xs sm:text-sm font-bold text-white truncate">${p.titulo}</h5>
-                            <span class="text-[11px] text-sky-100/80">Assistir aqui no portal</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-amp-vibrant">Pílula #${idx + 1}</span>
+                            <h5 class="text-xs sm:text-sm font-bold text-amp-dark truncate">${p.titulo}</h5>
+                            <span class="text-[11px] text-slate-500">Assistir aqui no portal</span>
                         </div>
                     </button>
                 `).join("");
@@ -2606,9 +2520,9 @@
 
             if (questoes.length === 0) {
                 container.innerHTML = `
-                    <div class="space-y-1.5 bg-[#041C32]/80 p-4 rounded-xl border border-sky-400/20">
-                        <label class="block text-xs font-bold text-cyan-200">Relate suas principais dúvidas ou conteúdos que deseja revisar na monitoria:</label>
-                        <textarea name="diag_q_livre" rows="3" required placeholder="Escreva aqui..." class="w-full text-sm bg-[#062846] border border-sky-400/30 text-white rounded-xl p-3 outline-none"></textarea>
+                    <div class="space-y-1.5 bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+                        <label class="block text-xs font-bold text-amp-dark">Relate suas principais dúvidas ou conteúdos que deseja revisar na monitoria:</label>
+                        <textarea name="diag_q_livre" rows="3" required placeholder="Escreva aqui..." class="w-full text-sm bg-slate-50 focus:bg-white border border-slate-300 focus:border-amp-vibrant text-slate-800 rounded-xl p-3 outline-none"></textarea>
                     </div>
                 `;
                 return;
@@ -2618,36 +2532,36 @@
                 let campoRespostaHTML = "";
                 if (q.tipo === "multipla_escolha" && Array.isArray(q.opcoes) && q.opcoes.length > 0) {
                     campoRespostaHTML = `<div class="space-y-2 pt-1">` + q.opcoes.map((op, opIdx) => `
-                        <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/20 cursor-pointer text-xs sm:text-sm text-white">
-                            <input type="radio" name="diag_q_${index}" value="${op.replace(/"/g, '&quot;')}" required class="accent-cyan-400 w-4 h-4">
+                        <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-amp-vibrant cursor-pointer text-xs sm:text-sm text-slate-800 transition-colors">
+                            <input type="radio" name="diag_q_${index}" value="${op.replace(/"/g, '&quot;')}" required class="accent-sky-600 w-4 h-4">
                             <span>${op}</span>
                         </label>
                     `).join("") + `</div>`;
                 } else if (q.tipo === "verdadeiro_falso") {
                     campoRespostaHTML = `
                         <div class="flex gap-3 pt-1">
-                            <label class="flex-1 flex items-center justify-center gap-2 p-2.5 rounded-xl bg-[#062846] border border-sky-400/20 cursor-pointer text-xs sm:text-sm font-bold">
-                                <input type="radio" name="diag_q_${index}" value="Verdadeiro" required class="accent-cyan-400"> Verdadeiro
+                            <label class="flex-1 flex items-center justify-center gap-2 p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-amp-vibrant cursor-pointer text-xs sm:text-sm font-bold text-slate-800">
+                                <input type="radio" name="diag_q_${index}" value="Verdadeiro" required class="accent-sky-600"> Verdadeiro
                             </label>
-                            <label class="flex-1 flex items-center justify-center gap-2 p-2.5 rounded-xl bg-[#062846] border border-sky-400/20 cursor-pointer text-xs sm:text-sm font-bold">
-                                <input type="radio" name="diag_q_${index}" value="Falso" required class="accent-cyan-400"> Falso
+                            <label class="flex-1 flex items-center justify-center gap-2 p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-amp-vibrant cursor-pointer text-xs sm:text-sm font-bold text-slate-800">
+                                <input type="radio" name="diag_q_${index}" value="Falso" required class="accent-sky-600"> Falso
                             </label>
                         </div>
                     `;
                 } else if (q.tipo === "numerica") {
                     campoRespostaHTML = `
-                        <input type="text" name="diag_q_${index}" required placeholder="Digite o resultado numérico ou expressão..." class="w-full text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white rounded-xl px-3.5 py-2.5 outline-none">
+                        <input type="text" name="diag_q_${index}" required placeholder="Digite o resultado numérico ou expressão..." class="w-full text-sm bg-slate-50 focus:bg-white border border-slate-300 focus:border-amp-vibrant text-slate-800 rounded-xl px-3.5 py-2.5 outline-none">
                     `;
                 } else {
                     campoRespostaHTML = `
-                        <textarea name="diag_q_${index}" rows="2" required placeholder="Escreva sua resposta..." class="w-full text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white rounded-xl p-3 outline-none resize-none"></textarea>
+                        <textarea name="diag_q_${index}" rows="2" required placeholder="Escreva sua resposta..." class="w-full text-sm bg-slate-50 focus:bg-white border border-slate-300 focus:border-amp-vibrant text-slate-800 rounded-xl p-3 outline-none resize-none"></textarea>
                     `;
                 }
 
                 return `
-                    <div class="bg-[#134E7E]/85 p-4 rounded-2xl border border-sky-300/25 space-y-2.5">
-                        <div class="text-xs sm:text-sm font-semibold text-white leading-relaxed">
-                            <span class="text-cyan-200 font-extrabold mr-1">Questão ${index + 1}:</span> ${q.enunciado}
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-2.5 shadow-2xs">
+                        <div class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
+                            <span class="text-amp-vibrant font-extrabold mr-1">Questão ${index + 1}:</span> ${q.enunciado}
                         </div>
                         ${campoRespostaHTML}
                     </div>
@@ -2914,9 +2828,9 @@
 
             if (estadoApp.questoesEditorTemp.length === 0) {
                 container.innerHTML = `
-                    <div class="p-6 rounded-2xl bg-[#041C32]/80 border border-dashed border-sky-400/30 text-center space-y-2">
-                        <p class="text-xs sm:text-sm text-sky-200 font-semibold">Nenhuma questão cadastrada nesta avaliação diagnóstica.</p>
-                        <p class="text-xs text-sky-300/70">Clique em <strong>"+ Adicionar Questão"</strong> acima para criar perguntas de Múltipla Escolha, Verdadeiro/Falso, Numérica ou Dissertativa.</p>
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2">
+                        <p class="text-xs sm:text-sm text-amp-dark font-semibold">Nenhuma questão cadastrada nesta avaliação diagnóstica.</p>
+                        <p class="text-xs text-slate-500">Clique em <strong>"+ Adicionar Questão"</strong> acima para criar perguntas de Múltipla Escolha, Verdadeiro/Falso, Numérica ou Dissertativa.</p>
                     </div>
                 `;
                 return;
@@ -2927,25 +2841,25 @@
 
                 if (q.tipo === "multipla_escolha") {
                     blocoConfigTipo = `
-                        <div class="space-y-1.5 bg-[#062846]/70 p-3 rounded-xl border border-sky-400/20">
-                            <label class="block text-[11px] font-bold text-cyan-200">Alternativas de Múltipla Escolha (digite uma por linha):</label>
-                            <textarea rows="4" oninput="atualizarOpcoesQuestaoEditor(${idx}, this.value)" placeholder="Alternativa A&#10;Alternativa B&#10;Alternativa C&#10;Alternativa D" class="w-full text-xs sm:text-sm bg-[#041C32] border border-sky-400/30 focus:border-cyan-300 text-white rounded-xl p-2.5 outline-none">${(q.opcoes || []).join("\n")}</textarea>
+                        <div class="space-y-1.5 bg-sky-50/70 p-3 rounded-xl border border-sky-200">
+                            <label class="block text-[11px] font-bold text-amp-dark">Alternativas de Múltipla Escolha (digite uma por linha):</label>
+                            <textarea rows="4" oninput="atualizarOpcoesQuestaoEditor(${idx}, this.value)" placeholder="Alternativa A&#10;Alternativa B&#10;Alternativa C&#10;Alternativa D" class="w-full text-xs sm:text-sm bg-white border border-slate-300 focus:border-amp-vibrant text-slate-800 rounded-xl p-2.5 outline-none">${(q.opcoes || []).join("\n")}</textarea>
                         </div>
                     `;
                 } else if (q.tipo === "verdadeiro_falso") {
                     blocoConfigTipo = `
-                        <div class="bg-[#062846]/70 p-3 rounded-xl border border-emerald-400/25 space-y-2">
-                            <div class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-300">
+                        <div class="bg-emerald-50/70 p-3 rounded-xl border border-emerald-200 space-y-2">
+                            <div class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-800">
                                 <i class="ph-bold ph-check-circle"></i>
                                 <span>Opções automáticas exibidas ao estudante:</span>
                             </div>
                             <div class="grid grid-cols-2 gap-2.5">
-                                <div class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-[#041C32] border border-emerald-400/30 text-xs font-bold text-emerald-200">
-                                    <span class="w-3.5 h-3.5 rounded-full border-2 border-emerald-400 inline-block"></span>
+                                <div class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-white border border-emerald-300 text-xs font-bold text-emerald-800">
+                                    <span class="w-3.5 h-3.5 rounded-full border-2 border-emerald-500 inline-block"></span>
                                     <span>Verdadeiro</span>
                                 </div>
-                                <div class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-[#041C32] border border-rose-400/30 text-xs font-bold text-rose-200">
-                                    <span class="w-3.5 h-3.5 rounded-full border-2 border-rose-400 inline-block"></span>
+                                <div class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-white border border-rose-300 text-xs font-bold text-rose-800">
+                                    <span class="w-3.5 h-3.5 rounded-full border-2 border-rose-500 inline-block"></span>
                                     <span>Falso</span>
                                 </div>
                             </div>
@@ -2953,32 +2867,32 @@
                     `;
                 } else if (q.tipo === "numerica") {
                     blocoConfigTipo = `
-                        <div class="bg-[#062846]/70 p-3 rounded-xl border border-sky-400/20 text-[11px] text-sky-200 flex items-center gap-2">
-                            <i class="ph-bold ph-calculator text-cyan-300 text-sm"></i>
+                        <div class="bg-sky-50/70 p-3 rounded-xl border border-sky-200 text-[11px] text-amp-dark flex items-center gap-2">
+                            <i class="ph-bold ph-calculator text-amp-vibrant text-sm"></i>
                             <span>O estudante verá um campo de resposta curta para digitar o valor numérico ou expressão algébrica.</span>
                         </div>
                     `;
                 } else {
                     blocoConfigTipo = `
-                        <div class="bg-[#062846]/70 p-3 rounded-xl border border-sky-400/20 text-[11px] text-sky-200 flex items-center gap-2">
-                            <i class="ph-bold ph-article text-cyan-300 text-sm"></i>
+                        <div class="bg-sky-50/70 p-3 rounded-xl border border-sky-200 text-[11px] text-amp-dark flex items-center gap-2">
+                            <i class="ph-bold ph-article text-amp-vibrant text-sm"></i>
                             <span>O estudante verá uma caixa de texto aberta para redigir sua justificativa ou dúvida.</span>
                         </div>
                     `;
                 }
 
                 return `
-                    <div class="p-4 rounded-2xl bg-[#041C32] border border-sky-400/30 space-y-3 shadow-md">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 shadow-2xs">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="px-2.5 py-1 rounded-lg bg-cyan-400/15 text-cyan-300 text-xs font-extrabold">Questão #${idx + 1}</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-amp-medium text-xs font-extrabold">Questão #${idx + 1}</span>
                             <div class="flex items-center gap-2">
-                                <select onchange="atualizarCampoQuestaoEditor(${idx}, 'tipo', this.value)" class="text-xs font-bold bg-[#062846] border border-sky-400/35 text-white rounded-xl px-3 py-1.5 outline-none">
+                                <select onchange="atualizarCampoQuestaoEditor(${idx}, 'tipo', this.value)" class="text-xs font-bold bg-white border border-slate-300 text-slate-800 rounded-xl px-3 py-1.5 outline-none">
                                     <option value="multipla_escolha" ${q.tipo === "multipla_escolha" ? "selected" : ""}>Múltipla Escolha</option>
                                     <option value="verdadeiro_falso" ${q.tipo === "verdadeiro_falso" ? "selected" : ""}>Verdadeiro / Falso</option>
                                     <option value="numerica" ${q.tipo === "numerica" ? "selected" : ""}>Numérica / Expressão</option>
                                     <option value="dissertativa" ${q.tipo === "dissertativa" ? "selected" : ""}>Dissertativa</option>
                                 </select>
-                                <button type="button" onclick="removerQuestaoEditorMonitor(${idx})" class="p-1.5 text-rose-400 hover:bg-rose-500/20 rounded-xl transition-colors" title="Excluir questão">
+                                <button type="button" onclick="removerQuestaoEditorMonitor(${idx})" class="p-1.5 text-rose-500 hover:bg-rose-100 rounded-xl transition-colors" title="Excluir questão">
                                     <i class="ph-bold ph-trash text-base"></i>
                                 </button>
                             </div>
@@ -2986,19 +2900,19 @@
 
                         <!-- Barra rápida de símbolos LaTeX para o monitor -->
                         <div class="flex flex-wrap items-center gap-1.5">
-                            <span class="text-[10px] font-bold uppercase text-sky-300/75 mr-1">Inserir LaTeX:</span>
-                            <button type="button" onclick="inserirLatexEditorMonitor(${idx}, '$\\\\frac{a}{b}$')" class="px-2 py-0.5 rounded bg-[#062846] hover:bg-sky-500/30 border border-sky-400/25 text-[11px] font-mono text-cyan-200">Fração</button>
-                            <button type="button" onclick="inserirLatexEditorMonitor(${idx}, '$\\\\sqrt{x}$')" class="px-2 py-0.5 rounded bg-[#062846] hover:bg-sky-500/30 border border-sky-400/25 text-[11px] font-mono text-cyan-200">Raiz</button>
-                            <button type="button" onclick="inserirLatexEditorMonitor(${idx}, '$x^{2}$')" class="px-2 py-0.5 rounded bg-[#062846] hover:bg-sky-500/30 border border-sky-400/25 text-[11px] font-mono text-cyan-200">Potência</button>
-                            <button type="button" onclick="inserirLatexEditorMonitor(${idx}, '$\\\\lim_{x \\\\to 0}$')" class="px-2 py-0.5 rounded bg-[#062846] hover:bg-sky-500/30 border border-sky-400/25 text-[11px] font-mono text-cyan-200">Limite</button>
-                            <button type="button" onclick="inserirLatexEditorMonitor(${idx}, '$\\\\int_{a}^{b} f(x)dx$')" class="px-2 py-0.5 rounded bg-[#062846] hover:bg-sky-500/30 border border-sky-400/25 text-[11px] font-mono text-cyan-200">Integral</button>
+                            <span class="text-[10px] font-bold uppercase text-slate-500 mr-1">Inserir LaTeX:</span>
+                            <button type="button" onclick="inserirLatexEditorMonitor(${idx}, '$\\\\frac{a}{b}$')" class="px-2 py-0.5 rounded bg-white hover:bg-sky-50 border border-slate-300 text-[11px] font-mono text-amp-medium">Fração</button>
+                            <button type="button" onclick="inserirLatexEditorMonitor(${idx}, '$\\\\sqrt{x}$')" class="px-2 py-0.5 rounded bg-white hover:bg-sky-50 border border-slate-300 text-[11px] font-mono text-amp-medium">Raiz</button>
+                            <button type="button" onclick="inserirLatexEditorMonitor(${idx}, '$x^{2}$')" class="px-2 py-0.5 rounded bg-white hover:bg-sky-50 border border-slate-300 text-[11px] font-mono text-amp-medium">Potência</button>
+                            <button type="button" onclick="inserirLatexEditorMonitor(${idx}, '$\\\\lim_{x \\\\to 0}$')" class="px-2 py-0.5 rounded bg-white hover:bg-sky-50 border border-slate-300 text-[11px] font-mono text-amp-medium">Limite</button>
+                            <button type="button" onclick="inserirLatexEditorMonitor(${idx}, '$\\\\int_{a}^{b} f(x)dx$')" class="px-2 py-0.5 rounded bg-white hover:bg-sky-50 border border-slate-300 text-[11px] font-mono text-amp-medium">Integral</button>
                         </div>
 
-                        <textarea id="textareaEnunciadoMonitor_${idx}" rows="2" oninput="atualizarCampoQuestaoEditor(${idx}, 'enunciado', this.value)" placeholder="Digite o enunciado da questão (use $...$ para fórmulas matemáticas)..." class="w-full text-xs sm:text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white rounded-xl p-3 outline-none">${q.enunciado || ""}</textarea>
+                        <textarea id="textareaEnunciadoMonitor_${idx}" rows="2" oninput="atualizarCampoQuestaoEditor(${idx}, 'enunciado', this.value)" placeholder="Digite o enunciado da questão (use $...$ para fórmulas matemáticas)..." class="w-full text-xs sm:text-sm bg-white border border-slate-300 focus:border-amp-vibrant text-slate-800 rounded-xl p-3 outline-none">${q.enunciado || ""}</textarea>
 
                         <!-- Pré-visualização em tempo real do enunciado -->
-                        <div class="px-3 py-2 rounded-xl bg-[#021120] border border-white/10 text-xs text-sky-100/90">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300 block mb-0.5">Pré-visualização para o aluno:</span>
+                        <div class="px-3 py-2 rounded-xl bg-sky-50/70 border border-sky-200 text-xs text-slate-800">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-amp-vibrant block mb-0.5">Pré-visualização para o aluno:</span>
                             <div id="previewEnunciadoMonitor_${idx}">${q.enunciado || "Pré-visualização do enunciado aparecerá aqui..."}</div>
                         </div>
 
@@ -3291,7 +3205,7 @@
             if (!aula) return;
             document.querySelectorAll("#containerEstrelasAula .star-btn").forEach(btn => {
                 btn.classList.toggle("text-amber-400", Number(btn.dataset.star) <= estrelas);
-                btn.classList.toggle("text-slate-400", Number(btn.dataset.star) > estrelas);
+                btn.classList.toggle("text-slate-300", Number(btn.dataset.star) > estrelas);
             });
             document.getElementById("statusAvaliacaoAula").textContent = `Você avaliou com ${estrelas} estrela(s). Obrigado!`;
 
