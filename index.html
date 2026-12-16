@@ -1025,24 +1025,30 @@
 
                             <div id="painelSimbolosMatematicos" class="hidden space-y-1.5 bg-sky-50/70 p-2 rounded-xl border border-sky-200">
                                 <div class="grid grid-cols-6 gap-1.5 max-h-[132px] overflow-y-auto scrollbar-amp pr-1">
-                                    <button type="button" onclick="inserirSimboloChat('∫')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">∫</button>
-                                    <button type="button" onclick="inserirSimboloChat('∑')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">∑</button>
-                                    <button type="button" onclick="inserirSimboloChat('√')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">√</button>
-                                    <button type="button" onclick="inserirSimboloChat('π')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">π</button>
-                                    <button type="button" onclick="inserirSimboloChat('Δ')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">Δ</button>
-                                    <button type="button" onclick="inserirSimboloChat('→')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">→</button>
-                                    <button type="button" onclick="inserirSimboloChat('²')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">²</button>
-                                    <button type="button" onclick="inserirSimboloChat('³')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">³</button>
-                                    <button type="button" onclick="inserirSimboloChat('∞')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">∞</button>
-                                    <button type="button" onclick="inserirSimboloChat('±')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">±</button>
-                                    <button type="button" onclick="inserirSimboloChat('≈')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">≈</button>
-                                    <button type="button" onclick="inserirSimboloChat('≤')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">≤</button>
-                                    <button type="button" onclick="inserirSimboloChat('≥')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">≥</button>
-                                    <button type="button" onclick="inserirSimboloChat('≠')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">≠</button>
-                                    <button type="button" onclick="inserirSimboloChat('∂')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">∂</button>
-                                    <button type="button" onclick="inserirSimboloChat('∇')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">∇</button>
-                                    <button type="button" onclick="inserirSimboloChat('θ')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">θ</button>
-                                    <button type="button" onclick="inserirSimboloChat('λ')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark font-mono text-sm font-bold border border-sky-200/80">λ</button>
+                                    <button type="button" onclick="inserirSimboloChat('∫')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Integral">∫</button>
+                                    <button type="button" onclick="inserirSimboloChat('∑')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Somatório">∑</button>
+                                    <button type="button" onclick="inserirSimboloChat('√')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Raiz">√</button>
+                                    <button type="button" onclick="inserirSimboloChat('π')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Pi">π</button>
+                                    <button type="button" onclick="inserirSimboloChat('Δ')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Delta">Δ</button>
+                                    <button type="button" onclick="inserirSimboloChat('→')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Reação / Tende a">→</button>
+                                    <button type="button" onclick="inserirSimboloChat('²')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Ao quadrado">²</button>
+                                    <button type="button" onclick="inserirSimboloChat('³')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Ao cubo">³</button>
+                                    <button type="button" onclick="inserirSimboloChat('∞')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Infinito">∞</button>
+                                    <button type="button" onclick="inserirSimboloChat('±')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Mais ou menos">±</button>
+                                    <button type="button" onclick="inserirSimboloChat('≈')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Aproximadamente">≈</button>
+                                    <button type="button" onclick="inserirSimboloChat('≤')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Menor ou igual">≤</button>
+                                    <button type="button" onclick="inserirSimboloChat('≥')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Maior ou igual">≥</button>
+                                    <button type="button" onclick="inserirSimboloChat('≠')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Diferente">≠</button>
+                                    <button type="button" onclick="inserirSimboloChat('∂')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Derivada parcial">∂</button>
+                                    <button type="button" onclick="inserirSimboloChat('∇')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Gradiente / Nabla">∇</button>
+                                    <button type="button" onclick="inserirSimboloChat('θ')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Teta (ângulo)">θ</button>
+                                    <button type="button" onclick="inserirSimboloChat('λ')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Lambda (autovalor / comprimento de onda)">λ</button>
+                                    <button type="button" onclick="inserirSimboloChat('∈')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Pertence">∈</button>
+                                    <button type="button" onclick="inserirSimboloChat('∉')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Não pertence">∉</button>
+                                    <button type="button" onclick="inserirSimboloChat('∪')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="União">∪</button>
+                                    <button type="button" onclick="inserirSimboloChat('∩')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Interseção">∩</button>
+                                    <button type="button" onclick="inserirSimboloChat('∀')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Para todo">∀</button>
+                                    <button type="button" onclick="inserirSimboloChat('∃')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Existe">∃</button>
                                 </div>
                             </div>
 
@@ -1903,6 +1909,7 @@
 
         function inicializarRenderizacaoKatex() {
             renderizarKatexElemento(document.body);
+            popularAtalhosLatex();
         }
 
         function renderizarKatexElemento(el) {
@@ -3227,8 +3234,47 @@
         }
 
         // =====================================================================
+        // =====================================================================
         // 9. CHAT DA COMUNIDADE, LATEX, EMOJIS E MODERAÇÃO
         // =====================================================================
+        const ATALHOS_LATEX_CHAT = [
+            { titulo: 'Fração (a/b)', preview: '\\frac{a}{b}', snippet: '$\\frac{}{}$', cursorOffset: 7 },
+            { titulo: 'Raiz Quadrada', preview: '\\sqrt{x}', snippet: '$\\sqrt{}$', cursorOffset: 7 },
+            { titulo: 'Raiz Enésima', preview: '\\sqrt[n]{x}', snippet: '$\\sqrt[]{}$', cursorOffset: 7 },
+            { titulo: 'Potência / Expoente', preview: 'x^{b}', snippet: '$^{}$', cursorOffset: 3 },
+            { titulo: 'Índice Subscrito', preview: 'x_{a}', snippet: '$_{}$', cursorOffset: 3 },
+            { titulo: 'Subscrito e Sobrescrito', preview: 'x_{a}^{b}', snippet: '$_{}^{}$', cursorOffset: 3 },
+            { titulo: 'Integral Definida', preview: '\\int_{a}^{b}', snippet: '$\\int_{}^{} \\, dx$', cursorOffset: 7 },
+            { titulo: 'Integral de Linha Fechada', preview: '\\oint_{a}^{b}', snippet: '$\\oint_{}^{} \\, ds$', cursorOffset: 8 },
+            { titulo: 'Somatório', preview: '\\sum_{a}^{b}', snippet: '$\\sum_{}^{}$', cursorOffset: 7 },
+            { titulo: 'Produtório', preview: '\\prod_{a}^{b}', snippet: '$\\prod_{}^{}$', cursorOffset: 8 },
+            { titulo: 'Limite (a → b)', preview: '\\lim_{a \\to b}', snippet: '$\\lim_{ \\to }$', cursorOffset: 6 },
+            { titulo: 'Derivada (dy/dx)', preview: '\\frac{dy}{dx}', snippet: '$\\frac{dy}{dx}$', cursorOffset: 14 },
+            { titulo: 'Derivada Parcial', preview: '\\frac{\\partial y}{\\partial x}', snippet: '$\\frac{\\partial }{\\partial }$', cursorOffset: 16 },
+            { titulo: 'Vetor', preview: '\\vec{x}', snippet: '$\\vec{}$', cursorOffset: 6 },
+            { titulo: 'Média / Barra Superior', preview: '\\bar{x}', snippet: '$\\bar{}$', cursorOffset: 6 },
+            { titulo: 'Versor / Chapéu', preview: '\\hat{x}', snippet: '$\\hat{}$', cursorOffset: 6 },
+            { titulo: 'Parênteses Ajustáveis', preview: '\\left( x \\right)', snippet: '$\\left(  \\right)$', cursorOffset: 8 },
+            { titulo: 'Colchetes Ajustáveis', preview: '\\left[ x \\right]', snippet: '$\\left[  \\right]$', cursorOffset: 8 },
+            { titulo: 'Chaves Ajustáveis', preview: '\\left\\{ x \\right\\}', snippet: '$\\left\\{  \\right\\}$', cursorOffset: 9 },
+            { titulo: 'Fórmula de Bhaskara', preview: '\\frac{-b \\pm \\sqrt{\\Delta}}{2a}', snippet: '$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$', cursorOffset: 39 }
+        ];
+
+        function escaparHTMLChat(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function estaDentroDeDelimitadorMatematica(texto, pos) {
+            const antes = texto.slice(0, pos);
+            const cifroes = (antes.match(/(?<!\\)\$/g) || []).length;
+            return cifroes % 2 === 1;
+        }
+
         function filtrarChatDisciplina(area) {
             estadoApp.chatFiltroArea = area;
             document.querySelectorAll(".chat-tab-btn").forEach(btn => {
@@ -3256,18 +3302,22 @@
 
             document.getElementById("chatContadorMensagens").textContent = `${filtradas.length} mensage${filtradas.length === 1 ? "m" : "ns"}`;
 
-            const fixadas = filtradas.filter(m => m.fixada);
+            const podeModerar = Boolean(estadoApp.equipeDocente || estadoApp.senhaAdminAtiva);
+
+            const fixadas = filtradas.filter(m => m.fixada === true || String(m.fixada).toLowerCase() === "true");
             if (fixadas.length > 0) {
                 bannerFixadas.classList.remove("hidden");
                 bannerFixadas.innerHTML = fixadas.map(f => `
                     <div class="flex items-center justify-between gap-2 text-xs text-amp-dark">
                         <div class="flex items-center gap-2 truncate">
                             <i class="ph-fill ph-push-pin text-amp-vibrant shrink-0"></i>
-                            <span class="font-bold">${f.autor}:</span>
-                            <span class="truncate">${f.texto}</span>
+                            <span class="font-bold">${escaparHTMLChat(f.autor)}:</span>
+                            <span class="truncate">${escaparHTMLChat(f.texto)}</span>
                         </div>
+                        ${podeModerar ? `<button type="button" onclick="modFixarMensagem('${f.id}', false)" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 shrink-0" title="Desafixar mensagem">Desafixar</button>` : ""}
                     </div>
                 `).join("");
+                renderizarKatexElemento(bannerFixadas);
             } else {
                 bannerFixadas.classList.add("hidden");
             }
@@ -3282,39 +3332,48 @@
             }
 
             lista.innerHTML = filtradas.map(msg => {
-                const ehTutor = msg.isTutor;
+                const ehTutor = msg.isTutor === true || String(msg.isTutor).toLowerCase() === "true";
+                const ehFixada = msg.fixada === true || String(msg.fixada).toLowerCase() === "true";
                 const badgeEquipe = ehTutor
-                    ? `<span class="px-2 py-0.5 rounded bg-amp-dark text-cyan-300 text-[10px] font-bold uppercase">${msg.cargoEquipe || "Equipe"}</span>`
-                    : `<span class="px-2 py-0.5 rounded bg-sky-100 text-amp-medium text-[10px] font-bold uppercase">${NOMES_AREAS[msg.area] || msg.area}</span>`;
+                    ? `<span class="px-2 py-0.5 rounded bg-amp-dark text-cyan-300 text-[10px] font-bold uppercase">${escaparHTMLChat(msg.cargoEquipe || "Equipe")}</span>`
+                    : `<span class="px-2 py-0.5 rounded bg-sky-100 text-amp-medium text-[10px] font-bold uppercase">${escaparHTMLChat(NOMES_AREAS[msg.area] || msg.area)}</span>`;
 
-                const linkPdf = msg.urlMidia
-                    ? `<a href="${msg.urlMidia}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-amp-medium text-xs font-bold hover:bg-sky-100"><i class="ph-bold ph-file-pdf"></i> ${msg.nomeMidia || "Documento Anexo"}</a>`
+                const blocoResposta = msg.replyToAutor
+                    ? `<div class="bg-slate-100/90 border-l-2 border-amp-vibrant px-2.5 py-1.5 rounded-r-lg text-[11px] text-slate-600 mb-1">
+                        <span class="font-bold text-amp-dark">${escaparHTMLChat(msg.replyToAutor)}</span>
+                        <p class="truncate text-slate-500">${escaparHTMLChat(msg.replyToTrecho || "")}</p>
+                       </div>`
                     : "";
 
-                const acoesMod = (estadoApp.equipeDocente || estadoApp.senhaAdminAtiva) ? `
-                    <button type="button" onclick="modFixarMensagem('${msg.id}', ${!msg.fixada})" class="text-slate-400 hover:text-amp-vibrant" title="Fixar/Desafixar"><i class="ph-bold ph-push-pin"></i></button>
-                    <button type="button" onclick="modExcluirMensagem('${msg.id}')" class="text-slate-400 hover:text-rose-600" title="Excluir"><i class="ph-bold ph-trash"></i></button>
+                const linkPdf = msg.urlMidia
+                    ? `<a href="${escaparHTMLChat(msg.urlMidia)}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-amp-medium text-xs font-bold hover:bg-sky-100"><i class="ph-bold ph-file-pdf"></i> ${escaparHTMLChat(msg.nomeMidia || "Documento Anexo")}</a>`
+                    : "";
+
+                const acoesMod = podeModerar ? `
+                    <button type="button" onclick="modFixarMensagem('${msg.id}', ${!ehFixada})" class="${ehFixada ? 'text-amp-vibrant' : 'text-slate-400'} hover:text-amp-vibrant" title="${ehFixada ? 'Desafixar mensagem' : 'Fixar no topo'}"><i class="ph-bold ph-push-pin"></i></button>
+                    <button type="button" onclick="modExcluirMensagem('${msg.id}')" class="text-slate-400 hover:text-rose-600" title="Excluir mensagem"><i class="ph-bold ph-trash"></i></button>
                 ` : "";
 
                 return `
                     <div class="p-4 rounded-2xl ${ehTutor ? "bg-sky-50/90 border-sky-200" : "bg-white border-amp-border"} border shadow-2xs space-y-1.5">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <span class="font-display font-bold text-xs sm:text-sm text-amp-dark">${msg.autor}</span>
+                                <span class="font-display font-bold text-xs sm:text-sm text-amp-dark">${escaparHTMLChat(msg.autor)}</span>
                                 ${badgeEquipe}
                             </div>
                             <div class="flex items-center gap-2 text-[11px] text-slate-400">
-                                <span>${msg.horario || ""}</span>
+                                <span>${escaparHTMLChat(msg.horario || "")}</span>
                                 ${acoesMod}
                             </div>
                         </div>
-                        <div class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line break-words">${msg.texto}</div>
+                        ${blocoResposta}
+                        <div class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line break-words">${escaparHTMLChat(msg.texto)}</div>
                         ${linkPdf}
                         <div class="pt-1 flex items-center gap-4 text-[11px] font-semibold text-slate-500">
                             <button type="button" onclick="curtirMensagemChat('${msg.id}')" class="hover:text-amp-vibrant inline-flex items-center gap-1">
                                 <i class="ph-bold ph-thumbs-up"></i> <span>${msg.curtidas || 0}</span>
                             </button>
-                            <button type="button" onclick="prepararRespostaChat('${msg.id}', '${msg.autor.replace(/'/g, "\\'")}', '${msg.texto.slice(0, 45).replace(/'/g, "\\'")}')" class="hover:text-amp-dark inline-flex items-center gap-1">
+                            <button type="button" data-msg-id="${msg.id}" onclick="prepararRespostaPorId('${msg.id}')" class="hover:text-amp-dark inline-flex items-center gap-1">
                                 <i class="ph-bold ph-arrow-bend-up-left"></i> Responder
                             </button>
                         </div>
@@ -3334,6 +3393,11 @@
             const autor = estadoApp.equipeDocente
                 ? estadoApp.equipeDocente.nome
                 : document.getElementById("chatInputNome").value.trim();
+            if (!autor) {
+                mostrarToast("Por favor, informe seu nome antes de enviar.", "aviso");
+                return;
+            }
+
             const area = document.getElementById("chatSelectDisciplina").value;
             const horario = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
             const novaMsg = {
@@ -3345,7 +3409,10 @@
                 isTutor: Boolean(estadoApp.equipeDocente),
                 cargoEquipe: estadoApp.equipeDocente?.cargo || "",
                 curtidas: 0,
-                fixada: false
+                fixada: false,
+                replyToId: estadoApp.respostaAlvo?.id || "",
+                replyToAutor: estadoApp.respostaAlvo?.autor || "",
+                replyToTrecho: estadoApp.respostaAlvo?.trecho || ""
             };
 
             estadoApp.mensagensChat.push(novaMsg);
@@ -3385,9 +3452,12 @@
             }
         }
 
-        function prepararRespostaChat(id, autor, trecho) {
-            estadoApp.respostaAlvo = { id, autor };
-            document.getElementById("respostaAlvoAutor").textContent = autor;
+        function prepararRespostaPorId(id) {
+            const msg = estadoApp.mensagensChat.find(m => String(m.id) === String(id));
+            if (!msg) return;
+            const trecho = (msg.texto || "").slice(0, 60);
+            estadoApp.respostaAlvo = { id: msg.id, autor: msg.autor, trecho };
+            document.getElementById("respostaAlvoAutor").textContent = msg.autor;
             document.getElementById("respostaAlvoTrecho").textContent = trecho;
             const barra = document.getElementById("barraContextoResposta");
             barra.classList.remove("hidden");
@@ -3408,7 +3478,16 @@
             document.getElementById("btnNovasMensagensChat")?.classList.add("hidden");
         }
 
-        function verificarScrollChat() {}
+        function verificarScrollChat() {
+            const lista = document.getElementById("listaMensagensChat");
+            const btn = document.getElementById("btnNovasMensagensChat");
+            if (!lista || !btn) return;
+            const pertoDoFim = lista.scrollHeight - lista.scrollTop - lista.clientHeight < 60;
+            if (pertoDoFim) {
+                btn.classList.add("hidden");
+                btn.classList.remove("flex");
+            }
+        }
 
         function lidarTecladoChat(e) {
             if (e.key === "Enter" && !e.shiftKey) {
@@ -3420,48 +3499,131 @@
         function atualizarPreviewLatexChat() {
             const txt = document.getElementById("chatTextoMensagem").value;
             const cont = document.getElementById("containerPreviewLatex");
+            const avisoCifrao = document.getElementById("avisoCifraoLatex");
             if (!txt.includes("$")) {
                 cont.classList.add("hidden");
                 return;
             }
             cont.classList.remove("hidden");
+            const cifroesSimples = (txt.match(/(?<!\\)\$/g) || []).length;
+            if (avisoCifrao) {
+                avisoCifrao.classList.toggle("hidden", cifroesSimples % 2 === 0);
+            }
             const el = document.getElementById("conteudoPreviewLatex");
-            el.textContent = txt;
+            el.innerHTML = escaparHTMLChat(txt);
             renderizarKatexElemento(el);
         }
 
+        // ABERTURA EXCLUSIVA: AO ABRIR SÍMBOLOS, FECHA ATALHOS LATEX E VICE-VERSA
         function alternarPainelSimbolos() {
-            document.getElementById("painelSimbolosMatematicos").classList.toggle("hidden");
+            const painelSimb = document.getElementById("painelSimbolosMatematicos");
+            const painelLatex = document.getElementById("painelAtalhosLatex");
+            const setaSimb = document.getElementById("iconeSetaSimbolos");
+            const setaLatex = document.getElementById("iconeSetaLatex");
+            const btnSimb = document.getElementById("btnToggleSimbolos");
+            const btnLatex = document.getElementById("btnToggleAtalhosLatex");
+
+            const abrindo = painelSimb.classList.contains("hidden");
+            if (abrindo) {
+                painelLatex.classList.add("hidden");
+                setaLatex?.classList.remove("rotate-180");
+                btnLatex?.setAttribute("aria-expanded", "false");
+
+                painelSimb.classList.remove("hidden");
+                setaSimb?.classList.add("rotate-180");
+                btnSimb?.setAttribute("aria-expanded", "true");
+            } else {
+                painelSimb.classList.add("hidden");
+                setaSimb?.classList.remove("rotate-180");
+                btnSimb?.setAttribute("aria-expanded", "false");
+            }
         }
 
         function alternarPainelAtalhosLatex() {
-            document.getElementById("painelAtalhosLatex").classList.toggle("hidden");
+            const painelSimb = document.getElementById("painelSimbolosMatematicos");
+            const painelLatex = document.getElementById("painelAtalhosLatex");
+            const setaSimb = document.getElementById("iconeSetaSimbolos");
+            const setaLatex = document.getElementById("iconeSetaLatex");
+            const btnSimb = document.getElementById("btnToggleSimbolos");
+            const btnLatex = document.getElementById("btnToggleAtalhosLatex");
+
+            const abrindo = painelLatex.classList.contains("hidden");
+            if (abrindo) {
+                painelSimb.classList.add("hidden");
+                setaSimb?.classList.remove("rotate-180");
+                btnSimb?.setAttribute("aria-expanded", "false");
+
+                popularAtalhosLatex();
+                painelLatex.classList.remove("hidden");
+                setaLatex?.classList.add("rotate-180");
+                btnLatex?.setAttribute("aria-expanded", "true");
+            } else {
+                painelLatex.classList.add("hidden");
+                setaLatex?.classList.remove("rotate-180");
+                btnLatex?.setAttribute("aria-expanded", "false");
+            }
         }
 
         function inserirSimboloChat(simbolo) {
             const ta = document.getElementById("chatTextoMensagem");
-            const pos = ta.selectionStart || ta.value.length;
-            ta.value = ta.value.slice(0, pos) + simbolo + ta.value.slice(pos);
+            const inicio = ta.selectionStart ?? ta.value.length;
+            const fim = ta.selectionEnd ?? ta.value.length;
+            ta.value = ta.value.slice(0, inicio) + simbolo + ta.value.slice(fim);
             ta.focus();
+            ta.selectionStart = ta.selectionEnd = inicio + simbolo.length;
+            atualizarPreviewLatexChat();
+        }
+
+        function inserirAtalhoLatexChat(indice) {
+            const item = ATALHOS_LATEX_CHAT[indice];
+            if (!item) return;
+
+            const ta = document.getElementById("chatTextoMensagem");
+            const inicio = ta.selectionStart ?? ta.value.length;
+            const fim = ta.selectionEnd ?? ta.value.length;
+            const textoAtual = ta.value;
+
+            const dentroDeFormula = estaDentroDeDelimitadorMatematica(textoAtual, inicio);
+            let snippetFinal = item.snippet;
+            let offsetFinal = item.cursorOffset;
+
+            if (dentroDeFormula && snippetFinal.startsWith("$") && snippetFinal.endsWith("$")) {
+                snippetFinal = snippetFinal.slice(1, -1);
+                offsetFinal = Math.max(0, offsetFinal - 1);
+            }
+
+            const precisaEspaco = !dentroDeFormula && inicio > 0 && !/\s/.test(textoAtual[inicio - 1]);
+            const prefixo = precisaEspaco ? " " : "";
+            const textoInserir = prefixo + snippetFinal;
+
+            ta.value = textoAtual.slice(0, inicio) + textoInserir + textoAtual.slice(fim);
+            ta.focus();
+            ta.selectionStart = ta.selectionEnd = inicio + prefixo.length + offsetFinal;
             atualizarPreviewLatexChat();
         }
 
         function popularAtalhosLatex() {
-            const atalhos = [
-                { label: "Fração", cod: "$\\frac{a}{b}$" },
-                { label: "Raiz", cod: "$\\sqrt{x}$" },
-                { label: "Integral", cod: "$\\int_{a}^{b} f(x)\\,dx$" },
-                { label: "Limite", cod: "$\\lim_{x \\to 0}$" },
-                { label: "Somatório", cod: "$\\sum_{i=1}^{n} i$" },
-                { label: "Derivada", cod: "$\\frac{df}{dx}$" },
-                { label: "Vetor", cod: "$\\vec{v}$" },
-                { label: "Matriz", cod: "$\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$" }
-            ];
             const grid = document.getElementById("gridAtalhosLatex");
-            if (grid) {
-                grid.innerHTML = atalhos.map(a =>
-                    `<button type="button" onclick="inserirSimboloChat('${a.cod.replace(/\\/g, "\\\\")}')" class="px-2 py-1.5 rounded-lg bg-white hover:bg-sky-100 text-[11px] font-bold text-amp-dark border border-sky-200 truncate">${a.label}</button>`
-                ).join("");
+            if (!grid || grid.dataset.renderizado === "true") return;
+
+            grid.innerHTML = ATALHOS_LATEX_CHAT.map((item, idx) => `
+                <button 
+                    type="button" 
+                    onclick="inserirAtalhoLatexChat(${idx})" 
+                    title="${escaparHTMLChat(item.titulo)} — Insere: ${escaparHTMLChat(item.snippet)}"
+                    class="h-10 px-1 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-amp-dark border border-sky-200/80 hover:border-amp-vibrant shadow-2xs transition-all overflow-hidden cursor-pointer"
+                >
+                    <span class="latex-btn-preview-chat text-[11px] pointer-events-none" data-latex="${escaparHTMLChat(item.preview)}">${escaparHTMLChat(item.preview)}</span>
+                </button>
+            `).join("");
+
+            if (typeof katex !== "undefined") {
+                grid.querySelectorAll(".latex-btn-preview-chat").forEach(el => {
+                    try {
+                        katex.render(el.dataset.latex, el, { throwOnError: false, displayMode: false });
+                    } catch (e) {}
+                });
+                grid.dataset.renderizado = "true";
             }
         }
 
@@ -3471,13 +3633,36 @@
         }
 
         function popularEmojisChat() {
-            const emojis = ["😀", "🤓", "👏", "🚀", "💡", "📐", "⚛️", "🧪", "💻", "🩺", "📷", "✅", "🔥", "🎯", "📚", "🙌"];
+            const categorias = [
+                { icone: "😀", emojis: ["😀", "😄", "😁", "😅", "😂", "😉", "😊", "😇", "🥰", "😍", "🤩", "🤔", "🤨", "😐", "😮", "🥳"] },
+                { icone: "🎓", emojis: ["🤓", "🧐", "💡", "📚", "📖", "✏️", "📝", "📐", "📏", "🧮", "🔬", "🔭", "🧪", "🧬", "💻", "🩺"] },
+                { icone: "👍", emojis: ["👍", "👏", "🙌", "🤝", "✌️", "🤞", "💪", "🎯", "🚀", "⭐", "🌟", "🔥", "✅", "❌", "⚠️", "❓"] }
+            ];
+            const abas = document.getElementById("abasCategoriasEmoji");
             const grid = document.getElementById("gridEmojisChat");
-            if (grid) {
-                grid.innerHTML = emojis.map(em =>
-                    `<button type="button" onclick="inserirSimboloChat('${em}')" class="hover:bg-slate-100 rounded p-1">${em}</button>`
+            if (!grid) return;
+
+            const renderizarCategoria = (idx) => {
+                if (abas) {
+                    abas.innerHTML = categorias.map((c, i) => `
+                        <button type="button" onclick="event.stopPropagation(); selecionarAbaEmojiChat(${i})" class="flex-1 py-1 rounded-lg ${i === idx ? 'bg-white shadow-2xs' : 'opacity-60 hover:opacity-100'}">${c.icone}</button>
+                    `).join("");
+                }
+                grid.innerHTML = categorias[idx].emojis.map(em =>
+                    `<button type="button" onclick="inserirSimboloChat('${em}')" class="hover:bg-slate-100 rounded p-1 cursor-pointer">${em}</button>`
                 ).join("");
-            }
+            };
+
+            window.selecionarAbaEmojiChat = renderizarCategoria;
+            renderizarCategoria(0);
+
+            document.addEventListener("click", (ev) => {
+                const painel = document.getElementById("painelEmojisChat");
+                const btn = document.getElementById("btnAbrirEmojisChat");
+                if (painel && !painel.classList.contains("hidden") && !painel.contains(ev.target) && !btn?.contains(ev.target)) {
+                    painel.classList.add("hidden");
+                }
+            });
         }
 
         function selecionarArquivoAnexoChat(e) {
