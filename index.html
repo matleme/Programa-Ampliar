@@ -440,15 +440,59 @@
                     </div>
                 </div>
 
-                <!-- NAVEGAÇÃO ENTRE CURSOS (Desktop) -->
-                <nav class="hidden lg:flex items-center gap-1">
-                    <button onclick="voltarParaInicio()" data-nav="inicio" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium bg-white/15 text-white transition-colors">Início</button>
-                    <button onclick="iniciarAcessoTrilha('matematica')" data-nav="matematica" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">Matemática</button>
-                    <button onclick="iniciarAcessoTrilha('fisica')" data-nav="fisica" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">Física</button>
-                    <button onclick="iniciarAcessoTrilha('quimica')" data-nav="quimica" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">Química</button>
-                    <button onclick="iniciarAcessoTrilha('tecnologia')" data-nav="tecnologia" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">Tecnologia</button>
-                    <button onclick="iniciarAcessoTrilha('saude')" data-nav="saude" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">Saúde</button>
-                    <button onclick="iniciarAcessoTrilha('fotografia')" data-nav="fotografia" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">Fotografia</button>
+                <!-- NAVEGAÇÃO ENTRE CURSOS (Menu Telescópico Desktop) -->
+                <nav class="hidden md:flex items-center gap-1.5 shrink-0">
+                    <button onclick="voltarParaInicio()" data-nav="inicio" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-white/15 hover:bg-white/20 text-white transition-colors cursor-pointer">
+                        Início
+                    </button>
+
+                    <div class="relative" id="containerDropdownAreas">
+                        <button 
+                            type="button"
+                            id="btnDropdownAreas"
+                            onclick="alternarDropdownAreas(event)"
+                            aria-expanded="false"
+                            class="px-3.5 py-2 rounded-xl text-sm font-semibold text-sky-100 hover:text-white bg-white/5 hover:bg-white/15 border border-white/15 inline-flex items-center gap-2 transition-all cursor-pointer"
+                        >
+                            <i class="ph-bold ph-squares-four text-cyan-300 text-base"></i>
+                            <span>Áreas do Conhecimento</span>
+                            <i id="iconeSetaDropdownAreas" class="ph-bold ph-caret-down text-xs text-cyan-200 transition-transform duration-200"></i>
+                        </button>
+
+                        <!-- Painel Telescópico com os Cursos -->
+                        <div 
+                            id="menuDropdownAreas" 
+                            class="hidden absolute right-0 mt-2.5 w-64 rounded-2xl bg-[#041C32]/98 backdrop-blur-xl border border-sky-400/25 shadow-2xl p-2 z-50 origin-top-right"
+                        >
+                            <div class="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-cyan-300/80 border-b border-white/10 mb-1">
+                                Selecione uma Área
+                            </div>
+                            <button type="button" onclick="selecionarAreaMenuTelescopico('matematica')" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-sky-100 hover:text-white hover:bg-white/10 flex items-center gap-3 transition-colors cursor-pointer">
+                                <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0"><i class="ph-bold ph-function"></i></span>
+                                <span>Matemática</span>
+                            </button>
+                            <button type="button" onclick="selecionarAreaMenuTelescopico('fisica')" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-sky-100 hover:text-white hover:bg-white/10 flex items-center gap-3 transition-colors cursor-pointer">
+                                <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0"><i class="ph-bold ph-atom"></i></span>
+                                <span>Física</span>
+                            </button>
+                            <button type="button" onclick="selecionarAreaMenuTelescopico('quimica')" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-sky-100 hover:text-white hover:bg-white/10 flex items-center gap-3 transition-colors cursor-pointer">
+                                <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 flex items-center justify-center shrink-0"><i class="ph-bold ph-flask"></i></span>
+                                <span>Química</span>
+                            </button>
+                            <button type="button" onclick="selecionarAreaMenuTelescopico('tecnologia')" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-sky-100 hover:text-white hover:bg-white/10 flex items-center gap-3 transition-colors cursor-pointer">
+                                <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 flex items-center justify-center shrink-0"><i class="ph-bold ph-code"></i></span>
+                                <span>Tecnologia</span>
+                            </button>
+                            <button type="button" onclick="selecionarAreaMenuTelescopico('saude')" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-sky-100 hover:text-white hover:bg-white/10 flex items-center gap-3 transition-colors cursor-pointer">
+                                <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center shrink-0"><i class="ph-bold ph-heartbeat"></i></span>
+                                <span>Saúde</span>
+                            </button>
+                            <button type="button" onclick="selecionarAreaMenuTelescopico('fotografia')" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-sky-100 hover:text-white hover:bg-white/10 flex items-center gap-3 transition-colors cursor-pointer">
+                                <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0"><i class="ph-bold ph-camera"></i></span>
+                                <span>Fotografia</span>
+                            </button>
+                        </div>
+                    </div>
                 </nav>
 
                 <div class="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -481,15 +525,45 @@
                 </div>
             </div>
 
-            <!-- Pílulas de Cursos Mobile / Tablet -->
-            <nav aria-label="Navegação rápida entre cursos" class="lg:hidden pb-3 flex items-center gap-1.5 overflow-x-auto">
-                <button onclick="voltarParaInicio()" data-nav-mobile="inicio" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-amp-dark shadow-xs transition-all">Início</button>
-                <button onclick="iniciarAcessoTrilha('matematica')" data-nav-mobile="matematica" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all">Matemática</button>
-                <button onclick="iniciarAcessoTrilha('fisica')" data-nav-mobile="fisica" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all">Física</button>
-                <button onclick="iniciarAcessoTrilha('quimica')" data-nav-mobile="quimica" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all">Química</button>
-                <button onclick="iniciarAcessoTrilha('tecnologia')" data-nav-mobile="tecnologia" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all">Tecnologia</button>
-                <button onclick="iniciarAcessoTrilha('saude')" data-nav-mobile="saude" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all">Saúde</button>
-                <button onclick="iniciarAcessoTrilha('fotografia')" data-nav-mobile="fotografia" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all">Fotografia</button>
+            <!-- Navegação Telescópica Mobile -->
+            <nav aria-label="Navegação rápida entre cursos" class="md:hidden pb-3 space-y-2">
+                <div class="flex items-center gap-2">
+                    <button onclick="voltarParaInicio()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-amp-dark shadow-xs transition-all">
+                        Início
+                    </button>
+                    <button 
+                        type="button"
+                        onclick="alternarDropdownAreasMobile()"
+                        class="flex-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-sky-100 border border-white/15 flex items-center justify-between transition-all"
+                    >
+                        <span class="inline-flex items-center gap-1.5">
+                            <i class="ph-bold ph-squares-four text-cyan-300"></i>
+                            <span>Áreas do Conhecimento</span>
+                        </span>
+                        <i id="iconeSetaDropdownAreasMobile" class="ph-bold ph-caret-down text-xs transition-transform duration-200"></i>
+                    </button>
+                </div>
+
+                <div id="menuDropdownAreasMobile" class="hidden grid-cols-2 gap-1.5 pt-1">
+                    <button type="button" onclick="selecionarAreaMenuTelescopico('matematica')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white text-left flex items-center gap-2">
+                        <i class="ph-bold ph-function text-sky-300"></i> Matemática
+                    </button>
+                    <button type="button" onclick="selecionarAreaMenuTelescopico('fisica')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white text-left flex items-center gap-2">
+                        <i class="ph-bold ph-atom text-indigo-300"></i> Física
+                    </button>
+                    <button type="button" onclick="selecionarAreaMenuTelescopico('quimica')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white text-left flex items-center gap-2">
+                        <i class="ph-bold ph-flask text-teal-300"></i> Química
+                    </button>
+                    <button type="button" onclick="selecionarAreaMenuTelescopico('tecnologia')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white text-left flex items-center gap-2">
+                        <i class="ph-bold ph-code text-purple-300"></i> Tecnologia
+                    </button>
+                    <button type="button" onclick="selecionarAreaMenuTelescopico('saude')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white text-left flex items-center gap-2">
+                        <i class="ph-bold ph-heartbeat text-rose-300"></i> Saúde
+                    </button>
+                    <button type="button" onclick="selecionarAreaMenuTelescopico('fotografia')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white text-left flex items-center gap-2">
+                        <i class="ph-bold ph-camera text-amber-300"></i> Fotografia
+                    </button>
+                </div>
             </nav>
         </div>
     </header>
@@ -4040,7 +4114,73 @@
             mostrarToast("Você saiu do modo docente.", "aviso");
         }
 
+        function alternarDropdownAreas(e) {
+            if (e) e.stopPropagation();
+            const menu = document.getElementById("menuDropdownAreas");
+            const seta = document.getElementById("iconeSetaDropdownAreas");
+            const btn = document.getElementById("btnDropdownAreas");
+            if (!menu) return;
+
+            const abrindo = menu.classList.contains("hidden");
+            menu.classList.toggle("hidden", !abrindo);
+            if (seta) seta.style.transform = abrindo ? "rotate(180deg)" : "rotate(0deg)";
+            if (btn) btn.setAttribute("aria-expanded", abrindo ? "true" : "false");
+        }
+
+        function fecharDropdownAreas() {
+            const menu = document.getElementById("menuDropdownAreas");
+            const seta = document.getElementById("iconeSetaDropdownAreas");
+            const btn = document.getElementById("btnDropdownAreas");
+            if (menu && !menu.classList.contains("hidden")) {
+                menu.classList.add("hidden");
+                if (seta) seta.style.transform = "rotate(0deg)";
+                if (btn) btn.setAttribute("aria-expanded", "false");
+            }
+        }
+
+        function alternarDropdownAreasMobile() {
+            const menu = document.getElementById("menuDropdownAreasMobile");
+            const seta = document.getElementById("iconeSetaDropdownAreasMobile");
+            if (!menu) return;
+
+            const abrindo = menu.classList.contains("hidden");
+            if (abrindo) {
+                menu.classList.remove("hidden");
+                menu.classList.add("grid");
+                if (seta) seta.style.transform = "rotate(180deg)";
+            } else {
+                menu.classList.add("hidden");
+                menu.classList.remove("grid");
+                if (seta) seta.style.transform = "rotate(0deg)";
+            }
+        }
+
+        function selecionarAreaMenuTelescopico(area) {
+            fecharDropdownAreas();
+            const menuMob = document.getElementById("menuDropdownAreasMobile");
+            const setaMob = document.getElementById("iconeSetaDropdownAreasMobile");
+            if (menuMob) {
+                menuMob.classList.add("hidden");
+                menuMob.classList.remove("grid");
+            }
+            if (setaMob) setaMob.style.transform = "rotate(0deg)";
+
+            iniciarAcessoTrilha(area);
+        }
+
+        document.addEventListener("click", (e) => {
+            const container = document.getElementById("containerDropdownAreas");
+            if (container && !container.contains(e.target)) {
+                fecharDropdownAreas();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") fecharDropdownAreas();
+        });
+
         function lidarCliqueLogo() {
+            fecharDropdownAreas();
             voltarParaInicio();
         }
 
