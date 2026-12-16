@@ -968,41 +968,7 @@
                 </div>
             </section>
 
-            <!-- MATERIAIS / VIDEOAULAS DO CURSO + FILTRO POR MÓDULO -->
-            <section class="space-y-5 pt-2 border-t border-amp-border" aria-label="Conteúdos da trilha selecionada">
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-                    <div>
-                        <h2 id="tituloSecaoVideos" class="font-display text-xl sm:text-2xl font-bold text-amp-dark">
-                            TRILHA AMPLIAR — Matemática
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                            Filtre por módulo/edição ou clique em qualquer atividade abaixo para assistir e fazer anotações.
-                        </p>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-xl border border-amp-border shadow-soft self-start lg:self-auto">
-                        <span class="text-[11px] font-bold text-slate-400 uppercase px-2 flex items-center gap-1">
-                            <i class="ph-bold ph-funnel"></i> Módulo:
-                        </span>
-                        <div id="containerFiltrosModulo" class="flex flex-wrap items-center gap-1"></div>
-                    </div>
-                </div>
-
-                <div id="gridVideos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-
-                <div id="emptyStateVideos" class="hidden bg-white rounded-2xl p-10 text-center border border-amp-border shadow-soft">
-                    <div class="w-14 h-14 rounded-full bg-amp-light text-amp-medium flex items-center justify-center mx-auto mb-3">
-                        <i class="ph-bold ph-magnifying-glass text-2xl"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-slate-800 text-base">Nenhum conteúdo encontrado</h3>
-                    <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                        Ainda não há materiais cadastrados neste filtro ou termo.
-                    </p>
-                    <button onclick="resetarFiltrosTrilha()" class="mt-4 px-4 py-2 bg-amp-medium hover:bg-amp-dark text-white text-xs font-semibold rounded-xl transition-colors">
-                        Mostrar todos os conteúdos do curso
-                    </button>
-                </div>
-            </section>
+            
         </div>
 
         <!-- =================================================================
@@ -2594,7 +2560,8 @@
 
             const nomeArea = NOMES_AREAS[area] || area;
             document.getElementById("badgeTrilhaAtual").textContent = nomeArea;
-            document.getElementById("tituloSecaoVideos").textContent = `TRILHA AMPLIAR — ${nomeArea}`;
+            const tituloVideos = document.getElementById("tituloSecaoVideos");
+            if (tituloVideos) tituloVideos.textContent = `TRILHA AMPLIAR — ${nomeArea}`;
 
             document.querySelectorAll(".switch-curso-btn").forEach(btn => {
                 if (btn.dataset.switch === area) {
@@ -3475,7 +3442,8 @@
         // =====================================================================
         function renderizarVideosTrilha() {
             const area = estadoApp.cursoAtual;
-            if (!area) return;
+            const grid = document.getElementById("gridVideos");
+            if (!area || !grid) return;
 
             const termo = (document.getElementById("searchInput")?.value || "").toLowerCase().trim();
             const aulasArea = estadoApp.aulas.filter(a => String(a.area).toLowerCase() === area);
