@@ -1578,39 +1578,121 @@
         </div>
     </div>
 
-    <!-- MODAL DE FEEDBACK GERAL (AZUL ESCURO) -->
-    <div id="modalFeedback" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#020E1B]/80 backdrop-blur-sm overflow-y-auto">
-        <div class="bg-[#041C32] text-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-sky-400/25 my-auto">
-            <div class="bg-gradient-to-r from-[#021120] to-[#083863] p-6 border-b border-sky-400/20 flex items-center justify-between">
+    <!-- MODAL DE FEEDBACK GERAL (ESTILO CARTÕES DE NOTA + OPÇÃO ANÔNIMA + CORES ORIGINAIS) -->
+    <div id="modalFeedback" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-[#020E1B]/80 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-[#041C32] text-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-sky-400/25 my-auto max-h-[94dvh] flex flex-col">
+            <div class="bg-gradient-to-r from-[#021120] to-[#083863] p-5 sm:p-6 border-b border-sky-400/20 flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-400/15 text-cyan-300 flex items-center justify-center">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-400/15 border border-cyan-300/25 text-cyan-300 flex items-center justify-center shrink-0">
                         <i class="ph-fill ph-chat-teardrop-text text-xl"></i>
                     </div>
                     <div>
-                        <h3 class="font-display font-bold text-lg text-white">Avalie o Programa Ampliar</h3>
-                        <p class="text-xs text-sky-200/85">Sua opinião fortalece nossas trilhas e monitorias</p>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-white">Avalie sua experiência no Programa Ampliar</h3>
+                        <p class="text-xs text-sky-200/85">Sua opinião ajudará a aprimorar nossas trilhas e monitorias</p>
                     </div>
                 </div>
-                <button type="button" onclick="fecharModalFeedback()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                <button type="button" onclick="fecharModalFeedback()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0">
                     <i class="ph-bold ph-x"></i>
                 </button>
             </div>
 
-            <form onsubmit="enviarFeedbackPrograma(event)" class="p-6 space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div class="space-y-1">
-                        <label for="fbNome" class="block text-xs font-bold text-sky-100">Seu Nome</label>
-                        <input type="text" id="fbNome" required placeholder="Nome completo" class="w-full text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white rounded-xl px-3.5 py-2 outline-none">
+            <form onsubmit="enviarFeedbackPrograma(event)" class="p-5 sm:p-6 space-y-5 overflow-y-auto scrollbar-dark">
+                <!-- Bloco de Identificação / Envio Anônimo -->
+                <div class="rounded-2xl bg-[#062846] border border-sky-400/25 p-3.5 space-y-3">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-8 h-8 rounded-full bg-cyan-400/15 text-cyan-300 flex items-center justify-center shrink-0">
+                                <i id="fbIconeIdentidade" class="ph-bold ph-user-circle text-lg"></i>
+                            </div>
+                            <span id="fbTextoIdentidade" class="text-xs sm:text-sm text-sky-100 truncate">
+                                Enviando com <strong class="text-white">Identificação</strong>
+                            </span>
+                        </div>
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none shrink-0 bg-[#041C32] px-3 py-1.5 rounded-xl border border-sky-400/30 hover:border-cyan-300/60 transition-colors">
+                            <input type="checkbox" id="fbAnonimo" onchange="alternarModoAnonimoFeedback()" class="w-4 h-4 accent-cyan-400 cursor-pointer">
+                            <span class="text-xs font-bold text-cyan-200">Anônimo</span>
+                        </label>
                     </div>
-                    <div class="space-y-1">
-                        <label for="fbRa" class="block text-xs font-bold text-sky-100">RA</label>
-                        <input type="text" id="fbRa" required placeholder="Ex: 21045892-5" class="w-full text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white rounded-xl px-3.5 py-2 outline-none">
+
+                    <div id="fbCamposIdentificacao" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-white/10">
+                        <div class="space-y-1">
+                            <label for="fbNome" class="block text-[11px] font-bold text-sky-200">Seu Nome <span class="text-rose-400">*</span></label>
+                            <input type="text" id="fbNome" required placeholder="Nome completo" class="w-full text-xs sm:text-sm bg-[#041C32] border border-sky-400/30 focus:border-cyan-300 text-white placeholder-sky-300/40 rounded-xl px-3 py-2 outline-none">
+                        </div>
+                        <div class="space-y-1">
+                            <label for="fbRa" class="block text-[11px] font-bold text-sky-200">RA <span class="text-rose-400">*</span></label>
+                            <input type="text" id="fbRa" required inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')" placeholder="Ex: 21045892-5" class="w-full text-xs sm:text-sm bg-[#041C32] border border-sky-400/30 focus:border-cyan-300 text-white placeholder-sky-300/40 rounded-xl px-3 py-2 outline-none">
+                        </div>
                     </div>
                 </div>
+
+                <!-- Pergunta 1: Cartões de 1 a 5 -->
+                <div class="space-y-2">
+                    <label class="block text-xs sm:text-sm font-bold text-sky-100">
+                        1. O quanto você gostou do formato da plataforma? <span class="text-rose-400">*</span>
+                    </label>
+                    <input type="hidden" id="fbNotaFormato" required>
+                    <div id="grupoNotaFormato" class="grid grid-cols-5 gap-2">
+                        <button type="button" onclick="selecionarNotaFeedback('Formato', 1)" data-nota="1" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
+                            <span class="font-display font-extrabold text-base sm:text-lg text-white">1</span>
+                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Não gostei</span>
+                        </button>
+                        <button type="button" onclick="selecionarNotaFeedback('Formato', 2)" data-nota="2" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
+                            <span class="font-display font-extrabold text-base sm:text-lg text-white">2</span>
+                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Regular</span>
+                        </button>
+                        <button type="button" onclick="selecionarNotaFeedback('Formato', 3)" data-nota="3" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
+                            <span class="font-display font-extrabold text-base sm:text-lg text-white">3</span>
+                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Bom</span>
+                        </button>
+                        <button type="button" onclick="selecionarNotaFeedback('Formato', 4)" data-nota="4" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
+                            <span class="font-display font-extrabold text-base sm:text-lg text-white">4</span>
+                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Muito bom</span>
+                        </button>
+                        <button type="button" onclick="selecionarNotaFeedback('Formato', 5)" data-nota="5" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
+                            <span class="font-display font-extrabold text-base sm:text-lg text-white">5</span>
+                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Excelente</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pergunta 2: Cartões de 1 a 5 -->
+                <div class="space-y-2">
+                    <label class="block text-xs sm:text-sm font-bold text-sky-100">
+                        2. O material e as monitorias contribuíram para o seu aprendizado? <span class="text-rose-400">*</span>
+                    </label>
+                    <input type="hidden" id="fbNotaAprendizado" required>
+                    <div id="grupoNotaAprendizado" class="grid grid-cols-5 gap-2">
+                        <button type="button" onclick="selecionarNotaFeedback('Aprendizado', 1)" data-nota="1" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
+                            <span class="font-display font-extrabold text-base sm:text-lg text-white">1</span>
+                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Pouco</span>
+                        </button>
+                        <button type="button" onclick="selecionarNotaFeedback('Aprendizado', 2)" data-nota="2" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
+                            <span class="font-display font-extrabold text-base sm:text-lg text-white">2</span>
+                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Razoável</span>
+                        </button>
+                        <button type="button" onclick="selecionarNotaFeedback('Aprendizado', 3)" data-nota="3" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
+                            <span class="font-display font-extrabold text-base sm:text-lg text-white">3</span>
+                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Ajudou</span>
+                        </button>
+                        <button type="button" onclick="selecionarNotaFeedback('Aprendizado', 4)" data-nota="4" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
+                            <span class="font-display font-extrabold text-base sm:text-lg text-white">4</span>
+                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Bastante</span>
+                        </button>
+                        <button type="button" onclick="selecionarNotaFeedback('Aprendizado', 5)" data-nota="5" class="fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer">
+                            <span class="font-display font-extrabold text-base sm:text-lg text-white">5</span>
+                            <span class="text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5">Essencial</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pergunta 3: Área / Curso e Disciplina Específica -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="space-y-1">
-                        <label for="fbCursoAluno" class="block text-xs font-bold text-sky-100">Seu Curso</label>
-                        <select id="fbCursoAluno" required class="w-full text-sm bg-[#062846] border border-sky-400/30 text-white rounded-xl px-3 py-2 outline-none">
+                        <label for="fbCursoAluno" class="block text-xs font-bold text-sky-100">
+                            3. Área / Curso <span class="text-rose-400">*</span>
+                        </label>
+                        <select id="fbCursoAluno" required class="w-full text-xs sm:text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white rounded-xl px-3.5 py-2.5 outline-none">
                             <option value="Matemática">Matemática</option>
                             <option value="Física">Física</option>
                             <option value="Química">Química</option>
@@ -1621,23 +1703,27 @@
                         </select>
                     </div>
                     <div class="space-y-1">
-                        <label for="fbNotaGeral" class="block text-xs font-bold text-sky-100">Satisfação Geral (1 a 5)</label>
-                        <select id="fbNotaGeral" required class="w-full text-sm bg-[#062846] border border-sky-400/30 text-white rounded-xl px-3 py-2 outline-none">
-                            <option value="5">5 - Excelente</option>
-                            <option value="4">4 - Muito Bom</option>
-                            <option value="3">3 - Bom</option>
-                            <option value="2">2 - Regular</option>
-                            <option value="1">1 - Precisa Melhorar</option>
-                        </select>
+                        <label for="fbDisciplinaEspecifica" class="block text-xs font-bold text-sky-100">
+                            Disciplina específica <span class="text-sky-300/65 font-normal">(opcional)</span>
+                        </label>
+                        <input type="text" id="fbDisciplinaEspecifica" placeholder="Ex: Cálculo I, Estatística..." class="w-full text-xs sm:text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white placeholder-sky-300/40 rounded-xl px-3.5 py-2.5 outline-none">
                     </div>
                 </div>
+
+                <!-- Pergunta 4: Sugestões de melhoria -->
                 <div class="space-y-1">
-                    <label for="fbSugestoes" class="block text-xs font-bold text-sky-100">Sugestões de temas, monitorias ou melhorias</label>
-                    <textarea id="fbSugestoes" rows="3" required placeholder="Conte o que você gostaria de ver nas próximas edições..." class="w-full text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white rounded-xl p-3 outline-none resize-none"></textarea>
+                    <label for="fbSugestoes" class="block text-xs font-bold text-sky-100">
+                        4. Sugestões de melhoria <span class="text-sky-300/65 font-normal">(opcional)</span>
+                    </label>
+                    <textarea id="fbSugestoes" rows="3" placeholder="Conte o que podemos melhorar na plataforma ou sugestões para as próximas monitorias e trilhas." class="w-full text-xs sm:text-sm bg-[#062846] border border-sky-400/30 focus:border-cyan-300 text-white placeholder-sky-300/40 rounded-xl p-3 outline-none resize-none"></textarea>
                 </div>
-                <div class="pt-2 flex justify-end gap-2.5">
+
+                <div class="pt-2 border-t border-white/10 flex justify-end gap-2.5">
                     <button type="button" onclick="fecharModalFeedback()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-sky-100">Cancelar</button>
-                    <button type="submit" id="btnEnviarFeedback" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#021120] font-display font-extrabold text-xs sm:text-sm">Enviar Avaliação</button>
+                    <button type="submit" id="btnEnviarFeedback" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#021120] font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg">
+                        <i class="ph-bold ph-paper-plane-right text-base"></i>
+                        <span>Enviar Avaliação</span>
+                    </button>
                 </div>
             </form>
         </div>
@@ -3822,20 +3908,104 @@
         // =====================================================================
         function abrirModalFeedback() {
             const m = document.getElementById("modalFeedback");
+            // Reseta seleção dos cartões de nota
+            document.getElementById("fbNotaFormato").value = "";
+            document.getElementById("fbNotaAprendizado").value = "";
+            document.querySelectorAll(".fb-card-nota").forEach(card => {
+                card.className = "fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer";
+                card.querySelector("span:first-child").className = "font-display font-extrabold text-base sm:text-lg text-white";
+                card.querySelector("span:last-child").className = "text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5";
+            });
+
+            // Preenche automaticamente se o aluno já estiver identificado
+            const chkAnonimo = document.getElementById("fbAnonimo");
+            if (estadoApp.aluno) {
+                chkAnonimo.checked = false;
+                document.getElementById("fbNome").value = estadoApp.aluno.nome || "";
+                document.getElementById("fbRa").value = estadoApp.aluno.ra || "";
+            } else {
+                chkAnonimo.checked = false;
+                document.getElementById("fbNome").value = "";
+                document.getElementById("fbRa").value = "";
+            }
+            alternarModoAnonimoFeedback();
+
+            if (estadoApp.cursoAtual && NOMES_AREAS[estadoApp.cursoAtual]) {
+                document.getElementById("fbCursoAluno").value = NOMES_AREAS[estadoApp.cursoAtual];
+            }
+
             m.classList.remove("hidden");
             m.classList.add("flex");
         }
+
         function fecharModalFeedback() {
             const m = document.getElementById("modalFeedback");
             m.classList.add("hidden");
             m.classList.remove("flex");
         }
 
+        function alternarModoAnonimoFeedback() {
+            const anonimo = document.getElementById("fbAnonimo").checked;
+            const campos = document.getElementById("fbCamposIdentificacao");
+            const inputNome = document.getElementById("fbNome");
+            const inputRa = document.getElementById("fbRa");
+            const textoId = document.getElementById("fbTextoIdentidade");
+            const iconeId = document.getElementById("fbIconeIdentidade");
+
+            if (anonimo) {
+                campos.classList.add("hidden");
+                inputNome.required = false;
+                inputRa.required = false;
+                iconeId.className = "ph-bold ph-detective text-lg";
+                textoId.innerHTML = `Enviando como <strong class="text-cyan-300">Estudante (Anônimo)</strong>`;
+            } else {
+                campos.classList.remove("hidden");
+                inputNome.required = true;
+                inputRa.required = true;
+                iconeId.className = "ph-bold ph-user-circle text-lg";
+                const nomeAtual = inputNome.value.trim();
+                textoId.innerHTML = nomeAtual
+                    ? `Enviando como <strong class="text-white">${escaparHTMLChat(nomeAtual)}</strong>`
+                    : `Enviando com <strong class="text-white">Identificação</strong>`;
+            }
+        }
+
+        function selecionarNotaFeedback(grupo, valor) {
+            const inputHidden = document.getElementById(`fbNota${grupo}`);
+            const container = document.getElementById(`grupoNota${grupo}`);
+            if (!inputHidden || !container) return;
+
+            inputHidden.value = String(valor);
+            container.querySelectorAll(".fb-card-nota").forEach(btn => {
+                const selecionado = Number(btn.dataset.nota) === Number(valor);
+                if (selecionado) {
+                    btn.className = "fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-cyan-400 border-2 border-cyan-200 text-center shadow-lg scale-[1.03] transition-all cursor-pointer";
+                    btn.querySelector("span:first-child").className = "font-display font-extrabold text-base sm:text-lg text-[#021120]";
+                    btn.querySelector("span:last-child").className = "text-[10px] sm:text-[11px] font-bold text-[#021120]/85 leading-tight mt-0.5";
+                } else {
+                    btn.className = "fb-card-nota group flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-[#062846] hover:bg-[#0B4F7A]/60 border border-sky-400/25 text-center transition-all cursor-pointer";
+                    btn.querySelector("span:first-child").className = "font-display font-extrabold text-base sm:text-lg text-white";
+                    btn.querySelector("span:last-child").className = "text-[10px] sm:text-[11px] text-sky-200/80 leading-tight mt-0.5";
+                }
+            });
+        }
+
         async function enviarFeedbackPrograma(e) {
             e.preventDefault();
+            const notaFormato = document.getElementById("fbNotaFormato").value;
+            const notaAprendizado = document.getElementById("fbNotaAprendizado").value;
+
+            if (!notaFormato || !notaAprendizado) {
+                mostrarToast("Por favor, selecione uma nota de 1 a 5 nas perguntas 1 e 2.", "aviso");
+                return;
+            }
+
+            const anonimo = document.getElementById("fbAnonimo").checked;
             const btn = document.getElementById("btnEnviarFeedback");
+            const htmlOriginal = btn.innerHTML;
             btn.disabled = true;
-            btn.textContent = "Enviando...";
+            btn.innerHTML = `<span>Enviando...</span>`;
+
             try {
                 if (URL_API_SHEETS && !URL_API_SHEETS.includes("COLE_AQUI")) {
                     await fetch(URL_API_SHEETS, {
@@ -3843,21 +4013,25 @@
                         body: JSON.stringify({
                             tipo: "feedback",
                             dataHora: new Date().toLocaleString("pt-BR"),
-                            nome: document.getElementById("fbNome").value.trim(),
-                            ra: document.getElementById("fbRa").value.trim(),
+                            nome: anonimo ? "Anônimo" : document.getElementById("fbNome").value.trim(),
+                            ra: anonimo ? "Anônimo" : document.getElementById("fbRa").value.trim(),
                             cursoAluno: document.getElementById("fbCursoAluno").value,
-                            notaFormato: document.getElementById("fbNotaGeral").value,
-                            notaAprendizado: document.getElementById("fbNotaGeral").value,
-                            areaAvaliada: "Geral",
+                            notaFormato,
+                            notaAprendizado,
+                            areaAvaliada: document.getElementById("fbDisciplinaEspecifica").value.trim() || "Geral",
                             melhorias: document.getElementById("fbSugestoes").value.trim()
                         })
                     });
                 }
                 mostrarToast("Avaliação registrada com sucesso! Obrigado pela contribuição.", "sucesso");
+                document.getElementById("fbDisciplinaEspecifica").value = "";
+                document.getElementById("fbSugestoes").value = "";
                 fecharModalFeedback();
+            } catch (err) {
+                mostrarToast("Erro de conexão ao enviar avaliação. Tente novamente.", "erro");
             } finally {
                 btn.disabled = false;
-                btn.textContent = "Enviar Avaliação";
+                btn.innerHTML = htmlOriginal;
             }
         }
 
