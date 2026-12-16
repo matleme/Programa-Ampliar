@@ -841,6 +841,34 @@
                     </button>
                 </div>
             </section>
+
+            <!-- BOTÃO ACHATADO DE CHAMADA PARA MONITORIA (UX CTA) -->
+            <div class="pt-1">
+                <button 
+                    type="button"
+                    onclick="abrirPaginaQueroSerMonitor()"
+                    class="group relative w-full overflow-hidden rounded-2xl bg-gradient-to-r from-[#041C32] via-[#062846] to-[#0B4F7A] hover:from-[#062846] hover:to-[#0284C7] text-white px-5 py-3.5 sm:px-7 sm:py-4 border border-sky-400/30 hover:border-cyan-300 shadow-soft hover:shadow-card-hover transition-all duration-300 flex flex-col sm:flex-row items-center justify-between gap-3 cursor-pointer active:scale-[0.995]"
+                >
+                    <div class="flex items-center gap-3.5">
+                        <span class="w-9 h-9 rounded-xl bg-cyan-400/15 border border-cyan-300/30 text-cyan-300 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                            <i class="ph-bold ph-medal text-lg"></i>
+                        </span>
+                        <div class="text-center sm:text-left">
+                            <span class="font-display font-black text-sm sm:text-base tracking-wider uppercase text-white group-hover:text-cyan-200 transition-colors block leading-tight">
+                                EU QUERO SER MONITOR(A)
+                            </span>
+                            <span class="text-[11px] sm:text-xs text-sky-200/85 block mt-0.5">
+                                Confira editais abertos, benefícios, atribuições e conheça nossa equipe de monitores
+                            </span>
+                        </div>
+                    </div>
+
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 group-hover:bg-cyan-400 text-cyan-200 group-hover:text-amp-navy text-xs font-extrabold tracking-wide transition-all shrink-0">
+                        <span>Ver Editais e Detalhes</span>
+                        <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </span>
+                </button>
+            </div>
         </div>
 
         <!-- =================================================================
@@ -973,6 +1001,300 @@
                     <button onclick="resetarFiltrosTrilha()" class="mt-4 px-4 py-2 bg-amp-medium hover:bg-amp-dark text-white text-xs font-semibold rounded-xl transition-colors">
                         Mostrar todos os conteúdos do curso
                     </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================
+             TELA 3: PÁGINA "EU QUERO SER MONITOR(A)" (EDITAIS + MURAL)
+        ================================================================== -->
+        <div id="telaQueroSerMonitor" class="hidden space-y-8 animate-[fadeIn_0.25s_ease-out]">
+            
+            <!-- Barra Superior de Retorno -->
+            <div class="bg-white/95 backdrop-blur-xs rounded-2xl p-4 sm:p-5 shadow-soft border border-amp-border flex flex-wrap items-center justify-between gap-4">
+                <button 
+                    type="button"
+                    onclick="voltarParaInicio()" 
+                    class="px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-amp-light text-amp-dark text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors border border-amp-border cursor-pointer"
+                >
+                    <i class="ph-bold ph-arrow-left"></i>
+                    <span>Voltar para o início</span>
+                </button>
+                <span class="px-3 py-1 rounded-full bg-sky-100 text-amp-medium text-xs font-bold tracking-wide">
+                    Processo Seletivo de Monitoria • Programa Ampliar
+                </span>
+            </div>
+
+            <!-- Hero Institucional + Card do Edital (edital_teste.pdf) -->
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#041C32] via-[#062846] to-[#0B4F7A] text-white p-6 sm:p-9 shadow-soft border border-sky-400/20">
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+                    <div class="max-w-2xl space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/30 text-cyan-200 text-xs font-bold">
+                            <i class="ph-fill ph-sparkle"></i>
+                            <span>Protagonismo Estudantil • UniCesumar</span>
+                        </div>
+                        <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                            Torne-se Monitor(a) do <span class="text-cyan-300">Programa Ampliar</span>
+                        </h1>
+                        <p class="text-xs sm:text-sm text-sky-100/90 leading-relaxed">
+                            Apoie colegas de diferentes cursos na construção do conhecimento, desenvolva sua didática, aprofunde o domínio na sua área e enriqueça sua trajetória acadêmica e profissional.
+                        </p>
+                    </div>
+
+                    <!-- Box do Edital Oficial (apontando para edital_teste.pdf no GitHub) -->
+                    <div class="lg:w-[360px] shrink-0 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-5 space-y-3.5">
+                        <div class="flex items-start gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-300 flex items-center justify-center shrink-0">
+                                <i class="ph-fill ph-file-pdf text-2xl"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300 block">Documento Oficial</span>
+                                <h2 class="font-display font-bold text-sm sm:text-base text-white leading-snug">
+                                    Edital de Seleção de Monitores
+                                </h2>
+                                <p class="text-[11px] text-sky-200/80 mt-0.5">Cronograma, requisitos e vagas por área</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row lg:flex-col gap-2 pt-1">
+                            <a 
+                                href="edital_teste.pdf" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="w-full py-2.5 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-amp-navy font-display font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-md transition-all"
+                            >
+                                <i class="ph-bold ph-eye text-base"></i>
+                                <span>Visualizar Edital (PDF)</span>
+                            </a>
+                            <a 
+                                href="edital_teste.pdf" 
+                                download="edital_teste.pdf"
+                                class="w-full py-2 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 font-semibold text-xs inline-flex items-center justify-center gap-2 transition-all"
+                            >
+                                <i class="ph-bold ph-download-simple text-sm"></i>
+                                <span>Baixar edital_teste.pdf</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Como Funciona a Seleção (Passo a Passo) -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 border border-amp-border shadow-soft space-y-5">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-amp-light text-amp-vibrant flex items-center justify-center">
+                        <i class="ph-bold ph-list-numbers text-lg"></i>
+                    </span>
+                    <div>
+                        <h2 class="font-display text-lg sm:text-xl font-extrabold text-amp-dark">Como ser Monitor(a)?</h2>
+                        <p class="text-xs text-slate-500">Etapas para participar do processo seletivo</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-amp-border space-y-1.5">
+                        <span class="text-xs font-black text-amp-vibrant">01. LEITURA DO EDITAL</span>
+                        <h3 class="font-display font-bold text-sm text-amp-dark">Confira os Pré-requisitos</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Verifique a disponibilidade de horários, média acadêmica exigida e áreas contempladas.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-amp-border space-y-1.5">
+                        <span class="text-xs font-black text-amp-vibrant">02. INSCRIÇÃO ONLINE</span>
+                        <h3 class="font-display font-bold text-sm text-amp-dark">Preencha o Formulário</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Realize sua inscrição dentro do prazo estipulado no edital anexando seu histórico atualizado.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-amp-border space-y-1.5">
+                        <span class="text-xs font-black text-amp-vibrant">03. AVALIAÇÃO E ENTREVISTA</span>
+                        <h3 class="font-display font-bold text-sm text-amp-dark">Banca Docente</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Apresentação de uma micro-aula ou resolução de problema e conversa com os professores orientadores.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-amp-border space-y-1.5">
+                        <span class="text-xs font-black text-amp-vibrant">04. RESULTADO E INÍCIO</span>
+                        <h3 class="font-display font-bold text-sm text-amp-dark">Capacitação e Atuação</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Após aprovação, você participa do alinhamento pedagógico e inicia seus encontros e pílulas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grade Dupla: Benefícios vs. Obrigações -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Coluna 1: Benefícios -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-amp-border shadow-soft space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center shrink-0">
+                            <i class="ph-bold ph-gift text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-display text-lg font-extrabold text-amp-dark">Benefícios do(a) Monitor(a)</h2>
+                            <p class="text-xs text-slate-500">Vantagens acadêmicas e formativas do programa</p>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-3 text-xs sm:text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <i class="ph-fill ph-check-circle text-emerald-500 text-lg shrink-0 mt-0.5"></i>
+                            <span><strong>Certificação Institucional:</strong> Horas complementares válidas e certificado oficial de monitoria emitido pela UniCesumar.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="ph-fill ph-check-circle text-emerald-500 text-lg shrink-0 mt-0.5"></i>
+                            <span><strong>Aprofundamento Teórico e Prático:</strong> Consolidação dos conteúdos essenciais do curso por meio da prática de ensino.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="ph-fill ph-check-circle text-emerald-500 text-lg shrink-0 mt-0.5"></i>
+                            <span><strong>Mentoria com Docentes:</strong> Acompanhamento direto com professores coordenadores e orientadores da área.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="ph-fill ph-check-circle text-emerald-500 text-lg shrink-0 mt-0.5"></i>
+                            <span><strong>Diferencial no Currículo:</strong> Experiência comprovada em docência, comunicação científica e produção de conteúdo digital.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 2: Obrigações e Compromissos -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-amp-border shadow-soft space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-sky-50 text-amp-vibrant border border-sky-200 flex items-center justify-center shrink-0">
+                            <i class="ph-bold ph-clipboard-text text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-display text-lg font-extrabold text-amp-dark">Obrigações e Atribuições</h2>
+                            <p class="text-xs text-slate-500">Compromissos assumidos durante o ciclo</p>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-3 text-xs sm:text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <i class="ph-fill ph-arrow-circle-right text-amp-vibrant text-lg shrink-0 mt-0.5"></i>
+                            <span><strong>Encontros Síncronos:</strong> Conduzir plantões de dúvidas e revisões ao vivo nos dias e horários estabelecidos.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="ph-fill ph-arrow-circle-right text-amp-vibrant text-lg shrink-0 mt-0.5"></i>
+                            <span><strong>Pílulas de Aprendizagem:</strong> Gravar vídeos curtos e objetivos sobre tópicos-chave para publicação no portal.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="ph-fill ph-arrow-circle-right text-amp-vibrant text-lg shrink-0 mt-0.5"></i>
+                            <span><strong>Gestão no Portal Ampliar:</strong> Abrir a lista de presença nos encontros e atualizar as avaliações diagnósticas da turma.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="ph-fill ph-arrow-circle-right text-amp-vibrant text-lg shrink-0 mt-0.5"></i>
+                            <span><strong>Interação no Chat e Relatórios:</strong> Apoiar dúvidas na comunidade e participar das reuniões periódicas de acompanhamento.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Mural de Monitores (monitor1.png a monitor6.png) -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 border border-amp-border shadow-soft space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amp-border pb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-amp-dark text-cyan-300 flex items-center justify-center shrink-0">
+                            <i class="ph-bold ph-users-four text-xl"></i>
+                        </span>
+                        <div>
+                            <h2 class="font-display text-lg sm:text-xl font-extrabold text-amp-dark">Mural de Monitores</h2>
+                            <p class="text-xs text-slate-500">Estudantes que fazem o Programa Ampliar acontecer</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold text-amp-medium bg-sky-50 px-3 py-1 rounded-full border border-sky-200 self-start sm:self-auto">
+                        Equipe de Monitoria
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Monitor 1 -->
+                    <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-amp-border hover:border-amp-vibrant shadow-2xs hover:shadow-card-hover transition-all">
+                        <div class="aspect-[4/3] bg-amp-dark relative overflow-hidden">
+                            <img src="monitor1.png" alt="Monitor 1 - Programa Ampliar" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="hidden w-full h-full flex flex-col items-center justify-center text-sky-200/70 p-4 text-center">
+                                <i class="ph-duotone ph-user-circle text-5xl mb-1"></i>
+                                <span class="text-xs font-semibold">monitor1.png</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amp-vibrant">Monitoria • Matemática</span>
+                            <h3 class="font-display font-bold text-base text-amp-dark mt-0.5">Monitor(a) 01</h3>
+                            <p class="text-xs text-slate-500 mt-1">Apoio em Cálculo, Álgebra e resolução de listas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Monitor 2 -->
+                    <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-amp-border hover:border-amp-vibrant shadow-2xs hover:shadow-card-hover transition-all">
+                        <div class="aspect-[4/3] bg-amp-dark relative overflow-hidden">
+                            <img src="monitor2.png" alt="Monitor 2 - Programa Ampliar" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="hidden w-full h-full flex flex-col items-center justify-center text-sky-200/70 p-4 text-center">
+                                <i class="ph-duotone ph-user-circle text-5xl mb-1"></i>
+                                <span class="text-xs font-semibold">monitor2.png</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">Monitoria • Física</span>
+                            <h3 class="font-display font-bold text-base text-amp-dark mt-0.5">Monitor(a) 02</h3>
+                            <p class="text-xs text-slate-500 mt-1">Experimentação, Mecânica e Eletromagnetismo.</p>
+                        </div>
+                    </div>
+
+                    <!-- Monitor 3 -->
+                    <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-amp-border hover:border-amp-vibrant shadow-2xs hover:shadow-card-hover transition-all">
+                        <div class="aspect-[4/3] bg-amp-dark relative overflow-hidden">
+                            <img src="monitor3.png" alt="Monitor 3 - Programa Ampliar" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="hidden w-full h-full flex flex-col items-center justify-center text-sky-200/70 p-4 text-center">
+                                <i class="ph-duotone ph-user-circle text-5xl mb-1"></i>
+                                <span class="text-xs font-semibold">monitor3.png</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-teal-600">Monitoria • Química</span>
+                            <h3 class="font-display font-bold text-base text-amp-dark mt-0.5">Monitor(a) 03</h3>
+                            <p class="text-xs text-slate-500 mt-1">Química Geral, Orgânica e práticas laboratoriais.</p>
+                        </div>
+                    </div>
+
+                    <!-- Monitor 4 -->
+                    <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-amp-border hover:border-amp-vibrant shadow-2xs hover:shadow-card-hover transition-all">
+                        <div class="aspect-[4/3] bg-amp-dark relative overflow-hidden">
+                            <img src="monitor4.png" alt="Monitor 4 - Programa Ampliar" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="hidden w-full h-full flex flex-col items-center justify-center text-sky-200/70 p-4 text-center">
+                                <i class="ph-duotone ph-user-circle text-5xl mb-1"></i>
+                                <span class="text-xs font-semibold">monitor4.png</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-purple-600">Monitoria • Tecnologia</span>
+                            <h3 class="font-display font-bold text-base text-amp-dark mt-0.5">Monitor(a) 04</h3>
+                            <p class="text-xs text-slate-500 mt-1">Lógica de Programação, Estruturas de Dados e Sistemas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Monitor 5 -->
+                    <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-amp-border hover:border-amp-vibrant shadow-2xs hover:shadow-card-hover transition-all">
+                        <div class="aspect-[4/3] bg-amp-dark relative overflow-hidden">
+                            <img src="monitor5.png" alt="Monitor 5 - Programa Ampliar" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="hidden w-full h-full flex flex-col items-center justify-center text-sky-200/70 p-4 text-center">
+                                <i class="ph-duotone ph-user-circle text-5xl mb-1"></i>
+                                <span class="text-xs font-semibold">monitor5.png</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">Monitoria • Saúde</span>
+                            <h3 class="font-display font-bold text-base text-amp-dark mt-0.5">Monitor(a) 05</h3>
+                            <p class="text-xs text-slate-500 mt-1">Ciências Biológicas, Anatomia e Saúde Coletiva.</p>
+                        </div>
+                    </div>
+
+                    <!-- Monitor 6 -->
+                    <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-amp-border hover:border-amp-vibrant shadow-2xs hover:shadow-card-hover transition-all">
+                        <div class="aspect-[4/3] bg-amp-dark relative overflow-hidden">
+                            <img src="monitor6.png" alt="Monitor 6 - Programa Ampliar" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="hidden w-full h-full flex flex-col items-center justify-center text-sky-200/70 p-4 text-center">
+                                <i class="ph-duotone ph-user-circle text-5xl mb-1"></i>
+                                <span class="text-xs font-semibold">monitor6.png</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">Monitoria • Fotografia</span>
+                            <h3 class="font-display font-bold text-base text-amp-dark mt-0.5">Monitor(a) 06</h3>
+                            <p class="text-xs text-slate-500 mt-1">Composição, Iluminação e Linguagem Audiovisual.</p>
+                        </div>
+                    </div>
                 </div>
             </section>
         </div>
@@ -2252,11 +2574,21 @@
             voltarParaInicio();
         }
 
+        function abrirPaginaQueroSerMonitor() {
+            estadoApp.cursoAtual = null;
+            document.getElementById("telaInicialCursos").classList.add("hidden");
+            document.getElementById("telaConteudoCurso").classList.add("hidden");
+            document.getElementById("secaoChatComunidade").classList.add("hidden");
+            document.getElementById("telaQueroSerMonitor").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
         function abrirCurso(area) {
             estadoApp.cursoAtual = area;
             estadoApp.moduloFiltro = "todos";
 
             document.getElementById("telaInicialCursos").classList.add("hidden");
+            document.getElementById("telaQueroSerMonitor")?.classList.add("hidden");
             document.getElementById("secaoChatComunidade").classList.add("hidden");
             document.getElementById("telaConteudoCurso").classList.remove("hidden");
 
@@ -2287,6 +2619,7 @@
         function voltarParaInicio() {
             estadoApp.cursoAtual = null;
             document.getElementById("telaConteudoCurso").classList.add("hidden");
+            document.getElementById("telaQueroSerMonitor")?.classList.add("hidden");
             document.getElementById("telaInicialCursos").classList.remove("hidden");
             document.getElementById("secaoChatComunidade").classList.remove("hidden");
             filtrarChatDisciplina("todas");
