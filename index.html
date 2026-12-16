@@ -2616,8 +2616,9 @@
                         body: JSON.stringify(payload)
                     });
                 }
-                mostrarToast("Avaliação diagnóstica enviada com sucesso! Suas respostas foram salvas.", "sucesso");
-                alternarSecaoPopUpMonitoria("nenhum");
+                mostrarToast("Avaliação diagnóstica enviada com sucesso!", "sucesso");
+                document.getElementById("formDiagnosticaMonitoria").reset();
+                fecharModalDiagnosticaAluno();
             } catch (err) {
                 mostrarToast("Erro de conexão ao salvar respostas. Tente novamente.", "erro");
             } finally {
