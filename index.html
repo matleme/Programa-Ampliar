@@ -512,10 +512,10 @@
                 <div class="absolute left-1/4 -bottom-24 w-72 h-72 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none"></div>
 
                 <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 lg:gap-10">
-                    <div class="max-w-xl space-y-3.5 text-center md:text-left flex flex-col items-center md:items-start">
+                    <div class="max-w-xl space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-100/90 border border-sky-200 text-xs font-bold text-amp-medium tracking-wide shadow-2xs">
                             <i class="ph-fill ph-compass text-amp-vibrant"></i>
-                            <span> Programa de Monitorias • UniCesumar</span>
+                            <span>Programa de Monitorias • UniCesumar</span>
                         </div>
                         <h1 class="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold tracking-tight text-amp-dark leading-[1.15]">
                             Bem-vindo(a) ao<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-amp-medium to-amp-vibrant">Programa Ampliar</span>
@@ -523,10 +523,21 @@
                         <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-lg">
                             Selecione seu curso ou área de interesse para ampliar seus conhecimentos. Aproveite o CHAT para tirar dúvidas e conversar com seus colegas e monitores.
                         </p>
+                        <div class="pt-0.5">
+                            <button 
+                                type="button"
+                                onclick="abrirModalSobre()"
+                                class="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 hover:bg-amp-dark text-amp-medium hover:text-white border border-sky-200 hover:border-amp-dark text-xs sm:text-sm font-bold shadow-2xs transition-all duration-200 cursor-pointer active:scale-[0.98]"
+                            >
+                                <i class="ph-fill ph-info text-base text-amp-vibrant group-hover:text-cyan-300 transition-colors"></i>
+                                <span>Sobre o Programa Ampliar</span>
+                                <i class="ph-bold ph-arrow-up-right text-xs opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="shrink-0 w-full md:w-auto flex flex-col items-center gap-3">
-                        <div onclick="reverAnimacaoAbertura()" title="Clique para rever a animação da lupa" class="ampliar-logo-card relative group w-full sm:w-auto justify-center flex items-center gap-4 px-5 py-4 sm:px-6 sm:py-5 rounded-2xl bg-white/95 hover:bg-white transition-all duration-300 backdrop-blur-md border border-sky-200/90 hover:border-amp-vibrant shadow-soft hover:shadow-card-hover cursor-pointer">
+                    <div class="shrink-0 w-full md:w-auto flex flex-col items-stretch gap-2.5">
+                        <div onclick="reverAnimacaoAbertura()" title="Clique para rever a animação da lupa" class="ampliar-logo-card relative group w-full justify-center flex items-center gap-4 px-5 py-4 sm:px-6 sm:py-5 rounded-2xl bg-white/95 hover:bg-white transition-all duration-300 backdrop-blur-md border border-sky-200/90 hover:border-amp-vibrant shadow-soft hover:shadow-card-hover cursor-pointer">
                             <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 overflow-visible drop-shadow-[0_6px_14px_rgba(2,132,199,0.22)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <defs>
                                     <linearGradient id="lupaGradiente" x1="16" y1="16" x2="72" y2="72" gradientUnits="userSpaceOnUse">
@@ -568,11 +579,11 @@
                             </div>
                         </div>
 
-                        <div class="flex items-center justify-center gap-2 w-full sm:w-auto">
+                        <div class="flex items-center gap-2 w-full">
                             <button 
                                 type="button"
                                 onclick="abrirModalFeedback()"
-                                class="group flex-1 sm:flex-initial justify-center px-4 py-2.5 rounded-xl bg-white hover:bg-sky-50 active:scale-[0.98] border border-sky-200 hover:border-amp-vibrant text-amp-dark text-xs sm:text-sm font-bold inline-flex items-center gap-2.5 shadow-2xs transition-all cursor-pointer"
+                                class="group flex-1 justify-center px-4 py-2.5 rounded-xl bg-white hover:bg-sky-50 active:scale-[0.98] border border-sky-200 hover:border-amp-vibrant text-amp-dark text-xs sm:text-sm font-bold inline-flex items-center gap-2.5 shadow-2xs transition-all cursor-pointer"
                             >
                                 <span class="w-6 h-6 rounded-lg bg-sky-100 text-amp-vibrant flex items-center justify-center group-hover:scale-110 transition-transform">
                                     <i class="ph-fill ph-chat-teardrop-text text-sm"></i>
@@ -1640,6 +1651,63 @@
                     <button type="submit" id="btnEnviarFeedback" class="px-5 py-2.5 rounded-xl bg-amp-vibrant hover:bg-sky-600 text-white font-display font-extrabold text-xs sm:text-sm shadow-md">Enviar Avaliação</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- MODAL SOBRE O PROGRAMA AMPLIAR (CORPO CLARO UX) -->
+    <div id="modalSobrePrograma" onclick="if(event.target === this) fecharModalSobre()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#020E1B]/75 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-[#F8FAFC] text-slate-800 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 my-auto">
+            <div class="bg-gradient-to-r from-[#021120] to-[#083863] p-6 border-b border-sky-900/30 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-400/15 border border-cyan-300/30 text-cyan-300 flex items-center justify-center shrink-0">
+                        <i class="ph-fill ph-sparkle text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-white">Sobre o Programa Ampliar</h3>
+                        <p class="text-xs text-sky-200/85">Como funciona e quem pode participar</p>
+                    </div>
+                </div>
+                <button type="button" onclick="fecharModalSobre()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                    <i class="ph-bold ph-x"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4 bg-[#F8FAFC]">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-2">
+                    <div class="flex items-center gap-2 text-amp-vibrant text-xs font-extrabold uppercase tracking-wider">
+                        <i class="ph-bold ph-compass text-base"></i>
+                        <span>O que você encontra aqui</span>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Neste ambiente, você terá acesso a encontros de monitorias online e ao vivo, vídeo aulas, Pílulas de aprendizagem e práticas que o conduzirá na codificação da aprendizagem.
+                    </p>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-2">
+                    <div class="flex items-center gap-2 text-amp-medium text-xs font-extrabold uppercase tracking-wider">
+                        <i class="ph-bold ph-users-three text-base text-amp-vibrant"></i>
+                        <span>Quem pode participar?</span>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Nossos encontros são separados por áreas do conhecimento, assim, todos os estudantes matriculados nos cursos de graduação online e Híbridos poderão participar dos encontros, independente do módulo, curso ou disciplina.
+                    </p>
+                </div>
+
+                <div class="bg-gradient-to-r from-sky-100/90 to-cyan-50 border border-sky-200 p-4 rounded-2xl flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-amp-vibrant text-white flex items-center justify-center shrink-0 shadow-2xs">
+                        <i class="ph-bold ph-calendar-check text-lg"></i>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-amp-dark leading-snug">
+                        Fique de olho na agenda de encontros e aproveite!!!
+                    </p>
+                </div>
+
+                <div class="pt-1 flex justify-end">
+                    <button type="button" onclick="fecharModalSobre()" class="px-5 py-2.5 rounded-xl bg-amp-vibrant hover:bg-sky-600 text-white font-display font-extrabold text-xs sm:text-sm shadow-md transition-colors cursor-pointer">
+                        Entendi, explorar portal
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -3884,6 +3952,19 @@
                 btn.disabled = false;
                 btn.innerHTML = htmlOriginal;
             }
+        }
+
+        function abrirModalSobre() {
+            const m = document.getElementById("modalSobrePrograma");
+            if (!m) return;
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+        }
+        function fecharModalSobre() {
+            const m = document.getElementById("modalSobrePrograma");
+            if (!m) return;
+            m.classList.add("hidden");
+            m.classList.remove("flex");
         }
 
         function abrirModalWhatsapp() {
