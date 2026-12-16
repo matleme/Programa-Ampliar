@@ -3390,15 +3390,38 @@
                        </div>`
                     : "";
 
-                const linkPdf = msg.urlMidia
-                    ? `<a href="${escaparHTMLChat(msg.urlMidia)}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-amp-medium text-xs font-bold hover:bg-sky-100"><i class="ph-bold ph-file-pdf"></i> ${escaparHTMLChat(msg.nomeMidia || "Documento Anexo")}</a>`
-                    : "";
+                let linkPdf = "";
+                if (msg.enviandoPdf) {
+                    linkPdf = `
+                        <div class="mt-2 flex items-center gap-3 p-3 rounded-xl bg-sky-50/90 border border-sky-200 text-amp-dark">
+                            <div class="w-9 h-9 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 animate-pulse">
+                                <i class="ph-fill ph-file-pdf text-xl"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-bold text-amp-dark truncate">${escaparHTMLChat(msg.nomeMidia || "Documento.pdf")}</p>
+                                <p class="text-[11px] text-amp-vibrant font-semibold flex items-center gap-1.5 mt-0.5">
+                                    <i class="ph-bold ph-spinner-gap animate-spin"></i> Enviando PDF para a nuvem...
+                                </p>
+                            </div>
+                        </div>`;
+                } else if (msg.urlMidia) {
+                    linkPdf = `
+                        <a href="${escaparHTMLChat(msg.urlMidia)}" target="_blank" rel="noopener noreferrer" class="mt-2 group/pdf flex items-center gap-3 p-3 rounded-xl bg-gradient-to-r from-sky-50 to-white hover:from-sky-100/80 hover:to-sky-50 border border-sky-200/90 hover:border-amp-vibrant shadow-2xs transition-all">
+                            <div class="w-9 h-9 rounded-lg bg-rose-500/10 group-hover/pdf:bg-rose-500 text-rose-600 group-hover/pdf:text-white flex items-center justify-center shrink-0 transition-colors">
+                                <i class="ph-fill ph-file-pdf text-xl"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-bold text-amp-dark truncate">${escaparHTMLChat(msg.nomeMidia || "Documento Anexo.pdf")}</p>
+                                <span class="text-[11px] text-amp-medium font-medium inline-flex items-center gap-1">Clique para abrir o PDF <i class="ph-bold ph-arrow-up-right text-[10px]"></i></span>
+                            </div>
+                        </a>`;
+                }
 
                 const acoesMod = podeModerar ? `
-                    <button type="button" onclick="modFixarMensagem('${msg.id}', ${!ehFixada})" class="${ehFixada ? 'text-amp-vibrant' : 'text-slate-400'} hover:text-amp-vibrant p-1 rounded transition-colors" title="${ehFixada ? 'Desafixar mensagem' : 'Fixar no topo'}">
+                    <button type="button" onclick="modFixarMensagem('${msg.id}', ${!ehFixada})" class="${ehFixada ? 'text-amp-vibrant' : 'text-slate-400'} hover:text-amp-vibrant p-1 rounded transition-colors cursor-pointer" title="${ehFixada ? 'Desafixar mensagem' : 'Fixar no topo'}">
                         <i class="${ehFixada ? 'ph-fill' : 'ph-bold'} ph-push-pin"></i>
                     </button>
-                    <button type="button" onclick="modExcluirMensagem('${msg.id}')" class="text-slate-400 hover:text-rose-600 p-1 rounded transition-colors" title="Excluir mensagem">
+                    <button type="button" onclick="modExcluirMensagem('${msg.id}')" class="text-slate-400 hover:text-rose-600 p-1 rounded transition-colors cursor-pointer" title="Excluir mensagem">
                         <i class="ph-bold ph-trash"></i>
                     </button>
                 ` : "";
@@ -3423,12 +3446,12 @@
                             </div>
                         </div>
                         ${blocoResposta}
-                        <div class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line break-words">${escaparHTMLChat(msg.texto)}</div>
+                        ${msg.texto ? `<div class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line break-words">${escaparHTMLChat(msg.texto)}</div>` : ""}
                         ${linkPdf}
                         <div class="pt-1.5 border-t border-slate-100 flex items-center gap-3 text-[11px] font-semibold">
-                            <button type="button" onclick="curtirMensagemChat('${msg.id}')" class="px-2.5 py-1 rounded-lg inline-flex items-center gap-1.5 transition-all cursor-pointer ${jaCurtiu ? 'bg-sky-100 text-amp-vibrant font-bold border border-sky-200' : 'text-slate-500 hover:text-amp-vibrant hover:bg-slate-100'}">
-                                <i class="${jaCurtiu ? 'ph-fill' : 'ph-bold'} ph-thumbs-up text-sm"></i>
-                                <span>Curtir${qtdCurtidas > 0 ? ` (${qtdCurtidas})` : ''}</span>
+                            <button type="button" onclick="curtirMensagemChat('${msg.id}')" title="${jaCurtiu ? 'Descurtir' : 'Curtir mensagem'}" class="px-2.5 py-1 rounded-lg inline-flex items-center gap-1.5 transition-all active:scale-110 cursor-pointer ${jaCurtiu ? 'bg-sky-100/90 text-amp-vibrant font-bold border border-sky-200/80' : 'text-slate-400 hover:text-amp-vibrant hover:bg-sky-50'}">
+                                <i class="${jaCurtiu ? 'ph-fill text-amp-vibrant' : 'ph-bold'} ph-heart text-base transition-transform"></i>
+                                ${qtdCurtidas > 0 ? `<span>${qtdCurtidas}</span>` : ''}
                             </button>
                             <button type="button" data-msg-id="${msg.id}" onclick="prepararRespostaPorId('${msg.id}')" class="px-2.5 py-1 rounded-lg text-slate-500 hover:text-amp-dark hover:bg-slate-100 inline-flex items-center gap-1.5 transition-all cursor-pointer">
                                 <i class="ph-bold ph-arrow-bend-up-left text-sm"></i>
@@ -3454,7 +3477,8 @@
             e.preventDefault();
             const textoEl = document.getElementById("chatTextoMensagem");
             const texto = textoEl.value.trim();
-            if (!texto && !estadoApp.anexoPendente) return;
+            const anexoAtual = estadoApp.anexoPendente ? { ...estadoApp.anexoPendente } : null;
+            if (!texto && !anexoAtual) return;
 
             const autor = estadoApp.equipeDocente
                 ? estadoApp.equipeDocente.nome
@@ -3469,6 +3493,10 @@
             const diaMes = agora.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
             const horaMin = agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
             const horario = `${diaMes} • ${horaMin}`;
+
+            // Cria Blob URL local imediata para o PDF aparecer e ser clicável na mesma hora
+            const blobUrlLocal = anexoAtual ? URL.createObjectURL(anexoAtual.file) : "";
+
             const novaMsg = {
                 id: Date.now(),
                 area,
@@ -3481,13 +3509,17 @@
                 fixada: false,
                 replyToId: estadoApp.respostaAlvo?.id || "",
                 replyToAutor: estadoApp.respostaAlvo?.autor || "",
-                replyToTrecho: estadoApp.respostaAlvo?.trecho || ""
+                replyToTrecho: estadoApp.respostaAlvo?.trecho || "",
+                urlMidia: blobUrlLocal,
+                nomeMidia: anexoAtual ? anexoAtual.nome : "",
+                enviandoPdf: Boolean(anexoAtual)
             };
 
             estadoApp.mensagensChat.push(novaMsg);
             textoEl.value = "";
             document.getElementById("containerPreviewLatex").classList.add("hidden");
             cancelarRespostaChat();
+            if (anexoAtual) removerMidiaSelecionadaChat();
             renderizarChat();
             rolarParaFimChat();
 
@@ -3495,18 +3527,29 @@
                 const payload = {
                     tipo: "chat",
                     ...novaMsg,
+                    urlMidia: "",
+                    enviandoPdf: undefined,
                     senhaEquipe: estadoApp.equipeDocente?.senha || ""
                 };
-                if (estadoApp.anexoPendente) {
+                if (anexoAtual) {
                     payload.tipoMidia = "arquivo";
-                    payload.arquivoBase64 = estadoApp.anexoPendente.base64;
-                    payload.nomeArquivoOriginal = estadoApp.anexoPendente.nome;
+                    payload.arquivoBase64 = anexoAtual.base64;
+                    payload.nomeArquivoOriginal = anexoAtual.nome;
                     payload.mimeType = "application/pdf";
-                    payload.nomeMidia = estadoApp.anexoPendente.nome;
-                    removerMidiaSelecionadaChat();
+                    payload.nomeMidia = anexoAtual.nome;
                 }
-                await fetch(URL_API_SHEETS, { method: "POST", body: JSON.stringify(payload) }).catch(() => {});
-                carregarDadosDaPlanilha();
+                try {
+                    await fetch(URL_API_SHEETS, { method: "POST", body: JSON.stringify(payload) });
+                    novaMsg.enviandoPdf = false;
+                    renderizarChat();
+                    await carregarDadosDaPlanilha();
+                } catch (err) {
+                    novaMsg.enviandoPdf = false;
+                    renderizarChat();
+                }
+            } else {
+                novaMsg.enviandoPdf = false;
+                renderizarChat();
             }
         }
 
@@ -3759,7 +3802,7 @@
             const reader = new FileReader();
             reader.onload = () => {
                 const base64 = String(reader.result).split(",")[1];
-                estadoApp.anexoPendente = { nome: file.name, base64 };
+                estadoApp.anexoPendente = { nome: file.name, base64, file };
                 document.getElementById("conteudoPreviewMidiaPronta").innerHTML = `<i class="ph-fill ph-file-pdf text-rose-600 text-lg"></i><span class="text-xs font-bold text-amp-dark truncate">${file.name}</span>`;
                 const prev = document.getElementById("previewMidiaProntaChat");
                 prev.classList.remove("hidden");
@@ -3845,25 +3888,42 @@
         async function autenticarEquipeDocente(e) {
             e.preventDefault();
             const senha = document.getElementById("inputSenhaEquipe").value.trim();
+            const btn = document.getElementById("btnConfirmarLoginEquipe");
+            const erroEl = document.getElementById("erroLoginEquipe");
             if (!URL_API_SHEETS || URL_API_SHEETS.includes("COLE_AQUI")) return;
-            const resp = await fetch(URL_API_SHEETS, {
-                method: "POST",
-                body: JSON.stringify({ tipo: "autenticar_equipe", senha })
-            });
-            const res = await resp.json();
-            if (res.autorizado) {
-                estadoApp.equipeDocente = { nome: res.nome, cargo: res.cargo, senha };
-                document.getElementById("nomeEquipeLogada").textContent = res.nome;
-                document.getElementById("cargoEquipeLogada").textContent = res.cargo;
-                const b = document.getElementById("bannerEquipeLogada");
-                b.classList.remove("hidden");
-                b.classList.add("flex");
-                document.getElementById("containerInputNomeChat").classList.add("hidden");
-                aplicarConfiguracoesGlobais();
-                renderizarChat();
-                fecharModalLoginEquipe();
-            } else {
-                document.getElementById("erroLoginEquipe").classList.remove("hidden");
+
+            erroEl.classList.add("hidden");
+            const textoOrig = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = "Verificando...";
+
+            try {
+                const resp = await fetch(URL_API_SHEETS, {
+                    method: "POST",
+                    body: JSON.stringify({ tipo: "autenticar_equipe", senha })
+                });
+                const res = await resp.json();
+                if (res.autorizado) {
+                    estadoApp.equipeDocente = { nome: res.nome, cargo: res.cargo, senha };
+                    document.getElementById("nomeEquipeLogada").textContent = res.nome;
+                    document.getElementById("cargoEquipeLogada").textContent = res.cargo;
+                    const b = document.getElementById("bannerEquipeLogada");
+                    b.classList.remove("hidden");
+                    b.classList.add("flex");
+                    document.getElementById("containerInputNomeChat").classList.add("hidden");
+                    document.getElementById("inputSenhaEquipe").value = "";
+                    aplicarConfiguracoesGlobais();
+                    renderizarChat();
+                    fecharModalLoginEquipe();
+                    mostrarToast(`Acesso liberado! Bem-vindo(a), ${res.nome} (${res.cargo}).`, "sucesso");
+                } else {
+                    erroEl.classList.remove("hidden");
+                }
+            } catch (err) {
+                mostrarToast("Erro de conexão ao verificar credenciais.", "erro");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = textoOrig;
             }
         }
 
@@ -3873,6 +3933,7 @@
             document.getElementById("containerInputNomeChat").classList.remove("hidden");
             aplicarConfiguracoesGlobais();
             renderizarChat();
+            mostrarToast("Você saiu do modo docente.", "aviso");
         }
 
         function lidarCliqueLogo() {
@@ -3893,23 +3954,39 @@
         async function autenticarAdminServidor(e) {
             e.preventDefault();
             const senha = document.getElementById("inputSenhaAdmin").value.trim();
+            const btn = document.getElementById("btnEntrarAdmin");
+            const erroEl = document.getElementById("erroLoginAdmin");
             if (!URL_API_SHEETS || URL_API_SHEETS.includes("COLE_AQUI")) return;
-            const resp = await fetch(URL_API_SHEETS, {
-                method: "POST",
-                body: JSON.stringify({ tipo: "autenticar_admin", senha })
-            });
-            const res = await resp.json();
-            if (res.autorizado) {
-                estadoApp.senhaAdminAtiva = senha;
-                document.getElementById("formLoginAdmin").classList.add("hidden");
-                document.getElementById("painelControlesAdmin").classList.remove("hidden");
-                document.getElementById("toggleMonitoriasAnterioresAdmin").checked = estadoApp.config.exibirMonitoriasAnteriores !== "desligado";
-                document.getElementById("inputCicloAtualAdmin").value = normalizarCiclo(estadoApp.config.cicloAtual) || "2026/54";
-                document.getElementById("toggleWhatsappAdmin").checked = estadoApp.config.whatsappAtivo !== "desligado";
-                document.getElementById("selectPermissaoMidiaAdmin").value = estadoApp.config.permissaoMidia || "equipe";
-                renderizarChat();
-            } else {
-                document.getElementById("erroLoginAdmin").classList.remove("hidden");
+
+            erroEl.classList.add("hidden");
+            const textoOrig = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = "Verificando...";
+
+            try {
+                const resp = await fetch(URL_API_SHEETS, {
+                    method: "POST",
+                    body: JSON.stringify({ tipo: "autenticar_admin", senha })
+                });
+                const res = await resp.json();
+                if (res.autorizado) {
+                    estadoApp.senhaAdminAtiva = senha;
+                    document.getElementById("formLoginAdmin").classList.add("hidden");
+                    document.getElementById("painelControlesAdmin").classList.remove("hidden");
+                    document.getElementById("toggleMonitoriasAnterioresAdmin").checked = estadoApp.config.exibirMonitoriasAnteriores !== "desligado";
+                    document.getElementById("inputCicloAtualAdmin").value = normalizarCiclo(estadoApp.config.cicloAtual) || "2026/54";
+                    document.getElementById("toggleWhatsappAdmin").checked = estadoApp.config.whatsappAtivo !== "desligado";
+                    document.getElementById("selectPermissaoMidiaAdmin").value = estadoApp.config.permissaoMidia || "equipe";
+                    renderizarChat();
+                    mostrarToast("Acesso de Coordenação confirmado com sucesso!", "sucesso");
+                } else {
+                    erroEl.classList.remove("hidden");
+                }
+            } catch (err) {
+                mostrarToast("Erro de conexão ao autenticar coordenação.", "erro");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = textoOrig;
             }
         }
 
@@ -3983,6 +4060,14 @@
         async function modFixarMensagem(id, fixada) {
             const senha = estadoApp.equipeDocente?.senha || estadoApp.senhaAdminAtiva;
             if (!senha) return;
+
+            const msg = estadoApp.mensagensChat.find(m => String(m.id) === String(id));
+            if (msg) {
+                msg.fixada = fixada;
+                renderizarChat();
+            }
+            mostrarToast(fixada ? "Mensagem fixada no topo do chat!" : "Mensagem desafixada.", "sucesso");
+
             await fetch(URL_API_SHEETS, { method: "POST", body: JSON.stringify({ tipo: "fixar_chat", senha, id, fixada }) }).catch(() => {});
             carregarDadosDaPlanilha();
         }
@@ -3990,6 +4075,11 @@
         async function modExcluirMensagem(id) {
             const senha = estadoApp.equipeDocente?.senha || estadoApp.senhaAdminAtiva;
             if (!senha || !confirm("Excluir esta mensagem do chat?")) return;
+
+            estadoApp.mensagensChat = estadoApp.mensagensChat.filter(m => String(m.id) !== String(id));
+            renderizarChat();
+            mostrarToast("Mensagem excluída do chat.", "sucesso");
+
             await fetch(URL_API_SHEETS, { method: "POST", body: JSON.stringify({ tipo: "excluir_chat", senha, id }) }).catch(() => {});
             carregarDadosDaPlanilha();
         }
