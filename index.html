@@ -292,7 +292,7 @@
 
         <div class="relative z-10 mb-auto mt-2 sm:mt-4 flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-sky-200 backdrop-blur-md text-amp-dark text-xs font-semibold tracking-wide shadow-sm pointer-events-none">
             <span class="w-2 h-2 rounded-full bg-amp-vibrant animate-ping"></span>
-            <span>UniCesumar
+            <span>UniCesumar<span>
             <span class="w-2 h-2 rounded-full bg-amp-vibrant animate-ping"></span>
         </div>
 
@@ -3465,9 +3465,7 @@
 
             document.getElementById("contadorResultados").textContent = `(${filtradas.length} conteúdo${filtradas.length === 1 ? "" : "s"})`;
 
-            const grid = document.getElementById("gridVideos");
-            const empty = document.getElementById("emptyStateVideos");
-
+            
             if (filtradas.length === 0) {
                 grid.innerHTML = "";
                 empty.classList.remove("hidden");
