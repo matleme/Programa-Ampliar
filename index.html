@@ -385,33 +385,43 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 gap-4">
                 
-                <div id="logoPortal" class="flex items-center gap-3 shrink-0 cursor-pointer select-none group" onclick="lidarCliqueLogo()">
-                    <svg class="w-9 h-9 shrink-0 group-hover:scale-105 transition-transform" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <g fill="#38BDF8">
-                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z"/>
-                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(60 110 110)"/>
-                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(120 110 110)"/>
-                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(180 110 110)"/>
-                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(240 110 110)"/>
-                            <path d="M110 7 L128 29 H118 V47 H102 V29 H92 Z" transform="rotate(300 110 110)"/>
-                        </g>
-                        <circle cx="110" cy="110" r="64" fill="#FFFFFF"/>
-                        <circle cx="110" cy="110" r="50" fill="#002342"/>
-                        <path d="M110 83 C100.5 83 93 90.5 93 100 C93 106 96.2 110.5 100.5 114.2 C102.5 116 103.5 118 103.5 120.5 H116.5 C116.5 118 117.5 116 119.5 114.2 C123.8 110.5 127 106 127 100 C127 90.5 119.5 83 110 83 Z" fill="#FFFFFF"/>
-                        <rect x="104.5" y="122.5" width="11" height="3.2" rx="1.6" fill="#7DD3FC"/>
-                    </svg>
+                <div id="logoPortal" class="ampliar-logo-card flex items-center gap-3 shrink-0 cursor-pointer select-none group" onclick="lidarCliqueLogo()">
+                    <div class="w-10 h-10 rounded-xl bg-white/95 border border-sky-200/80 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0">
+                        <svg class="w-8 h-8 shrink-0 overflow-visible" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="lupaGradHeader" x1="16" y1="16" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#0EA5E9"/>
+                                    <stop offset="100%" stop-color="#062846"/>
+                                </linearGradient>
+                                <radialGradient id="lenteBrilhoHeader" cx="40%" cy="35%" r="60%">
+                                    <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.9"/>
+                                    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.18"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="44" cy="44" r="26" fill="url(#lenteBrilhoHeader)"/>
+                            <g class="lupa-aro">
+                                <path d="M64 64L83 83" stroke="url(#lupaGradHeader)" stroke-width="7.5" stroke-linecap="round"/>
+                                <path d="M68 68L82 82" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+                                <circle cx="44" cy="44" r="27" stroke="url(#lupaGradHeader)" stroke-width="5"/>
+                                <circle cx="44" cy="44" r="22" stroke="#0284C7" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.6"/>
+                                <path d="M31 50C35 50 37 36 43 36C49 36 50 48 56 44" stroke="#0284C7" stroke-width="2.6" stroke-linecap="round"/>
+                                <circle cx="43" cy="36" r="2.8" fill="#F59E0B"/>
+                                <circle cx="56" cy="44" r="2.8" fill="#10B981"/>
+                            </g>
+                            <circle class="particula-1" cx="44" cy="9" r="3.6" fill="#0284C7"/>
+                            <circle class="particula-2" cx="81" cy="32" r="3.6" fill="#6366F1"/>
+                            <circle class="particula-3" cx="12" cy="64" r="3.6" fill="#10B981"/>
+                        </svg>
+                    </div>
                     <div class="flex items-center gap-2.5 leading-none">
-                        <div class="flex flex-col">
-                            <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-cyan-300 leading-none mb-0.5">Programa</span>
-                            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white leading-none">AMPLIAR</span>
-                        </div>
-                        <span class="text-white/25 font-light text-lg">|</span>
-                        <span class="text-xs sm:text-sm font-medium text-sky-100/90 tracking-wide">UniCesumar</span>
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white leading-none">AMPLIAR</span>
+                        <span class="text-white/25 font-light text-lg leading-none">|</span>
+                        <span class="text-xs sm:text-sm font-medium text-sky-100/90 tracking-wide leading-none">UniCesumar</span>
                     </div>
                 </div>
 
                 <!-- BUSCADOR RÁPIDO (Desktop) -->
-                <div id="containerBuscaDesktop" class="hidden md:flex flex-1 max-w-md mx-4">
+                <div id="containerBuscaDesktop" class="hidden md:flex flex-1 min-w-[240px] max-w-2xl mx-2 lg:mx-4">
                     <div class="relative w-full">
                         <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-cyan-200 text-lg"></i>
                         <input 
@@ -443,17 +453,7 @@
                     <button onclick="iniciarAcessoTrilha('fotografia')" data-nav="fotografia" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">Fotografia</button>
                 </nav>
 
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <button 
-                        type="button" 
-                        onclick="reverAnimacaoAbertura()"
-                        title="Rever animação inicial da Lupa"
-                        class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-cyan-200 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
-                    >
-                        <i class="ph-bold ph-magnifying-glass-plus text-sm"></i>
-                        <span class="hidden xl:inline">Abertura</span>
-                    </button>
-
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                     <div id="badgeAlunoLogado" class="hidden items-center gap-2 bg-white/10 border border-white/15 px-3 py-1.5 rounded-xl text-xs">
                         <div class="w-6 h-6 rounded-full bg-cyan-400/20 text-cyan-200 flex items-center justify-center font-bold">
                             <i class="ph-bold ph-user"></i>
@@ -1023,7 +1023,7 @@
                                 </button>
                             </div>
 
-                            <div id="painelAtalhosLatex" class="hidden space-y-1.5 bg-sky-50/70 p-2 rounded-xl border border-sky-200 animate-[fadeIn_0.15s_ease-out]">
+                            <div id="painelSimbolosMatematicos" class="hidden space-y-1.5 bg-sky-50/70 p-2 rounded-xl border border-sky-200 animate-[fadeIn_0.15s_ease-out]">
                                 <div class="grid grid-cols-6 gap-1.5 max-h-[132px] overflow-y-auto scrollbar-amp pr-1">
                                     <button type="button" onclick="inserirSimboloChat('∫')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-amp-vibrant shadow-2xs transition-all cursor-pointer" title="Integral">∫</button>
                                     <button type="button" onclick="inserirSimboloChat('∑')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-amp-vibrant shadow-2xs transition-all cursor-pointer" title="Somatório">∑</button>
