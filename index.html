@@ -2115,6 +2115,7 @@
             estadoApp.moduloFiltro = "todos";
 
             document.getElementById("telaInicialCursos").classList.add("hidden");
+            document.getElementById("secaoChatComunidade").classList.add("hidden");
             document.getElementById("telaConteudoCurso").classList.remove("hidden");
 
             const nomeArea = NOMES_AREAS[area] || area;
@@ -2138,7 +2139,6 @@
 
             renderizarMonitoriasDoCurso();
             renderizarVideosTrilha();
-            filtrarChatDisciplina(area);
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
