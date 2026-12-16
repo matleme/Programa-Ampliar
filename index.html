@@ -3838,15 +3838,27 @@
             renderizarMonitoriasDoCurso();
 
             if (URL_API_SHEETS && !URL_API_SHEETS.includes("COLE_AQUI")) {
-                await fetch(URL_API_SHEETS, {
-                    method: "POST",
-                    body: JSON.stringify({
-                        tipo: "config_monitorias_anteriores",
-                        senha: estadoApp.senhaAdminAtiva,
-                        ativo,
-                        cicloAtual
-                    })
-                }).catch(() => {});
+                try {
+                    const resp = await fetch(URL_API_SHEETS, {
+                        method: "POST",
+                        body: JSON.stringify({
+                            tipo: "config_monitorias_anteriores",
+                            senha: estadoApp.senhaAdminAtiva,
+                            ativo,
+                            cicloAtual
+                        })
+                    });
+                    const res = await resp.json();
+                    if (res.autorizado === false || res.status === "erro") {
+                        mostrarToast("Não foi possível salvar: verifique a senha da coordenação.", "erro");
+                        return;
+                    }
+                    mostrarToast(`Ciclo (${cicloAtual}) e configurações de monitorias salvos com sucesso!`, "sucesso");
+                } catch (err) {
+                    mostrarToast("Erro de conexão ao salvar as configurações na planilha.", "erro");
+                }
+            } else {
+                mostrarToast(`Configurações atualizadas localmente (Ciclo ${cicloAtual}).`, "sucesso");
             }
         }
 
@@ -3855,10 +3867,15 @@
             estadoApp.config.whatsappAtivo = ativo ? "ligado" : "desligado";
             aplicarConfiguracoesGlobais();
             if (URL_API_SHEETS && !URL_API_SHEETS.includes("COLE_AQUI")) {
-                await fetch(URL_API_SHEETS, {
-                    method: "POST",
-                    body: JSON.stringify({ tipo: "config_whatsapp", senha: estadoApp.senhaAdminAtiva, ativo })
-                }).catch(() => {});
+                try {
+                    await fetch(URL_API_SHEETS, {
+                        method: "POST",
+                        body: JSON.stringify({ tipo: "config_whatsapp", senha: estadoApp.senhaAdminAtiva, ativo })
+                    });
+                    mostrarToast(`Botão do WhatsApp ${ativo ? "ativado" : "ocultado"} com sucesso!`, "sucesso");
+                } catch (err) {
+                    mostrarToast("Erro ao salvar configuração do WhatsApp.", "erro");
+                }
             }
         }
 
@@ -3867,10 +3884,15 @@
             estadoApp.config.permissaoMidia = modo;
             aplicarConfiguracoesGlobais();
             if (URL_API_SHEETS && !URL_API_SHEETS.includes("COLE_AQUI")) {
-                await fetch(URL_API_SHEETS, {
-                    method: "POST",
-                    body: JSON.stringify({ tipo: "config_midia", senha: estadoApp.senhaAdminAtiva, modo })
-                }).catch(() => {});
+                try {
+                    await fetch(URL_API_SHEETS, {
+                        method: "POST",
+                        body: JSON.stringify({ tipo: "config_midia", senha: estadoApp.senhaAdminAtiva, modo })
+                    });
+                    mostrarToast("Permissão de anexos PDF no chat atualizada!", "sucesso");
+                } catch (err) {
+                    mostrarToast("Erro ao salvar permissão de mídia.", "erro");
+                }
             }
         }
 
